@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>COAVE Live · 실시간 투표 &amp; 워드클라우드</title>
-<meta name="description" content="COAVE 강의용 실시간 투표 &amp; 워드클라우드 — 휴대폰으로 QR을 찍어 참여하면 말풍선·막대그래프·도넛으로 결과가 살아납니다.">
+<meta name="description" content="COAVE 강의용 실시간 투표 &amp; 워드클라우드 — 휴대폰으로 QR을 찍어 참여하면 말풍선·워드클라우드·막대그래프·도넛으로 결과가 살아납니다.">
 <meta name="theme-color" content="#FAF8F4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23FAF8F4'/%3E%3Cpath d='M10 13.5h16M10 22.5h16' stroke='%231C2420' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M13.5 10v16M22.5 10v16' stroke='%231F6E5C' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='24.5' cy='11.5' r='2.3' fill='%23E76F51'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,8 +16,8 @@
    Design tokens · warm linen paper · woven COAVE palette
    ========================================================================== */
 
-/* 4-tier percentage color system — registered as <color> so live tier changes
-   (10% / 20% / 30% crossings) interpolate hue smoothly instead of snapping. */
+/* 5-tier relative color system — registered as <color> so live tier changes
+   (crossing a 1위 대비 band) interpolate hue smoothly instead of snapping. */
 @property --c{ syntax: "<color>"; inherits: true; initial-value: #4D8070; }
 @property --cl{ syntax: "<color>"; inherits: true; initial-value: #7BA195; }
 @property --cd{ syntax: "<color>"; inherits: true; initial-value: #3C6457; }
@@ -45,8 +45,8 @@
   --forest-line: rgba(31,110,92,.26);
   --terra-soft: rgba(231,111,81,.11);
   --marigold-soft: rgba(233,180,76,.18);
-  /* 4-tier % palette (light) — 1~9 / 10~19 / 20~29 / 30%+ */
-  --t1: #697981; --t2: #4D8070; --t3: #DF9B35; --t4: #C35239;
+  /* 5-tier RELATIVE palette (light) — count / maxCount: <24 / 24~37 / 38~57 / 58~79 / 80%+ */
+  --t1: #745C8A; --t2: #436C96; --t3: #367567; --t4: #D69128; --t5: #C24A33;
   --donut-gap: #FDFBF6;
   --shadow-sm: 0 1px 2px rgba(28,36,32,.05), 0 3px 10px rgba(28,36,32,.04);
   --shadow-md: 0 2px 6px rgba(28,36,32,.05), 0 14px 34px rgba(28,36,32,.08);
@@ -74,8 +74,8 @@ body[data-theme="dark"]{
   --forest-line: rgba(46,146,123,.42);
   --terra-soft: rgba(231,111,81,.16);
   --marigold-soft: rgba(233,180,76,.16);
-  /* 4-tier % palette (dark projector) */
-  --t1: #637984; --t2: #4A806E; --t3: #EAB14D; --t4: #EA7256;
+  /* 5-tier RELATIVE palette (dark projector) */
+  --t1: #A98FC4; --t2: #73A2D4; --t3: #59AE99; --t4: #F0B64F; --t5: #EE7458;
   --donut-gap: #17231F;
   --shadow-sm: 0 1px 2px rgba(0,0,0,.30), 0 4px 14px rgba(0,0,0,.25);
   --shadow-md: 0 4px 10px rgba(0,0,0,.30), 0 18px 44px rgba(0,0,0,.36);
@@ -320,7 +320,7 @@ body[data-theme="dark"] .qtype--word{ color: #F29A82; }
 /* % tier legend — quiet key under the response counter */
 .qhead-right{ flex-direction: column; align-items: flex-end; gap: 11px; }
 .tier-legend{
-  display: inline-flex; align-items: center; gap: 13px;
+  display: inline-flex; align-items: center; gap: 11px;
   padding: 5px 13px; border-radius: 999px;
   background: var(--panel); border: 1px solid var(--line);
   font-size: 11.5px; font-weight: 700; letter-spacing: .01em; color: var(--ink-2);
@@ -333,6 +333,7 @@ body[data-theme="dark"] .qtype--word{ color: #F29A82; }
 .tier-dot[data-tier="t2"]{ background: var(--t2); }
 .tier-dot[data-tier="t3"]{ background: var(--t3); }
 .tier-dot[data-tier="t4"]{ background: var(--t4); }
+.tier-dot[data-tier="t5"]{ background: var(--t5); }
 
 /* main */
 .pmain{
@@ -408,8 +409,8 @@ body[data-theme="dark"] .se-hint{ color: #EAC26B; }
   animation: bubbleFloat var(--fd, 6.5s) ease-in-out var(--fdelay, 0s) infinite alternate;
   transition: box-shadow .55s ease;
 }
-/* Tier 4 (30%+) — delicate outer highlight ring & glow that spotlights consensus */
-.bubble[data-tier="t4"] .bubble-float{
+/* Tier 5 (1위 대비 80%+) — delicate outer highlight ring & glow that spotlights the consensus */
+.bubble[data-tier="t5"] .bubble-float{
   box-shadow:
     0 0 0 3px rgba(var(--glow-rgb, 195,82,57), .30),
     0 0 0 8px rgba(var(--glow-rgb, 195,82,57), .11),
@@ -491,6 +492,51 @@ body[data-theme="dark"] .se-hint{ color: #EAC26B; }
   100%{ box-shadow: 0 0 0 28px rgba(231,111,81,0), 0 10px 24px rgba(28,36,32,.15); transform: scale(1); }
 }
 .bubble.is-leaving{ opacity: 0; pointer-events: none; }
+
+/* ==========================================================================
+   Word Cloud (워드클라우드형) — Mentimeter-style pure typography
+   ========================================================================== */
+.layer--cloud{ position: absolute; inset: 0; overflow: hidden; }
+.cw-word{
+  position: absolute; left: 0; top: 0;
+  transform: translate(-50%, -50%);
+  border: 0; background: none; padding: 0; margin: 0;
+  line-height: 1; letter-spacing: -0.035em;
+  color: var(--wcol, var(--ink));
+  font-family: var(--font-sans);
+  white-space: nowrap; word-break: keep-all;
+  cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+  transition:
+    left .8s cubic-bezier(.22,.9,.32,1.04),
+    top .8s cubic-bezier(.22,.9,.32,1.04),
+    font-size .7s cubic-bezier(.22,.9,.32,1.02),
+    color .55s ease, opacity .28s ease,
+    transform .22s cubic-bezier(.3,1.5,.5,1);
+  will-change: left, top;
+}
+.cw-word:focus-visible{ outline: 2.5px solid var(--forest); outline-offset: 4px; border-radius: 8px; }
+.cw-txt{ display: inline-block; pointer-events: none; }
+.cw-word.is-hot, .cw-word.is-pinned{ z-index: 6; transform: translate(-50%, -50%) scale(1.09); }
+.layer--cloud.is-hovering .cw-word{ opacity: .24; }
+.layer--cloud.is-hovering .cw-word.is-hot{ opacity: 1; }
+.layer--cloud.is-hovering .cw-word.is-hot .cw-txt{ text-shadow: 0 3px 18px rgba(28,36,32,.16); }
+body[data-theme="dark"] .layer--cloud.is-hovering .cw-word.is-hot .cw-txt{ text-shadow: 0 3px 20px rgba(0,0,0,.55); }
+.cw-word.is-new{ animation: cwIn .58s var(--ease-pop) both; transform-origin: center; }
+@keyframes cwIn{ from{ opacity: 0; transform: translate(-50%,-50%) scale(.35); } to{ opacity: 1; transform: translate(-50%,-50%) scale(1); } }
+.cw-word.is-pop .cw-txt{ animation: cwPop .48s cubic-bezier(.3,1.6,.5,1); }
+@keyframes cwPop{ 0%{ transform: scale(1); } 45%{ transform: scale(1.14); } 100%{ transform: scale(1); } }
+.cw-word.is-pulse .cw-txt{ animation: cwPulse .6s ease-out; }
+@keyframes cwPulse{ 0%{ transform: scale(1); } 30%{ transform: scale(1.09); } 100%{ transform: scale(1); } }
+.cw-word.is-leaving{ opacity: 0 !important; pointer-events: none; }
+.cw-tip{
+  position: absolute; z-index: 20; transform: translateX(-50%);
+  background: var(--ink); color: var(--bg);
+  padding: 8px 13px; border-radius: 12px;
+  font-size: 13px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap;
+  pointer-events: none; box-shadow: var(--shadow-md);
+  animation: cwTipIn .16s ease both;
+}
+@keyframes cwTipIn{ from{ opacity: 0; } to{ opacity: 1; } }
 
 /* ==========================================================================
    Bars (막대그래프형)
@@ -1159,7 +1205,7 @@ body[data-theme="dark"] .viewswitch-btn.is-active{ background: #F5F0E6; color: #
 
 @media (prefers-reduced-motion: reduce){
   .bubble-float, .se-illus{ animation: none !important; }
-  .bubble, .bar-fill, .donut-seg{ transition-duration: .01ms !important; }
+  .bubble, .bar-fill, .donut-seg, .cw-word{ transition-duration: .01ms !important; }
   *{ animation-duration: .01ms !important; }
 }
 
@@ -1234,11 +1280,12 @@ body[data-theme="dark"] .viewswitch-btn.is-active{ background: #F5F0E6; color: #
           <div class="counter-live"><span class="live-dot"></span>LIVE</div>
           <div class="counter-num-row"><span id="respNum" class="counter-num">0</span><span class="counter-unit">개의 응답</span></div>
         </div>
-        <div class="tier-legend" id="tierLegend" role="note" aria-label="응답 비율별 색상 구간">
-          <span class="tier-key"><i class="tier-dot" data-tier="t1"></i>1~9%</span>
-          <span class="tier-key"><i class="tier-dot" data-tier="t2"></i>10~19%</span>
-          <span class="tier-key"><i class="tier-dot" data-tier="t3"></i>20~29%</span>
-          <span class="tier-key"><i class="tier-dot" data-tier="t4"></i>30%+</span>
+        <div class="tier-legend" id="tierLegend" role="note" aria-label="1위 대비 응답 비율별 색상 구간">
+          <span class="tier-key" title="1위 대비 80% 이상 · 핵심"><i class="tier-dot" data-tier="t5"></i>1위권</span>
+          <span class="tier-key" title="1위 대비 58~79% · 강세"><i class="tier-dot" data-tier="t4"></i>강세</span>
+          <span class="tier-key" title="1위 대비 38~57% · 중상위"><i class="tier-dot" data-tier="t3"></i>중상위</span>
+          <span class="tier-key" title="1위 대비 24~37% · 중위"><i class="tier-dot" data-tier="t2"></i>중위</span>
+          <span class="tier-key" title="1위 대비 24% 미만 · 소수"><i class="tier-dot" data-tier="t1"></i>소수</span>
         </div>
       </div>
     </section>
@@ -1309,11 +1356,15 @@ body[data-theme="dark"] .viewswitch-btn.is-active{ background: #F5F0E6; color: #
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="10" r="4.6"/><circle cx="17" cy="15.5" r="3.2"/><circle cx="16.5" cy="6.5" r="2"/><path d="M6 14.5c-.4 1.5-1.4 2.6-2.8 3.1" stroke-linecap="round"/></svg>
           말풍선형
         </button>
-        <button class="viewswitch-btn" type="button" role="tab" aria-selected="false" data-view="bars" title="막대그래프형 (2)">
+        <button class="viewswitch-btn" type="button" role="tab" aria-selected="false" data-view="cloud" title="워드클라우드 (2)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h12M18.5 6H20M4 12h6M12.5 12H20M4 18h9"/></svg>
+          워드클라우드
+        </button>
+        <button class="viewswitch-btn" type="button" role="tab" aria-selected="false" data-view="bars" title="막대그래프형 (3)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h14M4 12h9M4 18h5"/></svg>
           막대그래프형
         </button>
-        <button class="viewswitch-btn" type="button" role="tab" aria-selected="false" data-view="donut" title="도넛형 (3)">
+        <button class="viewswitch-btn" type="button" role="tab" aria-selected="false" data-view="donut" title="도넛형 (4)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="7.5" opacity=".25"/><path d="M12 4.5A7.5 7.5 0 0 1 19.2 14.8" stroke-linecap="round"/></svg>
           도넛형
         </button>
@@ -1531,7 +1582,7 @@ body[data-theme="dark"] .viewswitch-btn.is-active{ background: #F5F0E6; color: #
       <section class="set-sec">
         <h3>키보드 단축키 <span class="tag-opt">강사 화면</span></h3>
         <div class="keys">
-          <div class="key-row"><span>말풍선 · 막대 · 도넛 전환</span><span><span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span></span></div>
+          <div class="key-row"><span>말풍선 · 워드클라우드 · 막대 · 도넛 전환</span><span><span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span> <span class="kbd">4</span></span></div>
           <div class="key-row"><span>이전 · 다음 질문</span><span><span class="kbd">←</span> <span class="kbd">→</span></span></div>
           <div class="key-row"><span>질문 관리 열기</span><span><span class="kbd">Q</span></span></div>
           <div class="key-row"><span>프로젝터 다크 모드</span><span><span class="kbd">D</span></span></div>
@@ -3919,41 +3970,63 @@ var qrcode = function() {
   var PALETTE = ['#1F6E5C', '#E76F51', '#E9B44C', '#4C7A96', '#C97B84', '#6E8F6B'];
   var DARK_INK_COLORS = { '#E9B44C': true };
   var ETC_COLOR = '#9AA69F';
-  var VIEWS = ['bubbles', 'bars', 'donut'];
+  var VIEWS = ['bubbles', 'cloud', 'bars', 'donut'];
 
   /* ------------------------------------------------------------------------
-     4-tier percentage color system — one mapping shared by Bubbles, Bars & Donut
-       1~9%   t1 소수 : Muted Mist Slate
-       10~19% t2 관심 : COAVE Sage Teal
-       20~29% t3 강세 : Warm Marigold
-       30%+   t4 주목 : Hero Terracotta Coral
-     Every tier is tuned so text on the fill stays >= 4.5:1 contrast
-     (white on t1/t2/t4, deep ink on marigold t3) in light and dark projector mode.
+     5-tier RELATIVE color system — one mapping shared by Bubbles, Word Cloud,
+     Bars, Donut and PNG export.
+       ratio = count / maxCount  (상대 1위 대비 비율, 0..1)
+       t5  >= 0.80   1위권 · 핵심   Hero Terracotta Coral
+       t4  >= 0.58   강세          Warm Marigold / Amber
+       t3  >= 0.38   중상위        COAVE Sage Teal
+       t2  >= 0.24   중위          Steel Blue
+       t1  <  0.24   소수 · 씨앗   Dusty Violet / Plum
+     Exact vote count & raw % stay in every label/tooltip. Coloring by RATIO
+     (not raw %) keeps all 5 hues alive even with 400+ responses spread over
+     12+ words. Each theme tier provides: bg/top/bottom/fg for fills, accent
+     for % pills, and text for words drawn directly on the canvas (>= 4.5:1).
      ------------------------------------------------------------------------ */
-  var TIER_ORDER = ['t1', 't2', 't3', 't4'];
-  var TIER_RANGES = { t1: '1~9%', t2: '10~19%', t3: '20~29%', t4: '30%+' };
-  var TIER_NAMES = { t1: '소수', t2: '관심', t3: '강세', t4: '주목' };
+  var TIER_ORDER = ['t1', 't2', 't3', 't4', 't5'];
+  var TIER_NAMES = { t1: '소수', t2: '중위', t3: '중상위', t4: '강세', t5: '1위권' };
+  var TIER_RANGES = {
+    t1: '1위 대비 24% 미만', t2: '1위 대비 24~37%', t3: '1위 대비 38~57%',
+    t4: '1위 대비 58~79%', t5: '1위 대비 80% 이상'
+  };
+  var TIER_MIN_RATIO = { t1: 0, t2: 0.24, t3: 0.38, t4: 0.58, t5: 0.80 };
   var TIER_THEMES = {
     light: {
-      t1: { bg: '#697981', top: '#939FA4', bottom: '#505C62', fg: '#FFFFFF', inkKey: 'light', accent: '#3F494D', rgb: '105,121,129' },
-      t2: { bg: '#4D8070', top: '#7BA195', bottom: '#3C6457', fg: '#FFFFFF', inkKey: 'light', accent: '#2E4D43', rgb: '77,128,112' },
-      t3: { bg: '#DF9B35', top: '#E7B56A', bottom: '#B27C2A', fg: '#2B1D04', inkKey: 'dark',  accent: '#865D20', rgb: '223,155,53' },
-      t4: { bg: '#C35239', top: '#D17C69', bottom: '#98402C', fg: '#FFFFFF', inkKey: 'light', accent: '#753122', rgb: '195,82,57' }
+      t1: { bg: '#745C8A', top: '#917BA5', bottom: '#5A476C', fg: '#FFFFFF', inkKey: 'light', accent: '#6A527F', text: '#6A527F', rgb: '116,92,138' },
+      t2: { bg: '#436C96', top: '#6989AC', bottom: '#33547A', fg: '#FFFFFF', inkKey: 'light', accent: '#3D638C', text: '#3D638C', rgb: '67,108,150' },
+      t3: { bg: '#367567', top: '#5B9587', bottom: '#285C50', fg: '#FFFFFF', inkKey: 'light', accent: '#2F6A5C', text: '#2F6A5C', rgb: '54,117,103' },
+      t4: { bg: '#D69128', top: '#E2AA52', bottom: '#A8701C', fg: '#2B1D04', inkKey: 'dark',  accent: '#9C5D06', text: '#9C5D06', rgb: '214,145,40' },
+      t5: { bg: '#C24A33', top: '#D46A53', bottom: '#963624', fg: '#FFFFFF', inkKey: 'light', accent: '#B8432C', text: '#B8432C', rgb: '194,74,51' }
     },
     dark: {
-      t1: { bg: '#637984', top: '#85969F', bottom: '#4B5C64', fg: '#FFFFFF', inkKey: 'light', accent: '#A5B1B8', rgb: '99,121,132' },
-      t2: { bg: '#4A806E', top: '#759E91', bottom: '#3A6456', fg: '#FFFFFF', inkKey: 'light', accent: '#96B5AB', rgb: '74,128,110' },
-      t3: { bg: '#EAB14D', top: '#EFC274', bottom: '#C0913F', fg: '#2B1D04', inkKey: 'dark',  accent: '#F3D298', rgb: '234,177,77' },
-      t4: { bg: '#EA7256', top: '#EF917B', bottom: '#C05D47', fg: '#2B1D04', inkKey: 'dark',  accent: '#F5B3A1', rgb: '234,114,86' }
+      t1: { bg: '#A98FC4', top: '#BCA6D2', bottom: '#8670A0', fg: '#1D1226', inkKey: 'dark',  accent: '#A98FC4', text: '#A98FC4', rgb: '169,143,196' },
+      t2: { bg: '#73A2D4', top: '#92B8E0', bottom: '#5A82AB', fg: '#0E1B2A', inkKey: 'dark',  accent: '#73A2D4', text: '#73A2D4', rgb: '115,162,212' },
+      t3: { bg: '#59AE99', top: '#7FC2B1', bottom: '#468A79', fg: '#0D1F1A', inkKey: 'dark',  accent: '#59AE99', text: '#59AE99', rgb: '89,174,153' },
+      t4: { bg: '#F0B64F', top: '#F4C875', bottom: '#C7933E', fg: '#2B1D04', inkKey: 'dark',  accent: '#F0B64F', text: '#F0B64F', rgb: '240,182,79' },
+      t5: { bg: '#EE7458', top: '#F5947C', bottom: '#C85C43', fg: '#2B1D04', inkKey: 'dark',  accent: '#EE7458', text: '#EE7458', rgb: '238,116,88' }
     }
   };
-  function tierForPct(pct, theme) {
-    var p = Math.round((Number(pct) || 0) * 100);
-    var key = p >= 30 ? 't4' : p >= 20 ? 't3' : p >= 10 ? 't2' : 't1';
+  function tierKeyForRatio(ratio) {
+    var r = Number(ratio) || 0;
+    if (r >= TIER_MIN_RATIO.t5) return 't5';
+    if (r >= TIER_MIN_RATIO.t4) return 't4';
+    if (r >= TIER_MIN_RATIO.t3) return 't3';
+    if (r >= TIER_MIN_RATIO.t2) return 't2';
+    return 't1';
+  }
+  // item: { count } — caller passes the current maxCount (the #1 answer's count)
+  function tierForItem(item, maxCount, theme) {
+    var count = item && typeof item === 'object' ? (Number(item.count) || 0) : 0;
+    var ratio = maxCount > 0 ? clamp(count / maxCount, 0, 1) : 0;
+    var key = tierKeyForRatio(ratio);
     var th = (theme || (app && app.theme) || (document.body && document.body.dataset.theme) || 'light') === 'dark' ? 'dark' : 'light';
     var c = TIER_THEMES[th][key];
     return {
       key: key,
+      ratio: ratio,
       label: TIER_RANGES[key],
       name: TIER_NAMES[key],
       bg: c.bg,
@@ -3962,6 +4035,7 @@ var qrcode = function() {
       gradientBottom: c.bottom,
       stroke: c.bg,
       accent: c.accent,
+      text: c.text,
       rgb: c.rgb,
       inkKey: c.inkKey,
       soft: 'rgba(' + c.rgb + ',.14)'
@@ -4396,6 +4470,8 @@ var qrcode = function() {
     agg: null,
     layerKind: null,
     bubbleEls: new Map(),
+    cloudEls: new Map(),
+    cloudPinned: null,
     barEls: new Map(),
     donutSegs: new Map(),
     donutLegend: new Map(),
@@ -4734,6 +4810,7 @@ var qrcode = function() {
 
   function resetVizCaches() {
     app.bubbleEls = new Map(); app.barEls = new Map();
+    app.cloudEls = new Map(); app.cloudPinned = null;
     app.donutSegs = new Map(); app.donutLegend = new Map();
     app.donutSlices = []; app.donutFocus = null; app.pinnedBubble = null;
   }
@@ -4759,6 +4836,7 @@ var qrcode = function() {
       app.layerKind = view;
     }
     if (view === 'bubbles') renderBubbles(agg);
+    else if (view === 'cloud') renderCloud(agg);
     else if (view === 'bars') renderBars(agg);
     else renderDonut(agg);
   }
@@ -4900,6 +4978,8 @@ var qrcode = function() {
     if (W < 40 || H < 40) return;
     var list = prepareCloudItems(agg.items, 26);
     if (!list.length) return;
+    var maxCount = 0;
+    list.forEach(function (x) { if (x.count > maxCount) maxCount = x.count; });
     var laid = computeBubbleLayout(list, W, H);
     var map = app.bubbleEls;
     var alive = {};
@@ -4933,7 +5013,7 @@ var qrcode = function() {
         el.style.setProperty('--fdelay', (-((i * 0.83) % 4)).toFixed(2) + 's');
       }
       var d = Math.max(24, Math.round(it.r * 2));
-      var tr = tierForPct(it.pct);
+      var tr = tierForItem(it, maxCount);
       rec.el.style.setProperty('--c', tr.bg);
       rec.el.style.setProperty('--cl', tr.gradientTop);
       rec.el.style.setProperty('--cd', tr.gradientBottom);
@@ -5003,6 +5083,295 @@ var qrcode = function() {
   }
 
   /* ------------------------------------------------------------------------
+     Word Cloud layout (워드클라우드형) — Mentimeter-style typographic cloud
+     Pure horizontal Korean typography, #1 word at the visual center, every
+     other word spirals tightly outward with AABB collision (zero overlap).
+     ------------------------------------------------------------------------ */
+  var CLOUD_MAX_WORDS = 48;
+  var _cloudMeasure = null;
+  function cloudMeasureCtx() {
+    if (!_cloudMeasure) {
+      try { _cloudMeasure = document.createElement('canvas').getContext('2d'); } catch (e) { _cloudMeasure = null; }
+    }
+    return _cloudMeasure;
+  }
+  function cloudFont(weight, fs) {
+    return weight + ' ' + fs + 'px "Noto Sans KR", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+  }
+  function cloudMeasureWidth(label, fs, weight) {
+    var ctx = cloudMeasureCtx();
+    if (ctx) {
+      try {
+        ctx.font = cloudFont(weight, fs.toFixed(2));
+        var w = ctx.measureText(String(label)).width;
+        if (w > 0) return w;
+      } catch (e) { /* fall through */ }
+    }
+    return Math.max(1, charLen(label)) * fs * 0.96;
+  }
+  function cloudWeightForTier(key) {
+    return key === 't5' ? 900 : key === 't4' ? 800 : key === 't3' ? 700 : 600;
+  }
+  function cloudSizeWeight(ratio) {
+    return 0.30 + 0.70 * Math.pow(clamp(ratio, 0, 1), 0.9);
+  }
+
+  function computeCloudLayout(items, W, H, theme) {
+    var n = items.length;
+    if (!n || W < 60 || H < 60) return [];
+    var pad = Math.max(14, Math.min(W, H) * 0.045);
+    var availW = W - pad * 2, availH = H - pad * 2;
+    var cx = W / 2, cy = H / 2;
+    var maxCount = 1;
+    for (var k = 0; k < n; k++) if (items[k].count > maxCount) maxCount = items[k].count;
+
+    var base = items.map(function (it) {
+      var tier = tierForItem(it, maxCount, theme);
+      var sw = cloudSizeWeight(tier.ratio);
+      var weight = cloudWeightForTier(tier.key);
+      var fs100 = 100 * sw;
+      return {
+        item: it, tier: tier, sw: sw, weight: weight,
+        w100: cloudMeasureWidth(it.label, fs100, weight) + fs100 * 0.34,
+        h100: fs100 * 1.20
+      };
+    });
+    var total100 = 0;
+    base.forEach(function (b) { total100 += b.w100 * b.h100; });
+    var fill = n <= 5 ? 0.44 : n <= 12 ? 0.50 : n <= 24 ? 0.58 : 0.62;
+    var sizeBase = 100 * Math.sqrt((fill * availW * availH) / Math.max(1, total100));
+    var minSw = 1;
+    base.forEach(function (b) { if (b.sw < minSw) minSw = b.sw; });
+    if (sizeBase * minSw < 11) sizeBase = 11 / minSw;      // keep the smallest words legible
+    var maxFsCap = Math.min(availW, availH) * 0.24;
+    if (sizeBase > maxFsCap) sizeBase = maxFsCap;           // #1 word never overwhelms the stage
+
+    var ex = clamp(Math.sqrt(availW / availH), 0.92, 1.42);
+    var ey = clamp(Math.sqrt(availH / availW), 0.80, 1.15);
+
+    function attempt(list, scale) {
+      var placed = [];
+      var factor = sizeBase * scale / 100;
+      var gap = Math.max(4, Math.min(9, sizeBase * scale * 0.075));
+      for (var i = 0; i < list.length; i++) {
+        var b = list[i];
+        var fs = 100 * b.sw * factor;
+        var w = b.w100 * factor + gap * 0.5;
+        var h = b.h100 * factor + gap * 0.5;
+        var hw = w / 2, hh = h / 2;
+        var px = cx, py = cy, ok = false;
+        if (i === 0) {
+          if (cx - hw >= pad && cx + hw <= W - pad && cy - hh >= pad && cy + hh <= H - pad) ok = true;
+        } else {
+          for (var t = 1; t < 36000; t++) {
+            var r = 2.0 * Math.sqrt(t);
+            var a = t * 2.399963229728653;
+            var x = cx + r * Math.cos(a) * ex;
+            var y = cy + r * Math.sin(a) * ey;
+            if (x - hw < pad || x + hw > W - pad || y - hh < pad || y + hh > H - pad) continue;
+            var hit = false;
+            for (var j = 0; j < placed.length; j++) {
+              var q = placed[j];
+              if (Math.abs(x - q.x) < hw + q.hw + gap && Math.abs(y - q.y) < hh + q.hh + gap) { hit = true; break; }
+            }
+            if (!hit) { px = x; py = y; ok = true; break; }
+          }
+        }
+        if (!ok) return null;
+        placed.push({ b: b, fs: fs, w: w, h: h, hw: hw, hh: hh, x: px, y: py });
+      }
+      return placed;
+    }
+
+    var list = base.slice();
+    var placed = null, scale = 1;
+    for (var tries = 0; tries < 16; tries++) {
+      placed = attempt(list, scale);
+      if (placed) break;
+      if (scale > 0.55) { scale *= 0.94; continue; }
+      if (list.length > 1) { list = list.slice(0, -1); scale = Math.min(1, 0.94); continue; }
+      break;
+    }
+    if (!placed) return [];
+
+    // recenter the cluster inside the stage (never past the padded bounds)
+    var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    placed.forEach(function (p) {
+      minX = Math.min(minX, p.x - p.hw); minY = Math.min(minY, p.y - p.hh);
+      maxX = Math.max(maxX, p.x + p.hw); maxY = Math.max(maxY, p.y + p.hh);
+    });
+    var dx = (W - (minX + maxX)) / 2, dy = (H - (minY + maxY)) / 2;
+    if (minX + dx < pad) dx = pad - minX;
+    if (maxX + dx > W - pad) dx = W - pad - maxX;
+    if (minY + dy < pad) dy = pad - minY;
+    if (maxY + dy > H - pad) dy = H - pad - maxY;
+
+    return placed.map(function (p) {
+      return {
+        key: p.b.item.key,
+        label: p.b.item.label,
+        count: p.b.item.count,
+        pct: p.b.item.pct,
+        tier: p.b.tier,
+        weight: p.b.weight,
+        fs: p.fs,
+        w: p.w,
+        h: p.h,
+        x: p.x + dx,
+        y: p.y + dy
+      };
+    });
+  }
+
+  function cloudTipFor(host) {
+    if (!host._tip || host._tip.parentNode !== host) {
+      var tip = document.createElement('div');
+      tip.className = 'cw-tip';
+      tip.hidden = true;
+      host.appendChild(tip);
+      host._tip = tip;
+    }
+    return host._tip;
+  }
+  function cloudPositionTip(rec) {
+    var host = rec.el.parentNode;
+    if (!host || !host._tip) return;
+    var tip = host._tip;
+    var W = host.clientWidth, H = host.clientHeight;
+    tip.textContent = rec.label + ' · ' + rec.count + '개 응답 (' + rec.pct + '%)';
+    tip.hidden = false;
+    var tw = tip.offsetWidth, th = tip.offsetHeight;
+    var left = clamp(rec.x, tw / 2 + 10, Math.max(tw / 2 + 10, W - tw / 2 - 10));
+    var top = rec.y + rec.hh + 8;
+    if (top + th > H - 6) top = rec.y - rec.hh - th - 8;
+    if (top < 6) top = 6;
+    tip.style.left = left.toFixed(1) + 'px';
+    tip.style.top = top.toFixed(1) + 'px';
+  }
+  function cloudHot(rec, on) {
+    var host = rec.el.parentNode;
+    if (!host) return;
+    if (on) {
+      host.classList.add('is-hovering');
+      rec.el.classList.add('is-hot');
+      cloudPositionTip(rec);
+    } else {
+      rec.el.classList.remove('is-hot');
+      host.classList.remove('is-hovering');
+      if (host._tip) host._tip.hidden = true;
+    }
+  }
+  function cloudPin(rec) {
+    var host = rec.el.parentNode;
+    if (!host) return;
+    if (app.cloudPinned && app.cloudPinned !== rec) {
+      app.cloudPinned.el.classList.remove('is-pinned', 'is-hot');
+    }
+    var on = !rec.el.classList.contains('is-pinned');
+    if (on) {
+      rec.el.classList.add('is-pinned', 'is-hot');
+      host.classList.add('is-hovering');
+      app.cloudPinned = rec;
+      cloudPositionTip(rec);
+    } else {
+      rec.el.classList.remove('is-pinned');
+      if (app.cloudPinned === rec) app.cloudPinned = null;
+      cloudHot(rec, false);
+    }
+    rec.el.classList.remove('is-pulse');
+    void rec.el.offsetWidth;
+    rec.el.classList.add('is-pulse');
+    clearTimeout(rec.pulseT);
+    rec.pulseT = setTimeout(function () { rec.el.classList.remove('is-pulse'); }, 660);
+  }
+  function clearCloudPins() {
+    if (!app.cloudPinned) return;
+    var rec = app.cloudPinned;
+    app.cloudPinned = null;
+    rec.el.classList.remove('is-pinned', 'is-hot');
+    var host = rec.el.parentNode;
+    if (host) { host.classList.remove('is-hovering'); if (host._tip) host._tip.hidden = true; }
+  }
+
+  function renderCloud(agg) {
+    var host = getLayer('cloud', 'layer layer--cloud');
+    var W = host.clientWidth, H = host.clientHeight;
+    if (W < 40 || H < 40) return;
+    var list = prepareCloudItems(agg.items, CLOUD_MAX_WORDS);
+    if (!list.length) return;
+    cloudTipFor(host);
+    var laid = computeCloudLayout(list, W, H, app.theme);
+    if (!laid.length) return;
+    var map = app.cloudEls;
+    var alive = {};
+    var newIdx = 0;
+    laid.forEach(function (it, i) {
+      alive[it.key] = true;
+      var rec = map.get(it.key);
+      var isNew = !rec;
+      if (isNew) {
+        var el = document.createElement('button');
+        el.type = 'button';
+        el.className = 'cw-word';
+        el.innerHTML = '<span class="cw-txt"></span>';
+        el.setAttribute('role', 'img');
+        el.addEventListener('click', function (ev) { ev.stopPropagation(); cloudPin(rec); });
+        el.addEventListener('mouseenter', function () { cloudHot(rec, true); });
+        el.addEventListener('mouseleave', function () { if (!rec.el.classList.contains('is-pinned')) cloudHot(rec, false); });
+        el.addEventListener('focus', function () { cloudHot(rec, true); });
+        el.addEventListener('blur', function () { if (!rec.el.classList.contains('is-pinned')) cloudHot(rec, false); });
+        rec = { el: el, txt: el.firstChild, count: null, pct: null, x: 0, y: 0, hh: 0, w: 0, h: 0, label: '', lastCount: null, popT: null, pulseT: null };
+        map.set(it.key, rec);
+        host.appendChild(el);
+      }
+      var pct = Math.round(it.pct * 100);
+      rec.label = it.label;
+      rec.count = it.count;
+      rec.pct = pct;
+      rec.x = it.x; rec.y = it.y; rec.hh = it.h / 2; rec.w = it.w; rec.h = it.h;
+      rec.el.style.left = it.x.toFixed(1) + 'px';
+      rec.el.style.top = it.y.toFixed(1) + 'px';
+      rec.el.style.fontSize = it.fs.toFixed(1) + 'px';
+      rec.el.style.fontWeight = String(it.weight);
+      rec.el.style.setProperty('--wcol', it.tier.text);
+      rec.el.dataset.tier = it.tier.key;
+      rec.el.style.zIndex = String(10 + Math.max(0, laid.length - 1 - i));
+      rec.txt.textContent = it.label;
+      rec.el.setAttribute('aria-label', it.label + ', ' + it.count + '개 응답, ' + pct + '퍼센트, ' + it.tier.name);
+      if (isNew) {
+        rec.el.classList.add('is-new');
+        rec.el.style.animationDelay = (newIdx * 35) + 'ms';
+        (function (r, delay) {
+          setTimeout(function () { r.el.classList.remove('is-new'); r.el.style.animationDelay = ''; }, 640 + delay);
+        })(rec, newIdx * 35);
+        newIdx++;
+        rec.lastCount = it.count;
+      } else if (rec.lastCount !== it.count) {
+        rec.lastCount = it.count;
+        rec.el.classList.remove('is-pop');
+        void rec.el.offsetWidth;
+        rec.el.classList.add('is-pop');
+        clearTimeout(rec.popT);
+        rec.popT = setTimeout(function () { rec.el.classList.remove('is-pop'); }, 520);
+      }
+    });
+    // keep a tooltip / pinned word aligned after the words have moved
+    if (app.cloudPinned && app.cloudPinned.el.parentNode === host) cloudPositionTip(app.cloudPinned);
+    Array.from(map.keys()).forEach(function (key) {
+      if (alive[key]) return;
+      var rec = map.get(key);
+      map.delete(key);
+      if (app.cloudPinned === rec) {
+        app.cloudPinned = null;
+        host.classList.remove('is-hovering');
+        if (host._tip) host._tip.hidden = true;
+      }
+      rec.el.classList.add('is-leaving');
+      setTimeout(function () { if (rec.el.parentNode) rec.el.parentNode.removeChild(rec.el); }, 320);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      Bar chart rendering
      ------------------------------------------------------------------------ */
   function renderBars(agg) {
@@ -5038,7 +5407,7 @@ var qrcode = function() {
       // CSS color/size transitions running smoothly on the same element.
       rec.row.style.order = String(i);
       var pct = agg.total ? Math.round(it.count / agg.total * 100) : 0;
-      var tr = tierForPct(agg.total ? it.count / agg.total : 0);
+      var tr = tierForItem(it, maxCount);
       rec.rank.textContent = String(i + 1);
       rec.label.textContent = it.label;
       rec.label.title = it.label;
@@ -5096,6 +5465,8 @@ var qrcode = function() {
     var total = slices.reduce(function (s, x) { return s + x.count; }, 0) || agg.total || 1;
     app.donutSlices = slices;
     app.donutTotal = total;
+    var maxSlice = 0;
+    slices.forEach(function (s) { if (s.count > maxSlice) maxSlice = s.count; });
 
     var R = 118, C = 2 * Math.PI * R;
     var segsG = host.querySelector('.donut-segs');
@@ -5105,10 +5476,10 @@ var qrcode = function() {
     var acc = 0;
     slices.forEach(function (s, i) {
       aliveSeg[s.key] = true;
-      var tr = tierForPct(s.count / total);
+      var tr = tierForItem(s, maxSlice);
       var frac = s.count / total;
       var raw = frac * C;
-      var gap = slices.length > 1 ? Math.min(5, raw * 0.22) : 0;
+      var gap = slices.length > 1 ? Math.min(6, raw * 0.26) : 0;
       var len = Math.max(0.001, raw - gap);
       var start = acc + gap / 2;
       acc += raw;
@@ -5150,7 +5521,7 @@ var qrcode = function() {
 
     slices.forEach(function (s, i) {
       aliveLeg[s.key] = true;
-      var tr = tierForPct(s.count / total);
+      var tr = tierForItem(s, maxSlice);
       var rec = legMap.get(s.key);
       if (!rec) {
         var el = document.createElement('div');
@@ -5897,6 +6268,7 @@ var qrcode = function() {
     var area = { x: 72, y: 290, w: 1456, h: 505 };
     if (view === 'bars') drawExportBars(ctx, agg, area, C, dark);
     else if (view === 'donut') drawExportDonut(ctx, agg, area, C, dark);
+    else if (view === 'cloud') drawExportCloud(ctx, agg, area, C, dark);
     else drawExportBubbles(ctx, agg, area, C, dark);
 
     // footer
@@ -5913,10 +6285,12 @@ var qrcode = function() {
   function drawExportBubbles(ctx, agg, area, C, dark) {
     var th = dark ? 'dark' : 'light';
     var list = prepareCloudItems(agg.items, 24);
+    var maxCount = 0;
+    list.forEach(function (x) { if (x.count > maxCount) maxCount = x.count; });
     var laid = computeBubbleLayout(list, area.w, area.h);
     laid.forEach(function (it, i) {
       var x = area.x + it.x, y = area.y + it.y, r = it.r;
-      var tr = tierForPct(it.pct, th);
+      var tr = tierForItem(it, maxCount, th);
       // tail (speech bubble swoosh)
       ctx.fillStyle = tr.bg;
       ctx.beginPath();
@@ -5933,7 +6307,7 @@ var qrcode = function() {
       // circle
       var gr = ctx.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r * 1.05);
       gr.addColorStop(0, tr.gradientTop); gr.addColorStop(0.58, tr.bg); gr.addColorStop(1, tr.gradientBottom);
-      if (tr.key === 't4') {
+      if (tr.key === 't5') {
         ctx.beginPath(); ctx.arc(x, y, r + 5, 0, Math.PI * 2);
         ctx.strokeStyle = 'rgba(' + tr.rgb + ',.28)'; ctx.lineWidth = 4; ctx.stroke();
       }
@@ -6010,7 +6384,7 @@ var qrcode = function() {
       ctx.fillStyle = dark ? '#1E2D27' : '#F1ECE2'; ctx.fill();
       if (it.count > 0) {
         var w = Math.max(trackH, fullW * (it.count / maxCount));
-        var tr = tierForPct(agg.total ? it.count / agg.total : 0, dark ? 'dark' : 'light');
+        var tr = tierForItem(it, maxCount, dark ? 'dark' : 'light');
         var lg = ctx.createLinearGradient(labelX, 0, labelX + w, 0);
         lg.addColorStop(0, tr.bg); lg.addColorStop(1, tr.gradientTop);
         rr(ctx, labelX, trackY, Math.min(w, fullW), trackH, trackH / 2);
@@ -6031,6 +6405,9 @@ var qrcode = function() {
       slices = top;
     }
     var total = slices.reduce(function (s, x) { return s + x.count; }, 0) || agg.total || 1;
+    var maxSlice = 0;
+    slices.forEach(function (s) { if (s.count > maxSlice) maxSlice = s.count; });
+    var th = dark ? 'dark' : 'light';
     var cx = area.x + area.w * 0.29, cy = area.y + area.h / 2;
     var R = Math.min(area.h * 0.42, area.w * 0.24), thick = R * 0.38;
     ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
@@ -6039,7 +6416,7 @@ var qrcode = function() {
     var gapAng = slices.length > 1 ? 0.016 : 0;
     slices.forEach(function (s) {
       var ang = (s.count / total) * Math.PI * 2;
-      var tr = tierForPct(s.count / total, dark ? 'dark' : 'light');
+      var tr = tierForItem(s, maxSlice, th);
       if (ang > gapAng * 1.5) {
         ctx.beginPath(); ctx.arc(cx, cy, R, a0 + gapAng / 2, a0 + ang - gapAng / 2);
         ctx.strokeStyle = tr.bg; ctx.lineWidth = thick; ctx.lineCap = 'butt'; ctx.stroke();
@@ -6056,7 +6433,7 @@ var qrcode = function() {
     var rowH = Math.min(46, area.h / Math.max(1, slices.length));
     var ly = area.y + (area.h - rowH * slices.length) / 2 + rowH * 0.62;
     slices.forEach(function (s) {
-      var tr = tierForPct(s.count / total, dark ? 'dark' : 'light');
+      var tr = tierForItem(s, maxSlice, th);
       ctx.fillStyle = tr.bg; rr(ctx, lx, ly - 15, 14, 14, 4); ctx.fill();
       ctx.textAlign = 'left'; ctx.fillStyle = C.ink; ctx.font = '700 20px "Noto Sans KR", "Noto Sans CJK KR", sans-serif';
       var lbl = String(s.label);
@@ -6071,6 +6448,22 @@ var qrcode = function() {
       ly += rowH;
     });
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  }
+
+  function drawExportCloud(ctx, agg, area, C, dark) {
+    var th = dark ? 'dark' : 'light';
+    var list = prepareCloudItems(agg.items, CLOUD_MAX_WORDS);
+    if (!list.length) return;
+    var placed = computeCloudLayout(list, area.w, area.h, th);
+    placed.forEach(function (it) {
+      ctx.fillStyle = it.tier.text;
+      ctx.font = cloudFont(it.weight, it.fs.toFixed(1));
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(it.label, area.x + it.x, area.y + it.y + it.fs * 0.03);
+    });
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
   }
 
   /* ------------------------------------------------------------------------
@@ -6135,6 +6528,8 @@ var qrcode = function() {
       b.classList.toggle('is-active', on);
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
+    var st = $('#stage');
+    if (st) st.dataset.view = app.view;
   }
 
   /* ------------------------------------------------------------------------
@@ -6508,6 +6903,7 @@ var qrcode = function() {
 
     $('#viz').addEventListener('click', function () {
       if (app.pinnedBubble) { app.pinnedBubble.el.classList.remove('is-pinned'); app.pinnedBubble = null; }
+      clearCloudPins();
     });
     document.addEventListener('click', function (ev) {
       if (!ev.target.closest || !ev.target.closest('.menu-wrap')) toggleExportMenu(false);
@@ -6522,7 +6918,9 @@ var qrcode = function() {
         b.style.color = on ? 'var(--ink)' : '';
       }
       if (app.role === 'present' && app.agg && app.agg.total > 0) {
-        setTimeout(function () { if (app.view === 'bubbles') renderBubbles(app.agg); }, 140);
+        setTimeout(function () {
+          if (app.view === 'bubbles' || app.view === 'cloud') renderViz(app.agg);
+        }, 140);
       }
     });
 
@@ -6541,7 +6939,7 @@ var qrcode = function() {
       lastW = w; lastH = h;
       clearTimeout(t);
       t = setTimeout(function () {
-        if (app.role === 'present' && app.view === 'bubbles' && app.agg && app.agg.total > 0) renderBubbles(app.agg);
+        if (app.role === 'present' && app.agg && app.agg.total > 0 && (app.view === 'bubbles' || app.view === 'cloud')) renderViz(app.agg);
       }, 150);
     });
     ro.observe(el);
@@ -6566,7 +6964,7 @@ var qrcode = function() {
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || (t && t.isContentEditable)) return;
       if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
       if (isOverlayOpen($('#confirmModal')) || isOverlayOpen($('#qrOverlay')) || isOverlayOpen($('#settingsModal')) || isOverlayOpen($('#qEditModal')) || drawerVisible) return;
-      if (key === '1' || key === '2' || key === '3') setView(VIEWS[Number(key) - 1]);
+      if (key === '1' || key === '2' || key === '3' || key === '4') setView(VIEWS[Number(key) - 1]);
       else if (key === 'ArrowLeft') { ev.preventDefault(); stepQuestion(-1); }
       else if (key === 'ArrowRight') { ev.preventDefault(); stepQuestion(1); }
       else if (key === 'q' || key === 'Q') openDrawer();
