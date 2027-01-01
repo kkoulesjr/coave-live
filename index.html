@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- COAVE Live v5.1 — 10색 에디토리얼 파스텔(말풍선·막대·도넛) · 워드클라우드 몽글 글로우 · 3종 모션 · 모션 효과 ON/OFF -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -406,19 +407,20 @@ body[data-theme="dark"] .se-hint{ color: #EAC26B; }
 }
 .bubble-float{
   position: absolute; inset: 0; border-radius: 50%;
-  animation: bubbleFloat var(--fd, 6.5s) ease-in-out var(--fdelay, 0s) infinite alternate;
+  /* v5.1 둥실 부유 — 아주 잔잔하게(2~3px) 숨 쉬듯, 회전 없음 */
+  animation: bubbleFloat var(--fd, 5.4s) ease-in-out var(--fdelay, 0s) infinite alternate;
   transition: box-shadow .55s ease;
 }
-/* Tier 5 (1위 대비 80%+) — delicate outer highlight ring & glow that spotlights the consensus */
-.bubble[data-tier="t5"] .bubble-float{
+/* v5.1 1위(코럴) 히어로 링 — 10색 팔레트에서도 1위만 은은하게 도드라지게 */
+.bubble[data-rank="1"] .bubble-float{
   box-shadow:
-    0 0 0 3px rgba(var(--glow-rgb, 195,82,57), .30),
-    0 0 0 8px rgba(var(--glow-rgb, 195,82,57), .11),
-    0 16px 42px rgba(var(--glow-rgb, 195,82,57), .30);
+    0 0 0 3px rgba(var(--glow-rgb, 187,68,41), .26),
+    0 0 0 8px rgba(var(--glow-rgb, 187,68,41), .10),
+    0 16px 42px rgba(var(--glow-rgb, 187,68,41), .26);
 }
 @keyframes bubbleFloat{
-  from{ transform: translateY(-4px) rotate(-1deg); }
-  to{ transform: translateY(5px) rotate(1deg); }
+  from{ transform: translateY(-2px); }
+  to{ transform: translateY(3px); }
 }
 .bubble-tail{
   position: absolute; z-index: 1; width: 24%; height: 19%;
@@ -428,6 +430,13 @@ body[data-theme="dark"] .se-hint{ color: #EAC26B; }
   pointer-events: none;
 }
 .bubble-tail svg{ width: 100%; height: 100%; display: block; fill: currentColor; overflow: visible; }
+/* v5.1 득표 펄스 — 말풍선 뒤로 번지는 소프트 후광(halo) 링 */
+.bubble-halo{ position: absolute; inset: 0; border-radius: 50%; z-index: 0; pointer-events: none; opacity: 0; }
+.bubble.is-pop .bubble-halo{ animation: haloPing .62s ease-out both; }
+@keyframes haloPing{
+  0%{ opacity: 1; box-shadow: 0 0 0 0 rgba(var(--glow-rgb, 231,111,81), .46), 0 0 26px 5px rgba(var(--glow-rgb, 231,111,81), .40); }
+  100%{ opacity: 0; box-shadow: 0 0 0 24px rgba(var(--glow-rgb, 231,111,81), 0), 0 0 46px 14px rgba(var(--glow-rgb, 231,111,81), 0); }
+}
 .bubble--tail-r .bubble-tail{ left: auto; right: 13%; transform: scaleX(-1); }
 .bubble-core{
   position: absolute; inset: 0; z-index: 2; border-radius: 50%;
@@ -481,10 +490,15 @@ body[data-theme="dark"] .se-hint{ color: #EAC26B; }
 .bubble:hover .bubble-tip, .bubble:focus-visible .bubble-tip, .bubble.is-pinned .bubble-tip{
   opacity: 1; transform: translate(-50%, 0);
 }
-.bubble.is-new .bubble-core{ animation: coreIn .6s var(--ease-pop) both; animation-delay: inherit; }
-@keyframes coreIn{ from{ transform: scale(.25); opacity: 0; } to{ transform: scale(1); opacity: 1; } }
+.bubble.is-new .bubble-core{ animation: bubblePopIn .45s cubic-bezier(.22,1.15,.36,1) both; animation-delay: inherit; }
+/* v5.1 등장 — 아래에서 14px 떠오르며 scale .8 → 1.05 → 1 (0.45s 스프링) */
+@keyframes bubblePopIn{
+  0%{ transform: translateY(14px) scale(.8); opacity: 0; }
+  55%{ transform: translateY(-1px) scale(1.05); opacity: 1; }
+  100%{ transform: translateY(0) scale(1); opacity: 1; }
+}
 .bubble.is-pop .bubble-core{ animation: corePop .5s cubic-bezier(.3,1.6,.5,1); }
-@keyframes corePop{ 0%{ transform: scale(1); } 45%{ transform: scale(1.09); } 100%{ transform: scale(1); } }
+@keyframes corePop{ 0%{ transform: scale(1); } 45%{ transform: scale(1.06); } 100%{ transform: scale(1); } }
 .bubble.is-pulse .bubble-core{ animation: corePulse .62s ease-out; }
 @keyframes corePulse{
   0%{ box-shadow: 0 0 0 0 rgba(231,111,81,.6), 0 10px 24px rgba(28,36,32,.15); transform: scale(1); }
@@ -513,18 +527,57 @@ body[data-theme="dark"] .se-hint{ color: #EAC26B; }
     color .55s ease, opacity .28s ease,
     transform .22s cubic-bezier(.3,1.5,.5,1);
   will-change: left, top;
+  /* v5.1 둥실 부유 — translate 속성만 써서 가운데 정렬(transform)과 겹치지 않게 */
+  animation: cwFloat var(--fd, 5.4s) ease-in-out var(--fdelay, 0s) infinite alternate;
 }
+@keyframes cwFloat{ from{ translate: 0 -1.5px; } to{ translate: 0 2.5px; } }
 .cw-word:focus-visible{ outline: 2.5px solid var(--forest); outline-offset: 4px; border-radius: 8px; }
-.cw-txt{ display: inline-block; pointer-events: none; }
+/* v5.1 몽글 글로우 — 단어의 등급 색(tier hue)으로 번지는 소프트 후광 (라이트: 담백하게) */
+.cw-txt{
+  display: inline-block; pointer-events: none;
+  text-shadow:
+    0 0 1px rgba(var(--wglow, 54,117,103), .16),
+    0 0 12px rgba(var(--wglow, 54,117,103), .22),
+    0 0 30px rgba(var(--wglow, 54,117,103), .16);
+}
+/* 프로젝터 다크: 어두운 무대 위에서 후광이 한층 더 몽글하게 살아난다 */
+body[data-theme="dark"] .cw-txt{
+  text-shadow:
+    0 0 2px rgba(var(--wglow, 89,174,153), .28),
+    0 0 16px rgba(var(--wglow, 89,174,153), .50),
+    0 0 40px rgba(var(--wglow, 89,174,153), .36);
+}
 .cw-word.is-hot, .cw-word.is-pinned{ z-index: 6; transform: translate(-50%, -50%) scale(1.09); }
 .layer--cloud.is-hovering .cw-word{ opacity: .24; }
 .layer--cloud.is-hovering .cw-word.is-hot{ opacity: 1; }
-.layer--cloud.is-hovering .cw-word.is-hot .cw-txt{ text-shadow: 0 3px 18px rgba(28,36,32,.16); }
-body[data-theme="dark"] .layer--cloud.is-hovering .cw-word.is-hot .cw-txt{ text-shadow: 0 3px 20px rgba(0,0,0,.55); }
-.cw-word.is-new{ animation: cwIn .58s var(--ease-pop) both; transform-origin: center; }
-@keyframes cwIn{ from{ opacity: 0; transform: translate(-50%,-50%) scale(.35); } to{ opacity: 1; transform: translate(-50%,-50%) scale(1); } }
-.cw-word.is-pop .cw-txt{ animation: cwPop .48s cubic-bezier(.3,1.6,.5,1); }
-@keyframes cwPop{ 0%{ transform: scale(1); } 45%{ transform: scale(1.14); } 100%{ transform: scale(1); } }
+.layer--cloud.is-hovering .cw-word.is-hot .cw-txt{
+  text-shadow:
+    0 0 1px rgba(var(--wglow, 54,117,103), .18),
+    0 0 12px rgba(var(--wglow, 54,117,103), .24),
+    0 0 30px rgba(var(--wglow, 54,117,103), .18),
+    0 3px 16px rgba(28,36,32,.14);
+}
+body[data-theme="dark"] .layer--cloud.is-hovering .cw-word.is-hot .cw-txt{
+  text-shadow:
+    0 0 2px rgba(var(--wglow, 89,174,153), .30),
+    0 0 16px rgba(var(--wglow, 89,174,153), .52),
+    0 0 40px rgba(var(--wglow, 89,174,153), .38),
+    0 3px 20px rgba(0,0,0,.45);
+}
+/* v5.1 등장 — 1위부터 차례로 통통 피어나며 scale .8 → 1.05 → 1 (0.45s 스프링) */
+.cw-word.is-new{ animation: cwIn .45s cubic-bezier(.22,1.15,.36,1) both; transform-origin: center; }
+@keyframes cwIn{
+  0%{ opacity: 0; transform: translate(-50%,-50%) scale(.8); }
+  55%{ opacity: 1; transform: translate(-50%,-50%) scale(1.05); }
+  100%{ opacity: 1; transform: translate(-50%,-50%) scale(1); }
+}
+/* v5.1 득표 펄스 — 반짝 튀며 등급 색 후광이 번진다 */
+.cw-word.is-pop .cw-txt{ animation: cwPop .62s cubic-bezier(.3,1.6,.5,1); }
+@keyframes cwPop{
+  0%{ transform: scale(1); filter: drop-shadow(0 0 0 rgba(var(--wglow, 89,174,153), 0)); }
+  40%{ transform: scale(1.07); filter: drop-shadow(0 0 10px rgba(var(--wglow, 89,174,153), .62)) drop-shadow(0 0 26px rgba(var(--wglow, 89,174,153), .40)); }
+  100%{ transform: scale(1); filter: drop-shadow(0 0 0 rgba(var(--wglow, 89,174,153), 0)); }
+}
 .cw-word.is-pulse .cw-txt{ animation: cwPulse .6s ease-out; }
 @keyframes cwPulse{ 0%{ transform: scale(1); } 30%{ transform: scale(1.09); } 100%{ transform: scale(1); } }
 .cw-word.is-leaving{ opacity: 0 !important; pointer-events: none; }
@@ -1490,6 +1543,81 @@ body[data-role="remote"]::before{ mix-blend-mode: screen; opacity: .25; }
   .ptr-box{ flex-direction: column; align-items: flex-start; gap: 4px; }
 }
 
+
+/* ==========================================================================
+   v5.1 · 10색 팔레트 범례 (말풍선형 · 막대그래프형 · 도넛형)
+   — 워드클라우드형은 기존 5단계 상대비율 범례(#tierLegend)를 그대로 쓴다.
+   ========================================================================== */
+.p10-legend{
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 5px 13px; border-radius: 999px;
+  background: var(--panel); border: 1px solid var(--line);
+  font-size: 11.5px; font-weight: 700; letter-spacing: .01em; color: var(--ink-2);
+  white-space: nowrap;
+  transition: background .35s ease, border-color .35s ease;
+}
+.p10-dots{ display: inline-flex; align-items: center; gap: 4px; }
+.p10-dot{ width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+
+/* ==========================================================================
+   v5.1 · 설정 모달 '모션 효과' 스위치
+   ========================================================================== */
+.switch-btn{
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 54px;
+  padding: 0 16px; border-radius: 14px;
+  background: var(--panel-2); border: 1px solid var(--line); color: var(--ink);
+  font-size: 14px; font-weight: 800; letter-spacing: -.01em; text-align: left;
+  transition: background .2s ease, border-color .2s ease;
+}
+.switch-btn:hover{ border-color: var(--line-strong); }
+.switch-btn .switch-label{ white-space: nowrap; }
+.switch-btn .switch-state{ margin-left: auto; font-size: 12.5px; font-weight: 800; color: var(--ink-3); }
+.switch-track{
+  position: relative; width: 46px; height: 26px; border-radius: 999px; flex: none;
+  background: var(--line-strong); transition: background-color .2s ease;
+}
+.switch-knob{
+  position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25);
+  transition: transform .22s cubic-bezier(.3,1.4,.5,1);
+}
+.switch-btn[aria-checked="true"] .switch-track{ background: var(--forest); }
+.switch-btn[aria-checked="true"] .switch-knob{ transform: translateX(20px); }
+.switch-btn[aria-checked="true"] .switch-state{ color: var(--forest); }
+.set-note{
+  margin: 0; padding: 8px 11px; border-radius: 10px;
+  background: var(--marigold-soft); color: #7C5A10;
+  font-size: 12.5px; font-weight: 700; line-height: 1.5;
+}
+body[data-theme="dark"] .set-note{ color: #EAC26B; }
+
+/* ==========================================================================
+   v5.1 · 모션 효과 OFF (html.motion-off) · 기기 '동작 줄이기'(prefers-reduced-motion)
+   등장 팝인 · 둥실 부유 · 득표 펄스를 끄고, 요소를 최종 상태로 곧바로 보여 준다.
+   ========================================================================== */
+html.motion-off .bubble-float,
+html.motion-off .bubble-core,
+html.motion-off .bubble-halo,
+html.motion-off .cw-word,
+html.motion-off .cw-txt,
+html.motion-off .bar-row,
+html.motion-off .legend-item,
+html.motion-off .recent-item{ animation: none !important; }
+html.motion-off .bubble-halo{ opacity: 0 !important; }
+html.motion-off .bar-row{ opacity: 1 !important; transform: none !important; }
+html.motion-off .legend-item{ opacity: 1 !important; }
+html.motion-off .cw-word{ translate: none !important; }
+html.motion-off .cw-txt{ filter: none !important; }
+
+@media (prefers-reduced-motion: reduce){
+  .bubble-float, .bubble-core, .bubble-halo, .cw-word, .cw-txt,
+  .bar-row, .legend-item, .recent-item{ animation: none !important; }
+  .bubble-halo{ opacity: 0 !important; }
+  .bar-row{ opacity: 1 !important; transform: none !important; }
+  .legend-item{ opacity: 1 !important; }
+  .cw-word{ translate: none !important; }
+  .cw-txt{ filter: none !important; }
+}
 </style>
 </head>
 <body data-role="present" data-theme="light">
@@ -1563,6 +1691,10 @@ body[data-role="remote"]::before{ mix-blend-mode: screen; opacity: .25; }
           <span class="tier-key" title="1위 대비 38~57% · 중상위"><i class="tier-dot" data-tier="t3"></i>중상위</span>
           <span class="tier-key" title="1위 대비 24~37% · 중위"><i class="tier-dot" data-tier="t2"></i>중위</span>
           <span class="tier-key" title="1위 대비 24% 미만 · 소수"><i class="tier-dot" data-tier="t1"></i>소수</span>
+        </div>
+        <div class="p10-legend" id="p10Legend" role="note" aria-label="응답 순위별 10색 팔레트" hidden>
+          <span class="p10-dots" aria-hidden="true"><i class="p10-dot" title="1위 코럴" style="background:var(--p1)"></i><i class="p10-dot" title="2위 살구 앰버" style="background:var(--p2)"></i><i class="p10-dot" title="3위 버터 옐로" style="background:var(--p3)"></i><i class="p10-dot" title="4위 세이지 그린" style="background:var(--p4)"></i><i class="p10-dot" title="5위 민트 틸" style="background:var(--p5)"></i><i class="p10-dot" title="6위 스카이 블루" style="background:var(--p6)"></i><i class="p10-dot" title="7위 페리윙클" style="background:var(--p7)"></i><i class="p10-dot" title="8위 라벤더" style="background:var(--p8)"></i><i class="p10-dot" title="9위 더스티 로즈" style="background:var(--p9)"></i><i class="p10-dot" title="10위 웜 테라코타" style="background:var(--p10)"></i></span>
+          <span>순위별 10색</span>
         </div>
       </div>
     </section>
@@ -1911,6 +2043,17 @@ body[data-role="remote"]::before{ mix-blend-mode: screen; opacity: .25; }
       </button>
     </div>
     <div class="modal-body">
+      <section class="set-sec" id="setMotionSec">
+        <h3>모션 효과</h3>
+        <p class="set-desc">보기 전환·새 답이 들어올 때의 통통 피어남, 잔잔한 둥실 부유, 득표 반짝 펄스를 한 번에 켜고 끕니다. 오래된 강의장 노트북이 버벅이면 꺼 두세요.</p>
+        <button id="motionSwitch" class="switch-btn" type="button" role="switch" aria-checked="true" aria-label="모션 효과">
+          <span class="switch-label">모션 효과</span>
+          <span class="switch-state" id="motionSwitchState">켜짐</span>
+          <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+        </button>
+        <p class="set-note" id="motionNote" hidden>이 기기의 ‘동작 줄이기’ 설정이 켜져 있어 모션이 자동으로 꺼져요. 켜려면 기기 설정을 바꿔 주세요.</p>
+      </section>
+
       <section class="set-sec">
         <h3>방 코드</h3>
         <p class="set-desc">수강생이 방을 찾을 때 쓰는 4~6자리 영문·숫자 코드예요. 바꾸면 새 방으로 시작해요.</p>
@@ -4463,6 +4606,84 @@ var qrcode = function() {
     var pal = TIER_THEMES[theme === 'dark' ? 'dark' : 'light'];
     var root = document.documentElement.style;
     TIER_ORDER.forEach(function (k) { root.setProperty('--' + k, pal[k].bg); });
+    applyP10Vars(theme);
+  }
+
+  /* ------------------------------------------------------------------------
+     v5.1 · 10색 에디토리얼 파스텔 팔레트 (말풍선형 · 막대그래프형 · 도넛형)
+     - 순위(index)별로 10색을 순환 배정한다. 1위는 코럴 히어로.
+     - 워드클라우드형은 위의 5단계 상대비율 색상(tierForItem)을 그대로 쓴다.
+     - 각 색은 라이트/다크(프로젝터) 두 벌: 글자 대비는 본문 기준 4.5:1 이상.
+     ------------------------------------------------------------------------ */
+  var P10_ORDER = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9', 'p10'];
+  var P10_NAMES = ['코럴', '살구 앰버', '버터 옐로', '세이지 그린', '민트 틸', '스카이 블루', '페리윙클', '라벤더', '더스티 로즈', '웜 테라코타'];
+  var P10_THEMES = {
+    light: {
+      p1:  { bg: '#BB4429', top: '#C55E47', bottom: '#A9412A', fg: '#FFFFFF', inkKey: 'light', accent: '#A23B23', rgb: '187,68,41' },
+      p2:  { bg: '#E39B4B', top: '#EAB57A', bottom: '#CF8A3E', fg: '#1E2421', inkKey: 'dark',  accent: '#8E5516', rgb: '227,155,75' },
+      p3:  { bg: '#E8C15D', top: '#EED187', bottom: '#D3AD4A', fg: '#1E2421', inkKey: 'dark',  accent: '#806112', rgb: '232,193,93' },
+      p4:  { bg: '#91B87C', top: '#AECA9E', bottom: '#82A76F', fg: '#1E2421', inkKey: 'dark',  accent: '#4B6B3A', rgb: '145,184,124' },
+      p5:  { bg: '#3D776D', top: '#588A81', bottom: '#376D64', fg: '#FFFFFF', inkKey: 'light', accent: '#34665E', rgb: '61,119,109' },
+      p6:  { bg: '#6BA8C7', top: '#91BFD6', bottom: '#5E98B6', fg: '#1E2421', inkKey: 'dark',  accent: '#326985', rgb: '107,168,199' },
+      p7:  { bg: '#4F69B5', top: '#687EBF', bottom: '#485FA2', fg: '#FFFFFF', inkKey: 'light', accent: '#445CA1', rgb: '79,105,181' },
+      p8:  { bg: '#805BB2', top: '#9272BD', bottom: '#7252A0', fg: '#FFFFFF', inkKey: 'light', accent: '#714CA2', rgb: '128,91,178' },
+      p9:  { bg: '#B2467E', top: '#BD6090', bottom: '#A14274', fg: '#FFFFFF', inkKey: 'light', accent: '#983C6C', rgb: '178,70,126' },
+      p10: { bg: '#C89C83', top: '#D6B6A3', bottom: '#B88B71', fg: '#1E2421', inkKey: 'dark',  accent: '#89593D', rgb: '200,156,131' }
+    },
+    dark: {
+      p1:  { bg: '#DD7A63', top: '#E49785', bottom: '#D1725C', fg: '#1E2421', inkKey: 'dark', accent: '#E28C78', rgb: '221,122,99' },
+      p2:  { bg: '#E4A054', top: '#EAB57A', bottom: '#D9964C', fg: '#1E2421', inkKey: 'dark', accent: '#E4A054', rgb: '228,160,84' },
+      p3:  { bg: '#E9C465', top: '#EED187', bottom: '#DEB95A', fg: '#1E2421', inkKey: 'dark', accent: '#E9C465', rgb: '233,196,101' },
+      p4:  { bg: '#96BC83', top: '#ADCB9E', bottom: '#8DB27B', fg: '#1E2421', inkKey: 'dark', accent: '#96BC83', rgb: '150,188,131' },
+      p5:  { bg: '#69B2A5', top: '#8AC3B9', bottom: '#61A79B', fg: '#1E2421', inkKey: 'dark', accent: '#6CB4A7', rgb: '105,178,165' },
+      p6:  { bg: '#72ACCA', top: '#91BED6', bottom: '#6AA3C0', fg: '#1E2421', inkKey: 'dark', accent: '#76AECB', rgb: '114,172,202' },
+      p7:  { bg: '#8B9CCE', top: '#A5B2D9', bottom: '#8192C3', fg: '#1E2421', inkKey: 'dark', accent: '#96A5D3', rgb: '139,156,206' },
+      p8:  { bg: '#AF98CE', top: '#C1AFD9', bottom: '#A38DC3', fg: '#1E2421', inkKey: 'dark', accent: '#B49FD1', rgb: '175,152,206' },
+      p9:  { bg: '#D491B3', top: '#DDA9C4', bottom: '#C986A8', fg: '#1E2421', inkKey: 'dark', accent: '#D595B6', rgb: '212,145,179' },
+      p10: { bg: '#CBA189', top: '#D6B6A3', bottom: '#C2977F', fg: '#1E2421', inkKey: 'dark', accent: '#CBA189', rgb: '203,161,137' }
+    }
+  };
+  function p10ThemeKey(theme) {
+    return (theme || (app && app.theme) || (document.body && document.body.dataset.theme) || 'light') === 'dark' ? 'dark' : 'light';
+  }
+  function p10ForIndex(i, theme) {
+    var idx = ((i % 10) + 10) % 10;
+    var th = p10ThemeKey(theme);
+    var c = P10_THEMES[th][P10_ORDER[idx]];
+    return {
+      key: P10_ORDER[idx], idx: idx, ratio: 1,
+      label: '순위 ' + (idx + 1) + ' · ' + P10_NAMES[idx], name: P10_NAMES[idx],
+      bg: c.bg, fg: c.fg, gradientTop: c.top, gradientBottom: c.bottom, stroke: c.bg,
+      accent: c.accent, text: th === 'dark' ? c.bg : c.accent, rgb: c.rgb, inkKey: c.inkKey,
+      soft: 'rgba(' + c.rgb + ',.14)'
+    };
+  }
+  /* '기타 N개' 묶음 조각은 팔레트 대신 중립 회색 */
+  function p10ForEtc(theme) {
+    var th = p10ThemeKey(theme), c = th === 'dark'
+      ? { bg: '#A9B5AE', top: '#C0CAC4', bottom: '#8E9B94', fg: '#1E2421', inkKey: 'dark', accent: '#B7C2BC', rgb: '169,181,174' }
+      : { bg: '#9AA69F', top: '#B4BEB8', bottom: '#7F8C85', fg: '#FFFFFF', inkKey: 'light', accent: '#5E6B64', rgb: '154,166,159' };
+    return {
+      key: 'etc', idx: -1, ratio: 0, label: '기타', name: '기타',
+      bg: c.bg, fg: c.fg, gradientTop: c.top, gradientBottom: c.bottom, stroke: c.bg,
+      accent: c.accent, text: th === 'dark' ? c.bg : c.accent, rgb: c.rgb, inkKey: c.inkKey,
+      soft: 'rgba(' + c.rgb + ',.14)'
+    };
+  }
+  function p10DonutSlice(s, i, theme) {
+    return (s && s.key === '__etc') ? p10ForEtc(theme) : p10ForIndex(i, theme);
+  }
+  function applyP10Vars(theme) {
+    var pal = P10_THEMES[p10ThemeKey(theme)];
+    var root = document.documentElement.style;
+    P10_ORDER.forEach(function (k) { root.setProperty('--' + k, pal[k].bg); });
+  }
+  /* 색 범례: 워드클라우드형 = 5단계 상대비율(#tierLegend), 나머지 = 10색 팔레트(#p10Legend) */
+  function p10SyncLegend() {
+    var tl = $('#tierLegend'), pl = $('#p10Legend');
+    var cloud = app.view === 'cloud';
+    if (tl) tl.hidden = !cloud;
+    if (pl) pl.hidden = cloud;
   }
 
   function hexToRgb(hex) {
@@ -4528,7 +4749,7 @@ var qrcode = function() {
   var LS_MY = 'coave_live_my_';
   var LS_ROOM = 'coave_live_v1_';
 
-  var settings = { theme: 'light', fb: null, publicBaseUrl: '', lastRoom: '', view: 'bubbles' };
+  var settings = { theme: 'light', fb: null, publicBaseUrl: '', lastRoom: '', view: 'bubbles', motion: true };
   function loadSettings() {
     try {
       var raw = localStorage.getItem(LS_SETTINGS);
@@ -5432,7 +5653,7 @@ var qrcode = function() {
     return clamp(Math.min(byDia, byLen), 11, 48);
   }
 
-  var BUBBLE_HTML = '<div class="bubble-float"><div class="bubble-tail"><svg viewBox="0 0 40 30" preserveAspectRatio="none" aria-hidden="true"><path d="M1 1 C7 15 17 25 30 27 C21 20 26 9 39 1 Z"/></svg></div><div class="bubble-core"><span class="bubble-label"></span><span class="bubble-meta"></span></div></div><div class="bubble-tip"></div>';
+  var BUBBLE_HTML = '<div class="bubble-float"><i class="bubble-halo"></i><div class="bubble-tail"><svg viewBox="0 0 40 30" preserveAspectRatio="none" aria-hidden="true"><path d="M1 1 C7 15 17 25 30 27 C21 20 26 9 39 1 Z"/></svg></div><div class="bubble-core"><span class="bubble-label"></span><span class="bubble-meta"></span></div></div><div class="bubble-tip"></div>';
 
   function renderBubbles(agg) {
     var host = getLayer('bubbles', 'layer layer--bubbles');
@@ -5471,11 +5692,12 @@ var qrcode = function() {
           count: null, pct: null, popT: null
         };
         map.set(it.key, rec);
-        el.style.setProperty('--fd', (5.6 + (i % 5) * 0.75) + 's');
-        el.style.setProperty('--fdelay', (-((i * 0.83) % 4)).toFixed(2) + 's');
+        // v5.1 둥실 부유: 4.6~6.3초 주기, 서로 어긋난 위상으로 잔잔하게
+        el.style.setProperty('--fd', (4.6 + (i % 5) * 0.42).toFixed(2) + 's');
+        el.style.setProperty('--fdelay', (-((i * 0.83) % 4.2)).toFixed(2) + 's');
       }
       var d = Math.max(24, Math.round(it.r * 2));
-      var tr = tierForItem(it, maxCount);
+      var tr = p10ForIndex(i, app.theme); /* v5.1: 말풍선형 = 순위별 10색 순환 */
       rec.el.style.setProperty('--c', tr.bg);
       rec.el.style.setProperty('--cl', tr.gradientTop);
       rec.el.style.setProperty('--cd', tr.gradientBottom);
@@ -5483,6 +5705,7 @@ var qrcode = function() {
       rec.el.style.setProperty('--glow-rgb', tr.rgb);
       rec.el.dataset.ink = tr.inkKey;
       rec.el.dataset.tier = tr.key;
+      rec.el.dataset.rank = String(i + 1);
       rec.el.style.width = d + 'px';
       rec.el.style.height = d + 'px';
       rec.el.style.transform = 'translate(' + (it.x - it.r).toFixed(1) + 'px, ' + (it.y - it.r).toFixed(1) + 'px)';
@@ -5502,10 +5725,10 @@ var qrcode = function() {
       rec.el.setAttribute('aria-label', it.label + ', ' + it.count + '개 응답, ' + pct + '퍼센트');
       if (isNew) {
         rec.el.classList.add('is-new');
-        rec.core.style.animationDelay = (newIdx * 45) + 'ms';
+        rec.core.style.animationDelay = (newIdx * 38) + 'ms';
         (function (r, delay) {
           setTimeout(function () { r.el.classList.remove('is-new'); r.core.style.animationDelay = ''; }, delay);
-        })(rec, 620 + newIdx * 45);
+        })(rec, 520 + newIdx * 38);
         newIdx++;
         rec.count = it.count; rec.pct = it.pct;
       } else if (rec.count !== it.count) {
@@ -5524,17 +5747,19 @@ var qrcode = function() {
   }
 
   function popBubble(rec) {
-    rec.core.classList.remove('is-pop');
-    void rec.core.offsetWidth;
-    rec.core.classList.add('is-pop');
+    // v5.1 득표 펄스 + 소프트 후광 — 클래스는 .bubble 에 (CSS .bubble.is-pop ... 와 일치)
+    rec.el.classList.remove('is-pop');
+    void rec.el.offsetWidth;
+    rec.el.classList.add('is-pop');
     clearTimeout(rec.popT);
-    rec.popT = setTimeout(function () { rec.core.classList.remove('is-pop'); }, 520);
+    rec.popT = setTimeout(function () { rec.el.classList.remove('is-pop'); }, 680);
   }
   function pulseBubble(rec) {
-    rec.core.classList.remove('is-pulse');
-    void rec.core.offsetWidth;
-    rec.core.classList.add('is-pulse');
-    setTimeout(function () { rec.core.classList.remove('is-pulse'); }, 640);
+    rec.el.classList.remove('is-pulse');
+    void rec.el.offsetWidth;
+    rec.el.classList.add('is-pulse');
+    clearTimeout(rec.pulseT);
+    rec.pulseT = setTimeout(function () { rec.el.classList.remove('is-pulse'); }, 700);
   }
   function pinBubble(rec) {
     if (app.pinnedBubble && app.pinnedBubble !== rec) app.pinnedBubble.el.classList.remove('is-pinned');
@@ -5785,6 +6010,9 @@ var qrcode = function() {
         rec = { el: el, txt: el.firstChild, count: null, pct: null, x: 0, y: 0, hh: 0, w: 0, h: 0, label: '', lastCount: null, popT: null, pulseT: null };
         map.set(it.key, rec);
         host.appendChild(el);
+        // v5.1 둥실 부유: 4.8~6.2초 주기, 단어마다 어긋난 위상
+        el.style.setProperty('--fd', (4.8 + (i % 6) * 0.28).toFixed(2) + 's');
+        el.style.setProperty('--fdelay', (-((i * 0.67) % 4.5)).toFixed(2) + 's');
       }
       var pct = Math.round(it.pct * 100);
       rec.label = it.label;
@@ -5796,16 +6024,17 @@ var qrcode = function() {
       rec.el.style.fontSize = it.fs.toFixed(1) + 'px';
       rec.el.style.fontWeight = String(it.weight);
       rec.el.style.setProperty('--wcol', it.tier.text);
+      rec.el.style.setProperty('--wglow', it.tier.rgb);
       rec.el.dataset.tier = it.tier.key;
       rec.el.style.zIndex = String(10 + Math.max(0, laid.length - 1 - i));
       rec.txt.textContent = it.label;
       rec.el.setAttribute('aria-label', it.label + ', ' + it.count + '개 응답, ' + pct + '퍼센트, ' + it.tier.name);
       if (isNew) {
         rec.el.classList.add('is-new');
-        rec.el.style.animationDelay = (newIdx * 35) + 'ms';
+        rec.el.style.animationDelay = (newIdx * 34) + 'ms';
         (function (r, delay) {
-          setTimeout(function () { r.el.classList.remove('is-new'); r.el.style.animationDelay = ''; }, 640 + delay);
-        })(rec, newIdx * 35);
+          setTimeout(function () { r.el.classList.remove('is-new'); r.el.style.animationDelay = ''; }, 520 + delay);
+        })(rec, newIdx * 34);
         newIdx++;
         rec.lastCount = it.count;
       } else if (rec.lastCount !== it.count) {
@@ -5814,7 +6043,7 @@ var qrcode = function() {
         void rec.el.offsetWidth;
         rec.el.classList.add('is-pop');
         clearTimeout(rec.popT);
-        rec.popT = setTimeout(function () { rec.el.classList.remove('is-pop'); }, 520);
+        rec.popT = setTimeout(function () { rec.el.classList.remove('is-pop'); }, 680);
       }
     });
     // keep a tooltip / pinned word aligned after the words have moved
@@ -5869,7 +6098,7 @@ var qrcode = function() {
       // CSS color/size transitions running smoothly on the same element.
       rec.row.style.order = String(i);
       var pct = agg.total ? Math.round(it.count / agg.total * 100) : 0;
-      var tr = tierForItem(it, maxCount);
+      var tr = p10ForIndex(i, app.theme); /* v5.1: 막대그래프형 = 순위별 10색 순환 */
       rec.rank.textContent = String(i + 1);
       rec.label.textContent = it.label;
       rec.label.title = it.label;
@@ -5916,9 +6145,9 @@ var qrcode = function() {
       host.dataset.built = '1';
     }
     var slices = agg.items.filter(function (i) { return i.count > 0; }).map(function (i) { return Object.assign({}, i); });
-    if (slices.length > 7) {
-      var top = slices.slice(0, 7);
-      var rest = slices.slice(7);
+    if (slices.length > 10) { /* v5.1: 10색 팔레트에 맞춰 상위 10조각까지 보여 준다 */
+      var top = slices.slice(0, 10);
+      var rest = slices.slice(10);
       var restCount = rest.reduce(function (s, x) { return s + x.count; }, 0);
       var allTotal = slices.reduce(function (s, x) { return s + x.count; }, 0) || 1;
       top.push({ key: '__etc', label: '기타 ' + rest.length + '개', count: restCount, pct: restCount / allTotal, color: ETC_COLOR });
@@ -5938,7 +6167,7 @@ var qrcode = function() {
     var acc = 0;
     slices.forEach(function (s, i) {
       aliveSeg[s.key] = true;
-      var tr = tierForItem(s, maxSlice);
+      var tr = p10DonutSlice(s, i, app.theme); /* v5.1: 도넛형 = 순위별 10색 순환 */
       var frac = s.count / total;
       var raw = frac * C;
       var gap = slices.length > 1 ? Math.min(6, raw * 0.26) : 0;
@@ -5983,7 +6212,7 @@ var qrcode = function() {
 
     slices.forEach(function (s, i) {
       aliveLeg[s.key] = true;
-      var tr = tierForItem(s, maxSlice);
+      var tr = p10DonutSlice(s, i, app.theme); /* v5.1: 도넛형 = 순위별 10색 순환 */
       var rec = legMap.get(s.key);
       if (!rec) {
         var el = document.createElement('div');
@@ -6465,6 +6694,7 @@ var qrcode = function() {
     msg.textContent = ''; msg.className = 'set-msg';
     updateFbClearVisibility();
     updateBadges();
+    applyMotion();
     openOverlay($('#settingsModal'));
   }
   function updateFbClearVisibility() {
@@ -6771,7 +7001,7 @@ var qrcode = function() {
     var laid = computeBubbleLayout(list, area.w, area.h);
     laid.forEach(function (it, i) {
       var x = area.x + it.x, y = area.y + it.y, r = it.r;
-      var tr = tierForItem(it, maxCount, th);
+      var tr = p10ForIndex(i, th); /* v5.1 내보내기: 말풍선 10색 */
       // tail (speech bubble swoosh)
       ctx.fillStyle = tr.bg;
       ctx.beginPath();
@@ -6788,7 +7018,7 @@ var qrcode = function() {
       // circle
       var gr = ctx.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r * 1.05);
       gr.addColorStop(0, tr.gradientTop); gr.addColorStop(0.58, tr.bg); gr.addColorStop(1, tr.gradientBottom);
-      if (tr.key === 't5') {
+      if (tr.idx === 0) {
         ctx.beginPath(); ctx.arc(x, y, r + 5, 0, Math.PI * 2);
         ctx.strokeStyle = 'rgba(' + tr.rgb + ',.28)'; ctx.lineWidth = 4; ctx.stroke();
       }
@@ -6865,7 +7095,7 @@ var qrcode = function() {
       ctx.fillStyle = dark ? '#1E2D27' : '#F1ECE2'; ctx.fill();
       if (it.count > 0) {
         var w = Math.max(trackH, fullW * (it.count / maxCount));
-        var tr = tierForItem(it, maxCount, dark ? 'dark' : 'light');
+        var tr = p10ForIndex(i, dark ? 'dark' : 'light'); /* v5.1 내보내기: 막대 10색 */
         var lg = ctx.createLinearGradient(labelX, 0, labelX + w, 0);
         lg.addColorStop(0, tr.bg); lg.addColorStop(1, tr.gradientTop);
         rr(ctx, labelX, trackY, Math.min(w, fullW), trackH, trackH / 2);
@@ -6877,9 +7107,9 @@ var qrcode = function() {
 
   function drawExportDonut(ctx, agg, area, C, dark) {
     var slices = agg.items.filter(function (i) { return i.count > 0; }).map(function (i) { return Object.assign({}, i); });
-    if (slices.length > 7) {
-      var top = slices.slice(0, 7);
-      var rest = slices.slice(7);
+    if (slices.length > 10) {
+      var top = slices.slice(0, 10);
+      var rest = slices.slice(10);
       var rc = rest.reduce(function (s, x) { return s + x.count; }, 0);
       var tt = slices.reduce(function (s, x) { return s + x.count; }, 0) || 1;
       top.push({ key: '__etc', label: '기타 ' + rest.length + '개', count: rc, pct: rc / tt, color: ETC_COLOR });
@@ -6895,9 +7125,9 @@ var qrcode = function() {
     ctx.strokeStyle = dark ? '#1E2D27' : '#F1ECE2'; ctx.lineWidth = thick; ctx.stroke();
     var a0 = -Math.PI / 2;
     var gapAng = slices.length > 1 ? 0.016 : 0;
-    slices.forEach(function (s) {
+    slices.forEach(function (s, si) {
       var ang = (s.count / total) * Math.PI * 2;
-      var tr = tierForItem(s, maxSlice, th);
+      var tr = p10DonutSlice(s, si, th); /* v5.1 내보내기: 도넛 10색 */
       if (ang > gapAng * 1.5) {
         ctx.beginPath(); ctx.arc(cx, cy, R, a0 + gapAng / 2, a0 + ang - gapAng / 2);
         ctx.strokeStyle = tr.bg; ctx.lineWidth = thick; ctx.lineCap = 'butt'; ctx.stroke();
@@ -6913,8 +7143,8 @@ var qrcode = function() {
     var lx = area.x + area.w * 0.55;
     var rowH = Math.min(46, area.h / Math.max(1, slices.length));
     var ly = area.y + (area.h - rowH * slices.length) / 2 + rowH * 0.62;
-    slices.forEach(function (s) {
-      var tr = tierForItem(s, maxSlice, th);
+    slices.forEach(function (s, si) {
+      var tr = p10DonutSlice(s, si, th); /* v5.1 내보내기: 도넛 범례 10색 */
       ctx.fillStyle = tr.bg; rr(ctx, lx, ly - 15, 14, 14, 4); ctx.fill();
       ctx.textAlign = 'left'; ctx.fillStyle = C.ink; ctx.font = '700 20px "Noto Sans KR", "Noto Sans CJK KR", sans-serif';
       var lbl = String(s.label);
@@ -6965,6 +7195,7 @@ var qrcode = function() {
   function applyTheme() {
     document.body.dataset.theme = app.theme;
     applyTierVars(app.theme);
+    p10SyncLegend();
     var b = $('#themeBtn');
     if (b) b.setAttribute('aria-pressed', app.theme === 'dark' ? 'true' : 'false');
     if (app.role === 'present' && app.agg && app.agg.total > 0) renderViz(app.agg);
@@ -7023,6 +7254,29 @@ var qrcode = function() {
     });
     var st = $('#stage');
     if (st) st.dataset.view = app.view;
+    p10SyncLegend();
+  }
+
+  /* ------------------------------------------------------------------------
+     v5.1 · 모션 효과 ON/OFF (설정 모달) — localStorage 저장 · 기기 동작 줄이기 존중
+     ------------------------------------------------------------------------ */
+  var reducedMotionMQ = (window.matchMedia) ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function motionOn() { return settings.motion !== false; }
+  function applyMotion() {
+    var on = motionOn();
+    document.documentElement.classList.toggle('motion-off', !on);
+    var sw = $('#motionSwitch');
+    if (sw) sw.setAttribute('aria-checked', on ? 'true' : 'false');
+    var stt = $('#motionSwitchState');
+    if (stt) stt.textContent = on ? '켜짐' : '꺼짐';
+    var note = $('#motionNote');
+    if (note) note.hidden = !(reducedMotionMQ && reducedMotionMQ.matches);
+  }
+  function toggleMotion() {
+    var next = !motionOn();
+    saveSettings({ motion: next });
+    applyMotion();
+    toast(next ? '모션 효과를 켰어요' : '모션 효과를 껐어요 · 화면이 차분해져요');
   }
 
   /* ------------------------------------------------------------------------
@@ -7932,6 +8186,12 @@ var qrcode = function() {
     $('#qEditModal').addEventListener('click', function (e) { if (e.target === $('#qEditModal')) closeOverlay($('#qEditModal')); });
 
     $('#settingsBtn').addEventListener('click', openSettings);
+    var msw = $('#motionSwitch');
+    if (msw) msw.addEventListener('click', toggleMotion);
+    if (reducedMotionMQ) {
+      if (reducedMotionMQ.addEventListener) reducedMotionMQ.addEventListener('change', applyMotion);
+      else if (reducedMotionMQ.addListener) reducedMotionMQ.addListener(applyMotion);
+    }
     $$('[data-close-settings]').forEach(function (b) { b.addEventListener('click', function () { closeOverlay($('#settingsModal')); }); });
     $('#settingsModal').addEventListener('click', function (e) { if (e.target === $('#settingsModal')) closeOverlay($('#settingsModal')); });
     $('#setRoomRandom').addEventListener('click', function () { $('#setRoom').value = randomRoom(); });
@@ -8130,6 +8390,7 @@ var qrcode = function() {
     // presenter
     if (!room) room = normalizeRoom(settings.lastRoom) || 'COAVE7';
     app.theme = settings.theme === 'dark' ? 'dark' : 'light';
+    applyMotion();
     applyTheme();
     app.view = VIEWS.indexOf(settings.view) >= 0 ? settings.view : 'bubbles';
     document.title = 'COAVE Live · 실시간 투표 & 워드클라우드';
