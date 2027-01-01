@@ -1215,6 +1215,281 @@ body[data-theme="dark"] .viewswitch-btn.is-active{ background: #F5F0E6; color: #
 body[data-theme="dark"] .coave-logo-img{ filter: brightness(0) invert(1) opacity(0.94); }
 .brand-sub--sep{ margin-left: 2px; padding-left: 8px; border-left: 1px solid var(--line-strong); line-height: 1; }
 
+/* ==========================================================================
+   v5 · 리모컨 · 포인터 · 블랙아웃 · 큐시트
+   ========================================================================== */
+/* counter lock badge */
+.lock-badge{
+  display: inline-flex; align-items: center; gap: 4px; margin-left: 7px; padding: 3px 8px;
+  border-radius: 999px; background: var(--terra-soft); color: #B34A30;
+  font-size: 10.5px; font-weight: 800; letter-spacing: 0; vertical-align: 2px;
+}
+body[data-theme="dark"] .lock-badge{ color: #F09479; }
+
+/* subtle 1.5s pointer/cue toast above the toolbar */
+.stage-toast{
+  position: fixed; left: 50%; bottom: 118px; transform: translate(-50%, 8px);
+  z-index: 75; max-width: min(84vw, 760px);
+  padding: 9px 18px; border-radius: 999px;
+  background: rgba(22, 30, 27, .9); color: #F7F3EA;
+  font-size: 14px; font-weight: 700; letter-spacing: -0.01em;
+  box-shadow: var(--shadow-lg); text-align: center;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  opacity: 0; pointer-events: none; transition: opacity .22s ease, transform .22s ease;
+}
+.stage-toast.is-in{ opacity: 1; transform: translate(-50%, 0); }
+
+/* audio-unlock notice (projector bottom-left) */
+.audio-notice{
+  position: fixed; left: 22px; bottom: 22px; z-index: 78;
+  max-width: min(360px, calc(100vw - 44px)); padding: 10px 15px; border-radius: 14px;
+  background: var(--marigold-soft); border: 1px solid rgba(233,180,76,.42); color: #7A560F;
+  font-size: 13px; font-weight: 700; line-height: 1.5; box-shadow: var(--shadow-md);
+}
+body[data-theme="dark"] .audio-notice{ color: #F2C66B; }
+
+/* blackout focus overlay */
+.blackout{
+  position: fixed; inset: 0; z-index: 66;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(72% 58% at 50% 42%, #101815 0%, #070B0A 72%);
+  opacity: 0; pointer-events: none; transition: opacity .34s ease;
+}
+.blackout.is-open{ opacity: 1; pointer-events: auto; }
+.blackout-inner{ display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.blackout-brand{
+  font-size: clamp(30px, 4.4vw, 64px); font-weight: 900; letter-spacing: .26em; padding-left: .26em;
+  color: #F5F0E6; opacity: .17;
+}
+.blackout-brand i{ font-style: normal; font-weight: 500; }
+.blackout-sig{
+  font-family: var(--font-serif); font-style: italic; font-weight: 500;
+  font-size: clamp(16px, 1.5vw, 22px); color: #F5F0E6; opacity: .12;
+}
+.blackout-hint{
+  position: absolute; bottom: 34px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px; color: #F5F0E6; opacity: .26; white-space: nowrap;
+}
+.blackout-hint .kbd{
+  background: rgba(245,240,230,.08); border-color: rgba(245,240,230,.2); color: #F5F0E6;
+}
+
+/* remote modal (instructor) */
+.modal-card--remote{ width: min(780px, 100%); }
+.remote-modal-body{ gap: 14px; }
+.remote-top{ display: grid; grid-template-columns: 188px minmax(0, 1fr); gap: 20px; align-items: start; }
+.remote-qr-col{ display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.remote-qr-box{
+  width: 100%; aspect-ratio: 1 / 1; background: #FFFFFF; border-radius: 18px; padding: 10px;
+  border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+  display: flex; align-items: center; justify-content: center;
+}
+.remote-qr-box svg{ width: 100%; height: 100%; display: block; }
+.remote-auto{
+  display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700;
+  color: var(--ink-3); cursor: pointer; text-align: left; line-height: 1.35;
+}
+.remote-auto input{ width: 15px; height: 15px; accent-color: var(--forest); flex: none; }
+.remote-auto em{ font-style: normal; color: var(--ink-4); }
+.remote-pin-col{ display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.remote-pin-label{ display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 800; color: var(--ink-2); }
+.remote-pin-row{ display: flex; align-items: center; gap: 10px; }
+.remote-pin{
+  font-family: var(--font-mono); font-size: 38px; font-weight: 700; letter-spacing: .26em;
+  line-height: 1; padding: 8px 12px 8px 18px; border-radius: 14px; color: var(--ink);
+  background: var(--panel-2); border: 1.5px dashed var(--line-strong);
+}
+.remote-pin-desc{ margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--ink-3); }
+.remote-link-row{ display: flex; align-items: center; gap: 8px; margin-top: 2px; }
+.remote-url{
+  flex: 1; min-width: 0; padding: 8px 10px; border-radius: 10px;
+  background: var(--panel-2); border: 1px solid var(--line);
+  font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-3);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* pointer key settings + tester */
+.ptr-sec{ display: flex; flex-direction: column; gap: 9px; padding-top: 14px; border-top: 1px solid var(--line); }
+.ptr-head{ display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.ptr-head h3{ margin: 0; font-size: 15px; font-weight: 800; }
+.ptr-sub{ font-size: 12px; color: var(--ink-3); }
+.ptr-box{
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 16px; border-radius: 14px; border: 1.5px solid var(--line-strong);
+  background: var(--panel-2); outline: none;
+  transition: border-color .18s ease, background-color .18s ease;
+}
+.ptr-box.is-hit{ border-color: var(--forest); background: var(--forest-soft); }
+.ptr-out{ font-size: 14.5px; font-weight: 800; color: var(--ink); min-width: 0; }
+.ptr-meta{ font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-3); white-space: nowrap; flex: none; }
+.ptr-flow{ display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ptr-flow-label{ font-size: 12.5px; font-weight: 800; color: var(--ink-2); }
+.ptr-hint{ margin: 0; font-size: 11.5px; color: var(--ink-3); line-height: 1.6; }
+.ptr-hint b{ font-family: var(--font-mono); font-weight: 700; }
+
+/* cue sheet reorder buttons */
+.qitem-actions .mini-copy:disabled{ opacity: .26; cursor: default; background: transparent; }
+
+/* learner lock notice */
+.l-lock{
+  margin: 0 0 12px; padding: 10px 13px; border-radius: 14px;
+  background: var(--terra-soft); border: 1px solid rgba(231,111,81,.32);
+  color: #A8422A; font-size: 13px; font-weight: 700; line-height: 1.5;
+}
+body[data-theme="dark"] .l-lock{ color: #F09479; }
+.l-option:disabled{ opacity: .55; cursor: not-allowed; }
+.l-input:disabled{ opacity: .6; cursor: not-allowed; }
+
+/* ==========================================================================
+   v5 · Smartphone QR remote (?remote=ROOM) — mobile-first dark controller
+   ========================================================================== */
+body[data-role="remote"]{ overflow-x: hidden; overflow-y: auto; background: #0B1210; }
+body[data-role="remote"]::before{ mix-blend-mode: screen; opacity: .25; }
+.remote-app{
+  position: relative; z-index: 1;
+  max-width: 520px; min-height: 100vh; min-height: 100dvh; margin: 0 auto;
+  padding: 0 16px 28px; display: flex; flex-direction: column;
+  color: var(--ink);
+  background: linear-gradient(180deg, rgba(46,146,123,.12) 0%, transparent 32%);
+}
+.rm-top{ flex: none; height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.rm-brand{ display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.rm-brand-name{ font-size: 19px; font-weight: 900; letter-spacing: .06em; }
+.rm-brand-sub{ font-size: 12px; font-weight: 700; color: #8FA39A; white-space: nowrap; }
+.rm-top-right{ display: flex; align-items: center; gap: 8px; flex: none; }
+.rm-room{
+  font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; letter-spacing: .1em;
+  padding: 5px 10px; border-radius: 999px; background: #17231F; border: 1px solid rgba(245,240,230,.12);
+}
+.rm-top .badge{ font-size: 11px; padding: 4px 9px; }
+
+/* PIN gate */
+.rm-gate{ flex: 1; display: flex; align-items: center; justify-content: center; padding: 10px 0 24px; }
+.rm-gate-card{
+  width: 100%; max-width: 420px; padding: 22px 20px 20px; border-radius: 26px;
+  background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-lg);
+  display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
+}
+.rm-gate-icon{
+  width: 54px; height: 54px; border-radius: 18px; background: var(--forest-soft);
+  display: grid; place-items: center; font-size: 26px;
+}
+.rm-gate-card h1{ margin: 2px 0 0; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+.rm-gate-card p{ margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--ink-2); }
+.rm-pin-input{
+  width: 214px; height: 58px; border-radius: 16px; border: 1.5px solid var(--line-strong);
+  background: var(--panel-2); color: var(--ink); text-align: center;
+  font-family: var(--font-mono); font-size: 28px; font-weight: 700; letter-spacing: .42em; padding-left: .42em;
+  touch-action: manipulation;
+}
+.rm-pin-input::placeholder{ color: var(--ink-4); }
+.rm-pin-input:focus{ outline: none; border-color: var(--forest); box-shadow: 0 0 0 4px var(--forest-soft); }
+.rm-gate-err{ min-height: 20px; font-size: 13px; font-weight: 700; line-height: 1.45; color: #F09479; }
+.rm-keypad{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; max-width: 330px; }
+.rm-keypad button{
+  height: 56px; min-height: 48px; border-radius: 16px; border: 1px solid var(--line);
+  background: var(--panel-2); color: var(--ink); font-size: 22px; font-weight: 800;
+  touch-action: manipulation; user-select: none; -webkit-user-select: none;
+}
+.rm-keypad button:active{ transform: scale(.96); background: var(--forest-soft); }
+.rm-btn{
+  min-height: 54px; padding: 0 18px; border-radius: 16px; border: 0;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-size: 16px; font-weight: 800; touch-action: manipulation; user-select: none;
+}
+.rm-btn--primary{ background: #2E927B; color: #FFFDF8; box-shadow: 0 8px 18px rgba(46,146,123,.3); }
+.rm-btn:disabled{ opacity: .4; }
+.rm-unlock{ width: 100%; max-width: 330px; }
+
+/* unlocked controller */
+.rm-main{ display: flex; flex-direction: column; gap: 12px; }
+.rm-card{
+  padding: 14px 14px 13px; border-radius: 22px;
+  background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+}
+.rm-preview-head{ display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rm-live{ display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; letter-spacing: .14em; color: var(--terracotta); }
+.rm-live .live-dot{ width: 7px; height: 7px; }
+.rm-total{ font-size: 13px; font-weight: 700; color: var(--ink-2); }
+.rm-total b{ font-size: 22px; font-weight: 900; color: var(--ink); margin-right: 3px; font-variant-numeric: tabular-nums; }
+.rm-prompt{ margin: 8px 0; font-size: 16.5px; font-weight: 800; line-height: 1.35; letter-spacing: -0.02em; }
+.rm-qnav-row{ display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rm-chip-btn{
+  flex: 1; min-width: 0; height: 48px; min-height: 48px; padding: 0 10px; border-radius: 14px;
+  border: 1px solid var(--line); background: var(--panel-2); color: var(--ink);
+  font-size: 13.5px; font-weight: 800; touch-action: manipulation; user-select: none;
+}
+.rm-chip-btn:active{ transform: scale(.97); }
+.rm-chip-btn:disabled{ opacity: .34; }
+.rm-qidx{ flex: none; min-width: 46px; text-align: center; font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--ink-3); }
+.rm-sub{ margin: 12px 2px 6px; font-size: 11px; font-weight: 800; letter-spacing: .12em; color: var(--ink-3); }
+.rm-top3{ list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.rm-top-item{ padding: 8px 10px 9px; border-radius: 12px; background: var(--panel-2); display: flex; flex-direction: column; gap: 6px; }
+.rm-top-row{ display: flex; align-items: center; gap: 8px; }
+.rm-rank{
+  flex: none; width: 22px; height: 22px; border-radius: 8px; display: grid; place-items: center;
+  background: var(--forest-soft); color: #7FD3BD; font-size: 12px; font-weight: 800;
+}
+.rm-top-item:nth-child(1) .rm-rank{ background: #C24A33; color: #fff; }
+.rm-top-item:nth-child(2) .rm-rank{ background: #B4801F; color: #2B1D04; }
+.rm-top-item:nth-child(3) .rm-rank{ background: #2F6A5C; color: #fff; }
+.rm-top-label{ flex: 1; min-width: 0; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rm-top-count{ flex: none; font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--ink-2); }
+.rm-top-bar{ height: 4px; border-radius: 99px; background: rgba(245,240,230,.08); overflow: hidden; }
+.rm-top-bar i{ display: block; height: 100%; border-radius: 99px; background: #2E927B; }
+.rm-recent{ list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.rm-recent-item{
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 7px 10px; border-radius: 10px; background: rgba(245,240,230,.045);
+  font-size: 13.5px; font-weight: 600;
+}
+.rm-recent-text{ min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rm-recent-time{ flex: none; font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); }
+.rm-recent-empty{ padding: 8px 10px; font-size: 12.5px; color: var(--ink-3); list-style: none; }
+.rm-section{ display: flex; flex-direction: column; gap: 8px; }
+.rm-h{ margin: 4px 2px 0; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: .1em; color: var(--ink-3); }
+.rm-h-sub{ font-size: 11.5px; font-weight: 600; letter-spacing: 0; color: var(--ink-4); }
+.rm-viewgrid{ display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.rm-viewbtn{
+  min-height: 74px; border-radius: 18px; border: 1.5px solid var(--line);
+  background: var(--panel); color: var(--ink);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  font-size: 15px; font-weight: 800; touch-action: manipulation; user-select: none;
+  transition: border-color .16s ease, background-color .16s ease, transform .1s ease;
+}
+.rm-viewbtn:active{ transform: scale(.97); }
+.rm-viewbtn.is-active{ border-color: #2E927B; background: rgba(46,146,123,.22); box-shadow: inset 0 0 0 1.5px #2E927B; }
+.rm-view-ic{ font-size: 21px; line-height: 1; }
+.rm-ctrl-grid{ display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.rm-ctrl{
+  min-height: 60px; padding: 0 10px; border-radius: 18px; border: 1.5px solid var(--line);
+  background: var(--panel); color: var(--ink);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  font-size: 14px; font-weight: 800; touch-action: manipulation; user-select: none;
+}
+.rm-ctrl:active{ transform: scale(.97); }
+.rm-ctrl-ic{ font-size: 18px; line-height: 1; }
+.rm-ctrl.is-on{ border-color: #E76F51; background: rgba(231,111,81,.2); color: #FFD9CD; }
+.rm-ctrl--danger{ color: #F09479; border-color: rgba(231,111,81,.35); }
+.rm-ctrl--danger.is-armed{ background: #C24A33; color: #fff; border-color: #C24A33; animation: armedPulse 1s ease infinite; }
+@keyframes armedPulse{ 0%,100%{ box-shadow: 0 0 0 0 rgba(231,111,81,.5); } 50%{ box-shadow: 0 0 0 7px rgba(231,111,81,0); } }
+.rm-audio-grid{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.rm-audio{
+  min-height: 56px; padding: 4px 6px; border-radius: 16px; border: 1.5px solid var(--line);
+  background: var(--panel); color: var(--ink); font-size: 12.5px; font-weight: 800;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  touch-action: manipulation; user-select: none;
+}
+.rm-audio:active{ transform: scale(.96); background: var(--forest-soft); }
+.rm-foot{ padding-top: 4px; display: flex; justify-content: center; }
+
+@media (max-width: 620px){
+  .remote-top{ grid-template-columns: 1fr; }
+  .remote-qr-col{ max-width: 220px; margin: 0 auto; }
+  .ptr-box{ flex-direction: column; align-items: flex-start; gap: 4px; }
+}
+
 </style>
 </head>
 <body data-role="present" data-theme="light">
@@ -1234,6 +1509,9 @@ body[data-theme="dark"] .coave-logo-img{ filter: brightness(0) invert(1) opacity
         <button id="roomChip" class="chip chip--room" type="button" title="방 코드 복사">
           <span class="chip-k">방 코드</span><span id="roomCodeTop">COAVE7</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+        </button>
+        <button id="remoteBtn" class="btn btn--soft" type="button" title="스마트폰 리모컨 (R)" aria-haspopup="dialog">
+          <span aria-hidden="true">📱</span><span class="btn-label">리모컨</span>
         </button>
         <a id="toLearnerBtn" class="btn btn--ghost" href="#" target="_blank" rel="noopener" title="수강생 화면을 새 탭에서 열기">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.6"/><path d="M11 18h2"/></svg>
@@ -1266,9 +1544,9 @@ body[data-theme="dark"] .coave-logo-img{ filter: brightness(0) invert(1) opacity
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
             </button>
           </div>
-          <button id="drawerBtn" class="btn btn--ghost btn--sm" type="button" title="질문 관리 (Q)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="3.5" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="3.5" cy="18" r="1.2" fill="currentColor" stroke="none"/></svg>
-            질문 관리
+          <button id="drawerBtn" class="btn btn--ghost btn--sm" type="button" title="질문 큐시트 (Q)">
+            <span aria-hidden="true">📋</span>
+            큐시트
           </button>
         </div>
         <h1 id="qPrompt" class="qprompt">질문을 불러오는 중…</h1>
@@ -1276,7 +1554,7 @@ body[data-theme="dark"] .coave-logo-img{ filter: brightness(0) invert(1) opacity
       </div>
       <div class="qhead-right">
         <div class="counter" aria-live="polite">
-          <div class="counter-live"><span class="live-dot"></span>LIVE</div>
+          <div class="counter-live"><span class="live-dot"></span>LIVE<span id="lockBadge" class="lock-badge" hidden>🔒 마감됨</span></div>
           <div class="counter-num-row"><span id="respNum" class="counter-num">0</span><span class="counter-unit">개의 응답</span></div>
         </div>
         <div class="tier-legend" id="tierLegend" role="note" aria-label="1위 대비 응답 비율별 색상 구간">
@@ -1391,6 +1669,17 @@ body[data-theme="dark"] .coave-logo-img{ filter: brightness(0) invert(1) opacity
     </div>
 
     <div class="signature-row"><span class="signature" title="COAVE · 함께, 삶을 직조하다">Co + Weave</span></div>
+
+    <!-- v5 · 포인터/리모컨 피드백 레이어 (강사 화면 전용) -->
+    <div id="stageToast" class="stage-toast" role="status" aria-live="polite" hidden></div>
+    <div id="audioNotice" class="audio-notice" role="status" hidden></div>
+    <div id="blackout" class="blackout" hidden aria-hidden="true">
+      <div class="blackout-inner">
+        <div class="blackout-brand">COAVE <i>LAB</i></div>
+        <div class="blackout-sig">Co + Weave</div>
+      </div>
+      <div class="blackout-hint"><span class="kbd">b</span> 또는 <span class="kbd">Esc</span> 로 화면 되돌리기</div>
+    </div>
   </section>
 
   <!-- ============================================================
@@ -1435,6 +1724,7 @@ body[data-theme="dark"] .coave-logo-img{ filter: brightness(0) invert(1) opacity
             <span id="lTypeChip" class="qtype qtype--word">자유 단어</span>
             <span id="lCount" class="l-count">지금까지 0개의 단어</span>
           </div>
+          <div id="lLockNote" class="l-lock" role="status" hidden>🔒 지금은 투표가 마감되었어요 · 선생님이 다시 열면 참여할 수 있어요</div>
           <h1 id="lPrompt" class="l-prompt"></h1>
           <p id="lHint" class="l-hint"></p>
 
@@ -1465,6 +1755,86 @@ body[data-theme="dark"] .coave-logo-img{ filter: brightness(0) invert(1) opacity
     <footer class="l-footer"><span class="signature signature--sm">Co + Weave</span></footer>
     <div id="lToast" class="l-toast" role="status"></div>
   </section>
+
+  <!-- ============================================================
+       v5 · SMARTPHONE QR REMOTE (?remote=ROOM) — 강사 전용 모바일 리모컨
+       ============================================================ -->
+  <section id="remote" class="remote-app" aria-label="스마트폰 리모컨" hidden>
+    <header class="rm-top">
+      <div class="rm-brand"><span class="rm-brand-name">COAVE</span><span class="rm-brand-sub">Live 리모컨</span></div>
+      <div class="rm-top-right">
+        <span id="rmRoom" class="rm-room">—</span>
+        <span id="rmBadge" class="badge badge--local"><span class="dot"></span><span id="rmBadgeText">연결 중</span></span>
+      </div>
+    </header>
+
+    <section id="rmGate" class="rm-gate" aria-label="리모컨 잠금">
+      <div id="rmGateCard" class="rm-gate-card">
+        <div class="rm-gate-icon" aria-hidden="true">🔒</div>
+        <h1>강사 리모컨 잠금</h1>
+        <p>프로젝터(강사 화면)에 표시된<br><b>4자리 PIN</b>을 입력해 주세요</p>
+        <input id="rmPinInput" class="rm-pin-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="••••" aria-label="4자리 PIN">
+        <div id="rmGateErr" class="rm-gate-err" role="alert"></div>
+        <div id="rmKeypad" class="rm-keypad" aria-label="숫자 키패드">
+          <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button>
+          <button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button>
+          <button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button>
+          <button type="button" data-key="clear" aria-label="지우기">C</button><button type="button" data-key="0">0</button><button type="button" data-key="del" aria-label="한 자리 지우기">⌫</button>
+        </div>
+        <button id="rmUnlockBtn" class="rm-btn rm-btn--primary rm-unlock" type="button">리모컨 열기</button>
+      </div>
+    </section>
+
+    <main id="rmMain" class="rm-main" hidden>
+      <section class="rm-card rm-preview" aria-label="실시간 현황">
+        <div class="rm-preview-head">
+          <span class="rm-live"><span class="live-dot"></span>LIVE</span>
+          <span class="rm-total"><b id="rmTotal">0</b>개의 응답</span>
+        </div>
+        <div id="rmPrompt" class="rm-prompt">질문을 불러오는 중…</div>
+        <div class="rm-qnav-row">
+          <button id="rmPrevQ" class="rm-chip-btn" type="button">← 이전 질문</button>
+          <span id="rmQIndex" class="rm-qidx">– / –</span>
+          <button id="rmNextQ" class="rm-chip-btn" type="button">다음 질문 →</button>
+        </div>
+        <div class="rm-sub">TOP 3</div>
+        <ol id="rmTop" class="rm-top3"><li class="rm-recent-empty">응답을 기다리고 있어요</li></ol>
+        <div class="rm-sub">방금 도착한 응답</div>
+        <ul id="rmRecent" class="rm-recent"><li class="rm-recent-empty">아직 도착한 응답이 없어요</li></ul>
+      </section>
+
+      <section class="rm-section" aria-label="화면 보기 전환">
+        <h2 class="rm-h">화면 보기</h2>
+        <div id="rmViewGrid" class="rm-viewgrid">
+          <button type="button" class="rm-viewbtn" data-view="bubbles"><span class="rm-view-ic" aria-hidden="true">💬</span>말풍선</button>
+          <button type="button" class="rm-viewbtn" data-view="cloud"><span class="rm-view-ic" aria-hidden="true">☁️</span>워드클라우드</button>
+          <button type="button" class="rm-viewbtn" data-view="bars"><span class="rm-view-ic" aria-hidden="true">📊</span>막대그래프</button>
+          <button type="button" class="rm-viewbtn" data-view="donut"><span class="rm-view-ic" aria-hidden="true">🍩</span>도넛형</button>
+        </div>
+      </section>
+
+      <section class="rm-section" aria-label="진행 제어">
+        <h2 class="rm-h">진행 제어</h2>
+        <div class="rm-ctrl-grid">
+          <button id="rmLockBtn" class="rm-ctrl" type="button"><span class="rm-ctrl-ic" aria-hidden="true">🔓</span><span id="rmLockLabel">투표 마감</span></button>
+          <button id="rmQrBtn" class="rm-ctrl" type="button"><span class="rm-ctrl-ic" aria-hidden="true">📱</span><span id="rmQrLabel">QR 크게 띄우기</span></button>
+          <button id="rmBlackoutBtn" class="rm-ctrl" type="button"><span class="rm-ctrl-ic" aria-hidden="true">🌑</span><span id="rmBlackoutLabel">블랙아웃</span></button>
+          <button id="rmResetBtn" class="rm-ctrl rm-ctrl--danger" type="button"><span class="rm-ctrl-ic" aria-hidden="true">↺</span><span id="rmResetLabel">결과 초기화</span></button>
+        </div>
+      </section>
+
+      <section class="rm-section" aria-label="무대 효과음">
+        <h2 class="rm-h">무대 효과음 <span class="rm-h-sub">프로젝터에서 재생</span></h2>
+        <div class="rm-audio-grid">
+          <button class="rm-audio" type="button" data-cue="chime"><span aria-hidden="true">🔔</span>차임 (딩동)</button>
+          <button class="rm-audio" type="button" data-cue="close"><span aria-hidden="true">⏰</span>마감 알림</button>
+          <button class="rm-audio" type="button" data-cue="clap"><span aria-hidden="true">👏</span>박수</button>
+        </div>
+      </section>
+
+      <footer class="rm-foot"><span class="signature signature--sm">Co + Weave</span></footer>
+    </main>
+  </section>
 </div>
 
 <!-- ============================================================
@@ -1474,12 +1844,12 @@ body[data-theme="dark"] .coave-logo-img{ filter: brightness(0) invert(1) opacity
   <div class="drawer-backdrop" data-close-drawer></div>
   <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
     <div class="drawer-head">
-      <h2 id="drawerTitle">질문 관리</h2>
+      <h2 id="drawerTitle">📋 질문 큐시트</h2>
       <button id="drawerClose" class="icon-btn" type="button" aria-label="질문 관리 닫기">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
     </div>
-    <p class="drawer-sub">질문을 누르면 수강생 화면이 그 질문으로 바로 바뀝니다.</p>
+    <p class="drawer-sub">질문을 누르면 수강생 화면이 그 질문으로 바로 바뀝니다. 순서를 바꿔 강의 흐름대로 미리 준비해 두세요. 포인터·스마트폰 리모컨의 ‘다음 질문’도 이 순서를 따라갑니다.</p>
     <div id="qList" class="qlist"></div>
     <div class="drawer-foot">
       <button id="addWordQ" class="btn btn--soft" type="button">+ 자유 단어 질문</button>
@@ -1571,7 +1941,10 @@ body[data-theme="dark"] .coave-logo-img{ filter: brightness(0) invert(1) opacity
         <h3>키보드 단축키 <span class="tag-opt">강사 화면</span></h3>
         <div class="keys">
           <div class="key-row"><span>말풍선 · 워드클라우드 · 막대 · 도넛 전환</span><span><span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span> <span class="kbd">4</span></span></div>
-          <div class="key-row"><span>이전 · 다음 질문</span><span><span class="kbd">←</span> <span class="kbd">→</span></span></div>
+          <div class="key-row"><span>이전 · 다음 (포인터 포함)</span><span><span class="kbd">PageUp</span> <span class="kbd">PageDown</span> <span class="kbd">←</span> <span class="kbd">→</span></span></div>
+          <div class="key-row"><span>블랙아웃 (화면 가리기)</span><span><span class="kbd">B</span> <span class="kbd">.</span></span></div>
+          <div class="key-row"><span>스마트폰 리모컨</span><span><span class="kbd">R</span></span></div>
+          <div class="key-row"><span>전체 화면 (F5 · 새로고침 방지)</span><span><span class="kbd">F5</span> <span class="kbd">F</span></span></div>
           <div class="key-row"><span>질문 관리 열기</span><span><span class="kbd">Q</span></span></div>
           <div class="key-row"><span>프로젝터 다크 모드</span><span><span class="kbd">D</span></span></div>
           <div class="key-row"><span>전체 화면</span><span><span class="kbd">F</span></span></div>
@@ -1621,6 +1994,63 @@ body[data-theme="dark"] .coave-logo-img{ filter: brightness(0) invert(1) opacity
     </div>
     <p id="confirmBody" class="confirm-body" style="padding-top:10px; padding-bottom:18px;"></p>
     <div id="confirmActions" class="confirm-actions"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     v5 · MODAL — 스마트폰 리모컨 (QR · PIN · 포인터 키 테스트)
+     ============================================================ -->
+<div id="remoteModal" class="overlay" hidden>
+  <div class="modal-card modal-card--remote" role="dialog" aria-modal="true" aria-labelledby="remoteTitle">
+    <div class="modal-head">
+      <h2 id="remoteTitle">📱 스마트폰 리모컨 <span class="tag-opt">무설치 · QR</span></h2>
+      <button class="icon-btn" type="button" data-close-remote aria-label="리모컨 창 닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body remote-modal-body">
+      <div class="remote-top">
+        <div class="remote-qr-col">
+          <div id="remoteQrBox" class="remote-qr-box" aria-label="스마트폰 리모컨 QR 코드"></div>
+          <label class="remote-auto"><input type="checkbox" id="remoteAutoLogin"><span>QR에 자동 로그인 포함 <em>(신뢰 기기용)</em></span></label>
+        </div>
+        <div class="remote-pin-col">
+          <div class="remote-pin-label">리모컨 잠금 PIN <span class="tag-opt">프로젝터에만 표시</span></div>
+          <div class="remote-pin-row">
+            <span id="remotePin" class="remote-pin" aria-label="리모컨 4자리 PIN">----</span>
+            <button id="remotePinRegen" class="btn btn--ghost btn--sm" type="button">새 PIN</button>
+          </div>
+          <p class="remote-pin-desc">휴대폰 카메라로 QR을 찍고 이 4자리 PIN을 입력하면 리모컨이 열려요. 수강생이 실수로 열어도 PIN이 없으면 화면을 바꿀 수 없어요.</p>
+          <div class="remote-link-row">
+            <span id="remoteUrl" class="remote-url"></span>
+            <button id="remoteCopyBtn" class="btn btn--soft btn--sm" type="button">링크 복사</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="ptr-sec" aria-label="포인터 키 설정과 테스트">
+        <div class="ptr-head">
+          <h3>포인터 키 설정 · 테스트</h3>
+          <span class="ptr-sub">캐논(Canon) 등 무선 포인터의 버튼을 눌러 어떤 키로 인식되는지 바로 확인하세요</span>
+        </div>
+        <div id="pointerTestBox" class="ptr-box" tabindex="0">
+          <div id="pointerTestOut" class="ptr-out">포인터 버튼을 눌러 보세요…</div>
+          <div id="pointerTestMeta" class="ptr-meta">key: — · code: —</div>
+        </div>
+        <div class="ptr-flow">
+          <span class="ptr-flow-label">포인터 넘김 동작</span>
+          <div id="ptrFlowSeg" class="seg" role="tablist" aria-label="포인터 넘김 동작">
+            <button type="button" data-flow="auto">스마트 (기본)</button>
+            <button type="button" data-flow="cue">질문 큐시트 넘김</button>
+            <button type="button" data-flow="view">보기 모드 순환</button>
+          </div>
+        </div>
+        <p class="ptr-hint">스마트: 질문이 2개 이상이면 <b>질문 큐시트</b>를 넘기고, 질문이 1개뿐이면 <b>보기 모드</b>를 순환합니다. · <b>PageDown/→</b> 다음 · <b>PageUp/←</b> 이전 · <b>b</b>/<b>.</b> 블랙아웃 · <b>F5</b> 전체 화면 · <b>r</b> 리모컨 · <b>Esc</b> 닫기</p>
+      </section>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn--ghost" type="button" data-close-remote>닫기</button>
+    </div>
   </div>
 </div>
 
@@ -4146,7 +4576,7 @@ var qrcode = function() {
     ];
   }
   function seedMeta() { return { questions: seedQuestions(), activeQId: 'q1', rev: 1, updatedAt: Date.now() }; }
-  function defaultRoomState() { return { meta: seedMeta(), responses: {} }; }
+  function defaultRoomState() { return { meta: seedMeta(), responses: {}, control: defaultControl() }; }
 
   function normalizeMeta(raw) {
     if (!raw || !Array.isArray(raw.questions)) return seedMeta();
@@ -4194,7 +4624,7 @@ var qrcode = function() {
       });
       responses[qid] = out;
     });
-    return { meta: meta, responses: responses };
+    return { meta: meta, responses: responses, control: normalizeControl(raw.control) };
   }
 
   /* ------------------------------------------------------------------------
@@ -4275,6 +4705,12 @@ var qrcode = function() {
     this._write(st);
     if (this.onChange) this.onChange(st);
   };
+  LocalSync.prototype.saveControl = function (patch) {
+    var st = this._read() || defaultRoomState();
+    st.control = normalizeControl(Object.assign({}, st.control || defaultControl(), patch));
+    this._write(st);
+    if (this.onChange) this.onChange(st);
+  };
   LocalSync.prototype.destroy = function () {
     try { if (this.bc) this.bc.close(); } catch (e) { /* ignore */ }
     window.removeEventListener('storage', this._onStorage);
@@ -4302,7 +4738,7 @@ var qrcode = function() {
     this.onChange = null;
     this.onStatus = null;
     this.status = 'connecting';
-    this.cache = { meta: null, responses: {} };
+    this.cache = { meta: null, responses: {}, control: defaultControl() };
     this.es = null;
     this.pollTimer = null;
     this.refreshTimer = null;
@@ -4325,7 +4761,7 @@ var qrcode = function() {
         return fetchTimeout(self.root + '/meta.json', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(meta) }, 9000)
           .then(function (pr) {
             if (!pr.ok) throw new Error('HTTP ' + pr.status);
-            self.cache = normalizeState({ meta: meta, responses: (data && data.responses) || {} }) || { meta: meta, responses: {} };
+            self.cache = normalizeState({ meta: meta, responses: (data && data.responses) || {}, control: data && data.control }) || { meta: meta, responses: {}, control: defaultControl() };
             self._startStream();
             return self.cache;
           });
@@ -4436,6 +4872,18 @@ var qrcode = function() {
       toast('초기화에 실패했어요. 연결을 확인해 주세요.', 'err');
     }).then(function () { self.pending--; self._scheduleRefresh(); });
   };
+  FirebaseSync.prototype.saveControl = function (patch, prev) {
+    var self = this;
+    var before = prev ? Object.assign({}, prev) : Object.assign({}, this.cache.control || defaultControl());
+    this.cache.control = normalizeControl(Object.assign({}, before, patch));
+    if (this.onChange) this.onChange(this.cache);
+    this.pending++;
+    this._req('PATCH', 'control', patch).catch(function () {
+      self.cache.control = before;
+      if (self.onChange) self.onChange(self.cache);
+      toast('리모컨 설정 저장에 실패했어요. 연결을 확인해 주세요.', 'err');
+    }).then(function () { self.pending--; self._scheduleRefresh(); });
+  };
   FirebaseSync.prototype.destroy = function () {
     this.closed = true;
     try { if (this.es) this.es.close(); } catch (e) { /* ignore */ }
@@ -4476,7 +4924,22 @@ var qrcode = function() {
     lQsig: null,
     lBusy: false,
     my: null,
-    _learnerFirst: true
+    _learnerFirst: true,
+    // v5 · 리모컨 / 포인터 / 블랙아웃 / 큐시트
+    blackout: false,
+    qrBig: false,
+    lastAudioSeq: -1,
+    audioCtx: null,
+    _noiseBuf: null,
+    pendingCue: null,
+    remoteUnlocked: false,
+    remotePinUsed: '',
+    remoteHashPin: '',
+    remoteAutoLogin: false,
+    _remoteQrSig: '',
+    _blackoutT: null,
+    _rmResetArmed: false,
+    _rmResetT: null
   };
 
   function activeQuestion() {
@@ -4621,6 +5084,7 @@ var qrcode = function() {
     app.syncStatus = status;
     updateBadges();
     if (app.role === 'present') renderQRPanel();
+    else if (app.role === 'remote') updateRemoteBadge();
     else updateLearnerBadge();
   }
   function updateBadges() {
@@ -4662,6 +5126,7 @@ var qrcode = function() {
      ------------------------------------------------------------------------ */
   function connectSync(room) {
     var gen = ++app.syncGen;
+    app.lastAudioSeq = -1;
     if (app.sync) { try { app.sync.destroy(); } catch (e) { /* ignore */ } app.sync = null; }
     app.room = room;
     var params = new URLSearchParams(location.search);
@@ -4704,11 +5169,20 @@ var qrcode = function() {
 
   function onStateChange(st, info) {
     if (!st) return;
+    if (app.role === 'join') sanitizeStateForLearner(st);
     app.state = st;
     if (app.role === 'present') {
+      if (info && info.initial) {
+        var a0 = st.control && st.control.audio;
+        app.lastAudioSeq = a0 ? (Number(a0.seq) || 0) : 0;
+        app.pendingCue = null; hideAudioNotice();
+      }
       renderPresenter(info);
+      applyControlUI(info);
       if (drawerVisible) renderDrawerList();
       syncUrlForPresenter();
+    } else if (app.role === 'remote') {
+      renderRemote(info);
     } else {
       renderLearner(info);
     }
@@ -5768,6 +6242,8 @@ var qrcode = function() {
       item.innerHTML = '<div class="qitem-top"><span class="qitem-idx">Q' + (i + 1) + '</span><span class="qtype ' + (q.type === 'word' ? 'qtype--word' : 'qtype--choice') + '"></span>' + (q.id === meta.activeQId ? '<span class="qitem-now"><span class="live-dot"></span>지금 표시 중</span>' : '') + '</div>' +
         '<p class="qitem-prompt"></p>' +
         '<div class="qitem-foot"><span class="qitem-count"></span><span class="qitem-actions">' +
+        '<button class="mini-copy" type="button" data-act="up" title="위로 (먼저)" aria-label="질문을 위로 이동"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 6-6 6 6"/></svg></button>' +
+        '<button class="mini-copy" type="button" data-act="down" title="아래로 (나중)" aria-label="질문을 아래로 이동"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 10 6 6 6-6"/></svg></button>' +
         '<button class="mini-copy" type="button" data-act="edit" title="질문 편집" aria-label="질문 편집"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>' +
         '<button class="mini-copy" type="button" data-act="reset" title="응답 초기화" aria-label="응답 초기화"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6"/><path d="M5.5 15a7.5 7.5 0 1 0 1.8-7.8L4 10"/></svg></button>' +
         '<button class="mini-copy q-del" type="button" data-act="delete" title="질문 삭제" aria-label="질문 삭제"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg></button>' +
@@ -5775,8 +6251,25 @@ var qrcode = function() {
       item.querySelector('.qtype').textContent = q.type === 'word' ? '자유 단어' : '객관식';
       item.querySelector('.qitem-prompt').textContent = q.prompt;
       item.querySelector('.qitem-count').textContent = '응답 ' + count + '개';
+      var upBtn = item.querySelector('[data-act="up"]');
+      if (upBtn) upBtn.disabled = i === 0;
+      var downBtn = item.querySelector('[data-act="down"]');
+      if (downBtn) downBtn.disabled = i === meta.questions.length - 1;
       list.appendChild(item);
     });
+  }
+
+  // v5 · 큐시트 질문 순서 바꾸기 (포인터·리모컨의 다음/이전 질문도 이 순서를 따름)
+  function moveQuestion(qid, dir) {
+    if (!app.state || !app.sync) return;
+    var m = deepClone(app.state.meta);
+    var i = m.questions.findIndex(function (q) { return q.id === qid; });
+    var j = i + dir;
+    if (i < 0 || j < 0 || j >= m.questions.length) return;
+    var tmp = m.questions[i]; m.questions[i] = m.questions[j]; m.questions[j] = tmp;
+    m.rev = (m.rev || 0) + 1; m.updatedAt = Date.now();
+    app.sync.saveMeta(m);
+    toast('질문 순서를 바꿨어요', 'ok');
   }
 
   /* ------------------------------------------------------------------------
@@ -6478,9 +6971,16 @@ var qrcode = function() {
   }
   async function toggleFullscreen() {
     try {
-      if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
-      else await document.exitFullscreen();
-    } catch (e) { toast('전체 화면 전환을 할 수 없어요'); }
+      if (!document.fullscreenElement) {
+        if (document.fullscreenEnabled === false) {
+          toast('브라우저가 전체 화면을 막고 있어요 · F11을 눌러 주세요', 'info');
+          return;
+        }
+        await document.documentElement.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch (e) { toast('브라우저가 전체 화면 전환을 막았어요 · F11을 눌러 주세요', 'info'); }
   }
   function copyText(text, okMsg) {
     var done = function (ok) {
@@ -6502,13 +7002,18 @@ var qrcode = function() {
     } catch (e) { done(false); }
   }
 
-  function setView(v) {
+  function setView(v, opts) {
     if (VIEWS.indexOf(v) < 0) return;
     if (app.view === v) return;
+    opts = opts || {};
     app.view = v;
     saveSettings({ view: v });
     updateViewButtons();
     if (app.agg && app.agg.total > 0) renderViz(app.agg);
+    // v5: 공유 방 상태(control.view)에 반영해 스마트폰 리모컨과 동기화
+    if (app.role === 'present' && !opts.fromControl) {
+      if ((controlNow().view || '') !== v) updateControl({ view: v });
+    }
   }
   function updateViewButtons() {
     $$('.viewswitch-btn').forEach(function (b) {
@@ -6602,6 +7107,9 @@ var qrcode = function() {
     app.lAgg = agg;
     var cnt = $('#lCount');
     if (cnt) cnt.textContent = q.type === 'word' ? '지금까지 ' + agg.total + '개의 단어' : '지금까지 ' + agg.total + '표';
+    var locked = isLocked();
+    var note = $('#lLockNote');
+    if (note) note.hidden = !locked;
     var my = app.my;
     if (!my) return;
     var resp = app.state.responses[q.id] || {};
@@ -6611,9 +7119,10 @@ var qrcode = function() {
       if (my.words.length !== before) {
         saveMy(q.id, my);
         renderMyWords(q, my);
-        syncWordBoxState(my);
       }
+      syncWordBoxState(my);
     } else {
+      $$('#lOptions .l-option').forEach(function (b) { b.disabled = locked; });
       if (my.choice && !resp[choiceRespId()]) {
         my.choice = null;
         saveMy(q.id, my);
@@ -6626,9 +7135,11 @@ var qrcode = function() {
 
   function syncWordBoxState(my) {
     var input = $('#lWordInput'), btn = $('#lWordBtn');
+    var locked = isLocked();
     var full = my.words.length >= 5;
-    input.disabled = full; btn.disabled = full;
-    if (full) input.placeholder = '단어 5개를 모두 보냈어요';
+    input.disabled = locked || full; btn.disabled = locked || full;
+    if (locked) input.placeholder = '지금은 투표가 마감되었어요';
+    else if (full) input.placeholder = '단어 5개를 모두 보냈어요';
     else if (document.activeElement !== input && !input.value) input.placeholder = my.words.length ? '또 다른 단어 보내기' : '단어를 입력해 주세요';
   }
   function updateCharCount() {
@@ -6675,6 +7186,7 @@ var qrcode = function() {
     });
     markSelectedOption(my.choice);
     $('#lChoiceHint').textContent = my.choice ? '다른 항목을 누르면 바꿀 수 있어요' : '항목을 누르면 바로 제출돼요';
+    if (isLocked()) $$('#lOptions .l-option').forEach(function (b) { b.disabled = true; });
   }
   function markSelectedOption(optId) {
     $$('#lOptions .l-option').forEach(function (b) { b.classList.toggle('is-selected', !!optId && b.dataset.optId === optId); });
@@ -6706,6 +7218,7 @@ var qrcode = function() {
     var input = $('#lWordInput'), errEl = $('#lWordErr'), btn = $('#lWordBtn');
     var my = app.my;
     if (!my) return;
+    if (isLocked()) { setWordErr(errEl, '지금은 투표가 마감되었어요'); return; }
     var word = cleanWord(input.value);
     if (!word) { setWordErr(errEl, '단어를 입력해 주세요'); shakeEl(input); return; }
     if (charLen(word) > 20) { setWordErr(errEl, '20자 이내로 적어 주세요'); shakeEl(input); return; }
@@ -6744,6 +7257,7 @@ var qrcode = function() {
     if (!q || q.type !== 'choice' || !app.sync) return;
     var my = app.my;
     if (!my) return;
+    if (isLocked()) { lToast('지금은 투표가 마감되었어요'); return; }
     if (my.choice === optId) { pulseEl(btn, 'is-pressed'); return; }
     if (app.lBusy) return;
     app.lBusy = true;
@@ -6783,6 +7297,563 @@ var qrcode = function() {
     } catch (e) { /* ignore */ }
     $('#lGate').hidden = true; $('#lWait').hidden = false;
     await connectSync(code);
+  }
+
+  /* ========================================================================
+     v5 · Canon/무선 포인터 · 블랙아웃 · 질문 큐시트 · 스마트폰 QR 리모컨
+     ======================================================================== */
+  var VIEW_KO = { bubbles: '말풍선형', cloud: '워드클라우드형', bars: '막대그래프형', donut: '도넛형' };
+
+  /* shared room control node (Firebase: coaveLive/{room}/control) */
+  function defaultControl() {
+    return { pin: '', locked: false, blackout: false, qr: false, view: '', audio: null, rev: 0, updatedAt: 0 };
+  }
+  function normalizeControl(raw) {
+    var c = raw && typeof raw === 'object' ? raw : {};
+    var pin = String(c.pin == null ? '' : c.pin).replace(/[^0-9]/g, '').slice(0, 4);
+    var view = VIEWS.indexOf(c.view) >= 0 ? c.view : '';
+    var audio = null;
+    if (c.audio && typeof c.audio === 'object' && typeof c.audio.cue === 'string') {
+      audio = { cue: c.audio.cue.slice(0, 12), seq: Number(c.audio.seq) || 0, t: Number(c.audio.t) || 0 };
+    }
+    return {
+      pin: pin.length === 4 ? pin : '',
+      locked: !!c.locked,
+      blackout: !!c.blackout,
+      qr: !!c.qr,
+      view: view,
+      audio: audio,
+      rev: Number(c.rev) || 0,
+      updatedAt: Number(c.updatedAt) || 0
+    };
+  }
+  function controlNow() {
+    return (app.state && app.state.control) || defaultControl();
+  }
+  function isLocked() { return !!controlNow().locked; }
+  function sanitizeStateForLearner(st) {
+    if (st && st.control) st.control = Object.assign({}, st.control, { pin: '' });
+    return st;
+  }
+
+  // Every control change is applied locally at once, then persisted to the room's control node.
+  function updateControl(patch) {
+    if (!app.state || !app.sync) return;
+    var prev = app.state.control ? Object.assign({}, app.state.control) : defaultControl();
+    app.state.control = normalizeControl(Object.assign({}, prev, patch));
+    applyControlUI();
+    if (app.role === 'remote') renderRemote();
+    if (app.sync.saveControl) app.sync.saveControl(patch, prev);
+  }
+
+  // Reflect the shared control node on the presenter screen (idempotent).
+  function applyControlUI() {
+    if (!app.state) return;
+    var c = app.state.control || defaultControl();
+    if (app.role !== 'present') return;
+    if (c.view && VIEWS.indexOf(c.view) >= 0 && c.view !== app.view) setView(c.view, { fromControl: true });
+    if (!!c.blackout !== !!app.blackout) applyBlackoutUI(c.blackout);
+    if (!!c.qr !== !!app.qrBig) applyQrBigUI(c.qr);
+    var lb = $('#lockBadge'); if (lb) lb.hidden = !c.locked;
+    if (isOverlayOpen($('#remoteModal'))) renderRemoteModal();
+    var a = c.audio;
+    if (a && typeof a.seq === 'number' && a.seq !== app.lastAudioSeq) {
+      if (app.lastAudioSeq >= 0) handleAudioCue(a.cue);
+      app.lastAudioSeq = a.seq;
+    }
+  }
+
+  /* ---- subtle 1.5s pointer toast ---------------------------------------- */
+  var cueToastTimer = null;
+  function showCueToast(msg) {
+    var el = $('#stageToast');
+    if (!el || !msg) return;
+    el.textContent = msg;
+    el.hidden = false;
+    el.classList.remove('is-in');
+    void el.offsetWidth;
+    el.classList.add('is-in');
+    clearTimeout(cueToastTimer);
+    cueToastTimer = setTimeout(function () {
+      el.classList.remove('is-in');
+      setTimeout(function () { if (!el.classList.contains('is-in')) el.hidden = true; }, 240);
+    }, 1500);
+  }
+
+  /* ---- blackout ---------------------------------------------------------- */
+  function applyBlackoutUI(on) {
+    on = !!on;
+    var el = $('#blackout');
+    if (!el || app.blackout === on) return;
+    app.blackout = on;
+    clearTimeout(app._blackoutT);
+    if (on) {
+      el.hidden = false;
+      requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('is-open'); }); });
+    } else {
+      el.classList.remove('is-open');
+      app._blackoutT = setTimeout(function () { if (!app.blackout) el.hidden = true; }, 360);
+    }
+  }
+  function setBlackout(on) {
+    on = !!on;
+    if (app.blackout === on) return;
+    applyBlackoutUI(on);
+    if (app.role === 'present' && !!controlNow().blackout !== on) updateControl({ blackout: on });
+  }
+
+  /* ---- big QR overlay (shared toggle with remote) ------------------------ */
+  function applyQrBigUI(on) {
+    on = !!on;
+    if (app.qrBig === on) return;
+    app.qrBig = on;
+    var el = $('#qrOverlay');
+    if (on) { renderQRPanel(); openOverlay(el); } else closeOverlay(el);
+  }
+  function setQrBig(on) {
+    on = !!on;
+    if (app.qrBig === on) return;
+    applyQrBigUI(on);
+    if (app.role === 'present' && !!controlNow().qr !== on) updateControl({ qr: on });
+  }
+
+  /* ---- pointer flow: view cycle vs cue-sheet question step --------------- */
+  function resolvePointerFlow() {
+    var flow = settings.pointerFlow || 'auto';
+    if (flow === 'view') return 'view';
+    if (flow === 'cue') return 'cue';
+    var n = app.state && app.state.meta ? app.state.meta.questions.length : 0;
+    return n > 1 ? 'cue' : 'view';
+  }
+  function pointerAdvance(dir) {
+    if (app.role !== 'present' || !app.state || !app.state.meta) return;
+    var flow = resolvePointerFlow();
+    if (flow === 'view') {
+      var i = VIEWS.indexOf(app.view);
+      var from = app.view, to = VIEWS[(i + dir + VIEWS.length) % VIEWS.length];
+      setView(to);
+      showCueToast(VIEW_KO[from] + ' → ' + VIEW_KO[to]);
+      return;
+    }
+    var meta = app.state.meta;
+    if (!meta.questions.length) return;
+    var idx = meta.questions.findIndex(function (q) { return q.id === meta.activeQId; });
+    var ni = idx + dir;
+    if (ni < 0) { showCueToast('첫 번째 질문이에요'); return; }
+    if (ni >= meta.questions.length) { showCueToast('마지막 질문이에요'); return; }
+    var nq = meta.questions[ni];
+    setActiveQuestion(nq.id);
+    showCueToast('질문 ' + (ni + 1) + '/' + meta.questions.length + ' · ' + nq.prompt);
+  }
+
+  /* ---- pointer key tester (inside the remote modal) ---------------------- */
+  var PTR_INTERCEPT = { PageDown: 1, PageUp: 1, ArrowRight: 1, ArrowLeft: 1, b: 1, B: 1, '.': 1, F5: 1 };
+  function describePointerKey(key) {
+    switch (key) {
+      case 'PageDown': return { label: 'Canon PowerPoint 모드 · 다음(전진)', mapped: true };
+      case 'ArrowRight': return { label: 'Canon Keynote 모드 · 다음(전진)', mapped: true };
+      case 'PageUp': return { label: 'Canon PowerPoint 모드 · 이전(뒤로)', mapped: true };
+      case 'ArrowLeft': return { label: 'Canon Keynote 모드 · 이전(뒤로)', mapped: true };
+      case 'b': case 'B': case '.': return { label: '블랙아웃(화면 가리기) 토글', mapped: true };
+      case 'F5': return { label: '전체 화면 전환 (새로고침 방지)', mapped: true };
+      case 'Escape': return { label: '닫기 / 전체 화면 종료', mapped: true };
+      case 'r': case 'R': return { label: '리모컨 열기 · 닫기', mapped: true };
+      default: return { label: '매핑되지 않은 키', mapped: false };
+    }
+  }
+  function pointerTesterKey(ev) {
+    if (!isOverlayOpen($('#remoteModal'))) return;
+    var t = ev.target;
+    var tag = (t && t.tagName ? t.tagName : '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || (t && t.isContentEditable)) return;
+    var key = ev.key;
+    var info = describePointerKey(key);
+    var out = $('#pointerTestOut'), meta = $('#pointerTestMeta');
+    if (out) out.textContent = '감지됨: ' + key + ' (' + info.label + ')';
+    if (meta) meta.textContent = 'code: ' + (ev.code || '—') + ' · keyCode: ' + (ev.keyCode || 0) + (info.mapped ? ' · 화면에 바로 적용되는 키예요' : ' · 아직 지원하지 않는 키예요');
+    var box = $('#pointerTestBox');
+    if (box) { box.classList.remove('is-hit'); void box.offsetWidth; box.classList.add('is-hit'); }
+    if (PTR_INTERCEPT[key]) { ev.preventDefault(); ev.stopImmediatePropagation(); }
+  }
+
+  /* ---- remote modal (QR + PIN + link + pointer tester) ------------------- */
+  function ensurePin() {
+    var c = controlNow();
+    if (c.pin && c.pin.length === 4) return c.pin;
+    var pin = String(Math.floor(1000 + Math.random() * 9000));
+    updateControl({ pin: pin });
+    return pin;
+  }
+  function regenPin() {
+    var old = controlNow().pin, pin = old;
+    for (var i = 0; i < 30 && pin === old; i++) pin = String(Math.floor(1000 + Math.random() * 9000));
+    updateControl({ pin: pin });
+    app._remoteQrSig = '';
+    renderRemoteModal();
+    toast('새 PIN을 만들었어요', 'ok');
+  }
+  function buildRemoteURL(withPin) {
+    var base = (resolvePublicBase() || '').trim();
+    if (!base) {
+      if (location.protocol === 'file:') base = location.href.split('#')[0].split('?')[0];
+      else base = location.origin + location.pathname;
+    }
+    var url;
+    try { url = new URL(base); } catch (e) { url = new URL('https://kkoulesjr.github.io/coave-live/'); }
+    var p = new URLSearchParams();
+    p.set('remote', app.room);
+    // 명시적인 사용자 DB 설정(설정 모달 또는 ?db=)이 있을 때만 함께 싣는다 — config.js 기본 연결은 그대로 동작
+    var qpDb = new URLSearchParams(location.search).get('db');
+    var db = (qpDb || (settings.fb && settings.fb.databaseURL)) ? activeDatabaseURL() : '';
+    if (db) p.set('db', db);
+    url.search = '?' + p.toString();
+    url.hash = withPin && controlNow().pin ? ('pin=' + controlNow().pin) : '';
+    return url.toString();
+  }
+  function renderRemoteModal() {
+    if (app.role !== 'present' || !app.state) return;
+    var pin = controlNow().pin || '';
+    var pinEl = $('#remotePin');
+    if (pinEl) pinEl.textContent = pin || '----';
+    var url = buildRemoteURL(!!app.remoteAutoLogin);
+    var sig = url + '|' + pin;
+    if (app._remoteQrSig !== sig) {
+      app._remoteQrSig = sig;
+      var qb = $('#remoteQrBox'); if (qb) qb.innerHTML = makeQRSVG(url);
+      var ue = $('#remoteUrl'); if (ue) ue.textContent = url.replace(/^https?:\/\//, '');
+    }
+    var cb = $('#remoteAutoLogin'); if (cb) cb.checked = !!app.remoteAutoLogin;
+    var flow = settings.pointerFlow || 'auto';
+    $$('#ptrFlowSeg button').forEach(function (b) { b.classList.toggle('is-active', b.dataset.flow === flow); });
+  }
+  function openRemoteModal() {
+    if (app.role !== 'present' || !app.state) return;
+    ensurePin();
+    app._remoteQrSig = '';
+    renderRemoteModal();
+    openOverlay($('#remoteModal'));
+    document.addEventListener('keydown', pointerTesterKey, true);
+  }
+  function closeRemoteModal() {
+    document.removeEventListener('keydown', pointerTesterKey, true);
+    closeOverlay($('#remoteModal'));
+  }
+
+  /* ---- stage audio cues (Web Audio, master peak ≤ 0.16) ------------------ */
+  var CUE_PEAK = 0.16;
+  var CUE_NAME = { chime: '차임(딩동)', close: '마감 알림', clap: '박수' };
+  function ensureAudio() {
+    if (app.audioCtx) return app.audioCtx;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      app.audioCtx = new AC();
+    } catch (e) { app.audioCtx = null; }
+    return app.audioCtx;
+  }
+  function unlockAudio() {
+    if (app.role !== 'present') return;
+    var ctx = ensureAudio();
+    if (ctx) { try { if (ctx.state === 'suspended') ctx.resume(); } catch (e) { /* ignore */ } }
+    if (app.pendingCue) {
+      var cue = app.pendingCue;
+      app.pendingCue = null;
+      hideAudioNotice();
+      setTimeout(function () { playCue(cue); }, 70);
+    }
+  }
+  function showAudioNotice(cue) {
+    var el = $('#audioNotice');
+    if (!el) return;
+    el.textContent = '🔔 ' + (CUE_NAME[cue] || '효과음') + ' 알림 준비됨 · 화면을 한 번 클릭하면 재생돼요';
+    el.hidden = false;
+  }
+  function hideAudioNotice() { var el = $('#audioNotice'); if (el) el.hidden = true; }
+  function cueTone(ctx, dest, freq, start, dur, weight) {
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(freq, start);
+    g.gain.setValueAtTime(0.0001, start);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, weight), start + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+    o.connect(g); g.connect(dest);
+    o.start(start); o.stop(start + dur + 0.05);
+  }
+  function cueClap(ctx, dest, t0) {
+    if (!app._noiseBuf) {
+      var len = Math.floor(ctx.sampleRate * 0.6);
+      var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      var d = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      app._noiseBuf = buf;
+    }
+    // 22번의 짧은 박수 — 간격 52ms·감쇠 40ms 라 겹침 최대 2 × 0.5 = 1.0 (마스터 0.16 을 곱해 피크 ≤ 0.16)
+    for (var k = 0; k < 22; k++) {
+      var st = t0 + k * 0.052 + (Math.random() * 0.006);
+      var src = ctx.createBufferSource();
+      src.buffer = app._noiseBuf;
+      var bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(1000 + Math.random() * 550, st);
+      bp.Q.value = 0.9;
+      var g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, st);
+      g.gain.linearRampToValueAtTime(0.5 * (0.72 + Math.random() * 0.28), st + 0.003);
+      g.gain.exponentialRampToValueAtTime(0.0001, st + 0.04);
+      src.connect(bp); bp.connect(g); g.connect(dest);
+      src.start(st, Math.random() * 0.3, 0.05);
+    }
+  }
+  function playCue(kind) {
+    var ctx = ensureAudio();
+    if (!ctx) return;
+    if (ctx.state !== 'running') {
+      try { ctx.resume(); } catch (e) { /* ignore */ }
+      if (ctx.state !== 'running') { app.pendingCue = kind; showAudioNotice(kind); return; }
+    }
+    try {
+      var t0 = ctx.currentTime + 0.04;
+      var master = ctx.createGain();
+      master.gain.value = CUE_PEAK; // 절대 상한 — 보이스 가중치 합 ≤ 1.0 이라 최종 피크 ≤ 0.16
+      master.connect(ctx.destination);
+      if (kind === 'chime') {
+        cueTone(ctx, master, 659.25, t0, 0.55, 0.5);          // 딩 (E5)
+        cueTone(ctx, master, 523.25, t0 + 0.24, 0.85, 0.5);    // 동 (C5)
+      } else if (kind === 'close') {
+        cueTone(ctx, master, 523.25, t0, 0.50, 0.25);          // C5
+        cueTone(ctx, master, 659.25, t0 + 0.17, 0.55, 0.25);   // E5
+        cueTone(ctx, master, 783.99, t0 + 0.34, 0.65, 0.25);   // G5
+        cueTone(ctx, master, 1046.50, t0 + 0.51, 1.15, 0.25);  // C6
+      } else if (kind === 'clap') {
+        cueClap(ctx, master, t0);
+      }
+    } catch (e) { /* ignore */ }
+  }
+  function handleAudioCue(cue) {
+    if (cue !== 'chime' && cue !== 'close' && cue !== 'clap') return;
+    var ctx = app.audioCtx;
+    if (ctx && ctx.state === 'running') { playCue(cue); showCueToast('🔔 ' + CUE_NAME[cue] + ' 재생'); }
+    else { app.pendingCue = cue; showAudioNotice(cue); }
+  }
+
+  /* ---- smartphone QR remote (?remote=ROOM) ------------------------------- */
+  function buzz() { try { if (navigator.vibrate) navigator.vibrate(25); } catch (e) { /* ignore */ } }
+  function updateRemoteBadge() {
+    var b = $('#rmBadge'); if (!b) return;
+    var si = statusInfo();
+    b.className = 'badge ' + si.cls;
+    var tx = $('#rmBadgeText'); if (tx) tx.textContent = si.ltext;
+    var rr = $('#rmRoom'); if (rr) rr.textContent = app.room || '—';
+  }
+  function bindRemote() {
+    var input = $('#rmPinInput');
+    input.addEventListener('input', function () {
+      var v = input.value.replace(/[^0-9]/g, '').slice(0, 4);
+      if (input.value !== v) input.value = v;
+      var ge = $('#rmGateErr'); if (ge) ge.textContent = '';
+      if (v.length === 4) remoteTryUnlock();
+    });
+    input.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); remoteTryUnlock(); } });
+    $('#rmUnlockBtn').addEventListener('click', remoteTryUnlock);
+    $('#rmKeypad').addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('button[data-key]') : null;
+      if (!b) return;
+      buzz();
+      var k = b.dataset.key;
+      var cur = input.value.replace(/[^0-9]/g, '');
+      if (k === 'del') cur = cur.slice(0, -1);
+      else if (k === 'clear') cur = '';
+      else if (cur.length < 4) cur += k;
+      input.value = cur;
+      var ge = $('#rmGateErr'); if (ge) ge.textContent = '';
+      if (cur.length === 4) remoteTryUnlock();
+    });
+    $$('.rm-viewbtn').forEach(function (b) { b.addEventListener('click', function () { buzz(); remoteSetView(b.dataset.view); }); });
+    $('#rmLockBtn').addEventListener('click', function () { buzz(); updateControl({ locked: !controlNow().locked }); });
+    $('#rmQrBtn').addEventListener('click', function () { buzz(); updateControl({ qr: !controlNow().qr }); });
+    $('#rmBlackoutBtn').addEventListener('click', function () { buzz(); updateControl({ blackout: !controlNow().blackout }); });
+    $('#rmPrevQ').addEventListener('click', function () { buzz(); stepQuestion(-1); });
+    $('#rmNextQ').addEventListener('click', function () { buzz(); stepQuestion(1); });
+    $('#rmResetBtn').addEventListener('click', remoteResetClick);
+    $$('.rm-audio').forEach(function (b) { b.addEventListener('click', function () { buzz(); sendAudioCue(b.dataset.cue); }); });
+  }
+  function remoteSetView(v) {
+    if (VIEWS.indexOf(v) < 0) return;
+    updateControl({ view: v });
+  }
+  function sendAudioCue(cue) {
+    var c = controlNow();
+    var seq = ((c.audio && c.audio.seq) || 0) + 1;
+    updateControl({ audio: { cue: cue, seq: seq, t: Date.now() } });
+  }
+  function remoteResetClick() {
+    var btn = $('#rmResetBtn'), lab = $('#rmResetLabel');
+    if (!app._rmResetArmed) {
+      app._rmResetArmed = true;
+      lab.textContent = '정말 초기화? (한 번 더)';
+      btn.classList.add('is-armed');
+      clearTimeout(app._rmResetT);
+      app._rmResetT = setTimeout(function () {
+        app._rmResetArmed = false;
+        lab.textContent = '결과 초기화';
+        btn.classList.remove('is-armed');
+      }, 3500);
+      buzz();
+      return;
+    }
+    clearTimeout(app._rmResetT);
+    app._rmResetArmed = false;
+    lab.textContent = '결과 초기화';
+    btn.classList.remove('is-armed');
+    var q = activeQuestion();
+    if (q && app.sync) app.sync.replaceResponses(q.id, null);
+    buzz();
+  }
+  function remoteTryUnlock() {
+    if (app.remoteUnlocked) return;
+    var errEl = $('#rmGateErr');
+    if (!app.state) { if (errEl) errEl.textContent = '연결 중이에요. 잠시 후 다시 시도해 주세요.'; return; }
+    var c = app.state.control || defaultControl();
+    var input = $('#rmPinInput');
+    var entered = (input.value || '').replace(/[^0-9]/g, '').slice(0, 4);
+    input.value = entered;
+    if (!c.pin || c.pin.length !== 4) {
+      if (errEl) errEl.textContent = '아직 PIN이 만들어지지 않았어요. 강사 화면에서 📱 리모컨을 한 번 열어 주세요.';
+      return;
+    }
+    if (entered.length < 4) { if (errEl) errEl.textContent = '4자리 PIN을 입력해 주세요'; return; }
+    if (entered !== c.pin) {
+      if (errEl) errEl.textContent = 'PIN이 일치하지 않아요. 프로젝터의 숫자를 다시 확인해 주세요.';
+      input.value = '';
+      var card = $('#rmGateCard'); if (card) shakeEl(card);
+      buzz();
+      return;
+    }
+    app.remoteUnlocked = true;
+    app.remotePinUsed = c.pin;
+    try { sessionStorage.setItem('coave_rm_ok_' + app.room, c.pin); } catch (e) { /* ignore */ }
+    if (errEl) errEl.textContent = '';
+    buzz();
+    renderRemote();
+  }
+  function lockRemote(msg) {
+    app.remoteUnlocked = false;
+    app.remotePinUsed = '';
+    try { sessionStorage.removeItem('coave_rm_ok_' + app.room); } catch (e) { /* ignore */ }
+    var inp = $('#rmPinInput'); if (inp) inp.value = '';
+    var ge = $('#rmGateErr'); if (ge) ge.textContent = msg || '';
+  }
+  function renderRemote() {
+    if (!app.state) return;
+    var c = app.state.control || defaultControl();
+    if (app.remoteUnlocked && (!c.pin || (app.remotePinUsed && c.pin !== app.remotePinUsed))) {
+      lockRemote('PIN이 새로 바뀌어 다시 잠겼어요. 새 PIN을 입력해 주세요.');
+    }
+    if (!app.remoteUnlocked && app.remoteHashPin && c.pin && app.remoteHashPin === c.pin) {
+      app.remoteUnlocked = true;
+      app.remotePinUsed = c.pin;
+      app.remoteHashPin = '';
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* ignore */ }
+    }
+    updateRemoteBadge();
+    if (!app.remoteUnlocked) {
+      $('#rmGate').hidden = false;
+      $('#rmMain').hidden = true;
+      var ge = $('#rmGateErr');
+      if (ge && !ge.textContent && (!c.pin || c.pin.length !== 4)) {
+        ge.textContent = '아직 PIN이 없어요. 강사 화면에서 📱 리모컨을 한 번 열어 주세요.';
+      }
+      return;
+    }
+    $('#rmGate').hidden = true;
+    $('#rmMain').hidden = false;
+    renderRemotePreview();
+    renderRemoteControl();
+  }
+  function renderRemotePreview() {
+    if (!app.state) return;
+    var meta = app.state.meta;
+    var q = activeQuestion();
+    var totalEl = $('#rmTotal'), promptEl = $('#rmPrompt');
+    var topBox = $('#rmTop'), recBox = $('#rmRecent');
+    if (!q) {
+      if (promptEl) promptEl.textContent = '표시 중인 질문이 없어요';
+      $('#rmQIndex').textContent = '0 / ' + meta.questions.length;
+      $('#rmPrevQ').disabled = true; $('#rmNextQ').disabled = true;
+      if (totalEl) totalEl.textContent = '0';
+      topBox.innerHTML = '<li class="rm-recent-empty">응답을 기다리고 있어요</li>';
+      recBox.innerHTML = '<li class="rm-recent-empty">아직 도착한 응답이 없어요</li>';
+      return;
+    }
+    var idx = meta.questions.findIndex(function (x) { return x.id === q.id; });
+    promptEl.textContent = q.prompt;
+    $('#rmQIndex').textContent = (idx + 1) + ' / ' + meta.questions.length;
+    $('#rmPrevQ').disabled = idx <= 0;
+    $('#rmNextQ').disabled = idx >= meta.questions.length - 1;
+    var agg = aggregate(q);
+    totalEl.textContent = String(agg.total);
+    // TOP 1–3
+    var top = agg.items.filter(function (it) { return it.count > 0; }).slice(0, 3);
+    topBox.innerHTML = '';
+    if (!top.length) {
+      topBox.innerHTML = '<li class="rm-recent-empty">응답을 기다리고 있어요</li>';
+    } else {
+      var maxC = top[0].count || 1;
+      top.forEach(function (it, i) {
+        var li = document.createElement('li');
+        li.className = 'rm-top-item';
+        li.innerHTML = '<div class="rm-top-row"><span class="rm-rank"></span><span class="rm-top-label"></span><span class="rm-top-count"></span></div><div class="rm-top-bar"><i></i></div>';
+        li.querySelector('.rm-rank').textContent = String(i + 1);
+        li.querySelector('.rm-top-label').textContent = it.label;
+        li.querySelector('.rm-top-count').textContent = it.count + (q.type === 'word' ? '' : '표');
+        li.querySelector('.rm-top-bar i').style.width = Math.max(6, Math.round(it.count / maxC * 100)) + '%';
+        topBox.appendChild(li);
+      });
+    }
+    // 최신 3개
+    var resp = app.state.responses[q.id] || {};
+    var entries = Object.keys(resp).map(function (id) { return Object.assign({ id: id }, resp[id]); });
+    entries.sort(function (a, b) { return (b.t || 0) - (a.t || 0); });
+    var recent = entries.slice(0, 3);
+    recBox.innerHTML = '';
+    var optMap = {};
+    if (q.type === 'choice') (q.options || []).forEach(function (o) { optMap[o.id] = o.label; });
+    recent.forEach(function (e) {
+      var label = q.type === 'word' ? (e.text || '') : (optMap[e.optionId] || '');
+      if (!label) return;
+      var li = document.createElement('li');
+      li.className = 'rm-recent-item';
+      var t = document.createElement('span'); t.className = 'rm-recent-text'; t.textContent = label;
+      var tm = document.createElement('span'); tm.className = 'rm-recent-time';
+      tm.textContent = e.t ? new Date(e.t).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }) : '';
+      li.appendChild(t); li.appendChild(tm);
+      recBox.appendChild(li);
+    });
+    if (!recBox.children.length) recBox.innerHTML = '<li class="rm-recent-empty">아직 도착한 응답이 없어요</li>';
+  }
+  function renderRemoteControl() {
+    if (!app.state) return;
+    var c = app.state.control || defaultControl();
+    var curView = c.view || app.view || 'bubbles';
+    $$('.rm-viewbtn').forEach(function (b) {
+      var on = b.dataset.view === curView;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var lockBtn = $('#rmLockBtn');
+    lockBtn.classList.toggle('is-on', !!c.locked);
+    $('#rmLockLabel').textContent = c.locked ? '투표 다시 열기' : '투표 마감';
+    var lic = lockBtn.querySelector('.rm-ctrl-ic'); if (lic) lic.textContent = c.locked ? '🔒' : '🔓';
+    var qrBtn = $('#rmQrBtn');
+    qrBtn.classList.toggle('is-on', !!c.qr);
+    $('#rmQrLabel').textContent = c.qr ? 'QR 닫기' : 'QR 크게 띄우기';
+    var boBtn = $('#rmBlackoutBtn');
+    boBtn.classList.toggle('is-on', !!c.blackout);
+    $('#rmBlackoutLabel').textContent = c.blackout ? '블랙아웃 해제' : '블랙아웃';
+    if (!app._rmResetArmed) {
+      $('#rmResetLabel').textContent = '결과 초기화';
+      $('#rmResetBtn').classList.remove('is-armed');
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -6825,6 +7896,8 @@ var qrcode = function() {
         if (act === 'edit') openQEdit(qid);
         else if (act === 'reset') askReset(qid);
         else if (act === 'delete') askDeleteQuestion(qid);
+        else if (act === 'up') moveQuestion(qid, -1);
+        else if (act === 'down') moveQuestion(qid, 1);
         return;
       }
       setActiveQuestion(qid).then(function () { closeDrawer(); });
@@ -6874,9 +7947,33 @@ var qrcode = function() {
     $('#copyJoinUrlBtn').addEventListener('click', function () { copyText(buildJoinURL(), '수강생 참여 링크를 복사했어요!'); });
     $('#qrUrl').addEventListener('click', function () { copyText(buildJoinURL(), '수강생 참여 링크를 복사했어요!'); });
 
-    $('#qrExpandBtn').addEventListener('click', function () { renderQRPanel(); openOverlay($('#qrOverlay')); });
-    $('#qrOverlayClose').addEventListener('click', function () { closeOverlay($('#qrOverlay')); });
-    $('#qrOverlay').addEventListener('click', function (e) { if (e.target === $('#qrOverlay')) closeOverlay($('#qrOverlay')); });
+    $('#qrExpandBtn').addEventListener('click', function () { setQrBig(true); });
+    $('#qrOverlayClose').addEventListener('click', function () { setQrBig(false); });
+    $('#qrOverlay').addEventListener('click', function (e) { if (e.target === $('#qrOverlay')) setQrBig(false); });
+
+    // v5 · 스마트폰 리모컨 모달(QR · PIN · 포인터 키 테스트)
+    var remoteBtnEl = $('#remoteBtn');
+    if (remoteBtnEl) remoteBtnEl.addEventListener('click', openRemoteModal);
+    $$('[data-close-remote]').forEach(function (b) { b.addEventListener('click', closeRemoteModal); });
+    $('#remoteModal').addEventListener('click', function (e) { if (e.target === $('#remoteModal')) closeRemoteModal(); });
+    $('#remoteAutoLogin').addEventListener('change', function () {
+      app.remoteAutoLogin = !!this.checked;
+      app._remoteQrSig = '';
+      renderRemoteModal();
+    });
+    $('#remotePinRegen').addEventListener('click', regenPin);
+    $('#remoteCopyBtn').addEventListener('click', function () { copyText(buildRemoteURL(!!app.remoteAutoLogin), '리모컨 링크를 복사했어요!'); });
+    $$('#ptrFlowSeg button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        saveSettings({ pointerFlow: b.dataset.flow });
+        renderRemoteModal();
+        var flowName = { auto: '스마트(기본)', cue: '질문 큐시트 넘김', view: '보기 모드 순환' }[b.dataset.flow] || '';
+        toast('포인터 넘김 동작: ' + flowName, 'ok');
+      });
+    });
+    // 무대 효과음 자동 재생 잠금 해제 (첫 터치/키 입력 시)
+    document.addEventListener('pointerdown', unlockAudio, true);
+    document.addEventListener('keydown', unlockAudio, true);
 
     $('#sim1Btn').addEventListener('click', function () { simulate(1); });
     $('#sim10Btn').addEventListener('click', function () { simulate(10); });
@@ -6938,12 +8035,14 @@ var qrcode = function() {
       var key = ev.key;
       if (key === 'Escape' || key === 'Esc') {
         if (isOverlayOpen($('#confirmModal'))) { resolveConfirm(null); return; }
-        if (isOverlayOpen($('#qrOverlay'))) { closeOverlay($('#qrOverlay')); return; }
+        if (isOverlayOpen($('#qrOverlay'))) { if (app.role === 'present') setQrBig(false); else closeOverlay($('#qrOverlay')); return; }
+        if (isOverlayOpen($('#remoteModal'))) { closeRemoteModal(); return; }
         if (isOverlayOpen($('#settingsModal'))) { closeOverlay($('#settingsModal')); return; }
         if (isOverlayOpen($('#qEditModal'))) { closeOverlay($('#qEditModal')); return; }
         if (drawerVisible) { closeDrawer(); return; }
-        if (!isOverlayOpen($('#exportMenu'))) return;
-        if (isOverlayOpen($('#exportMenu'))) toggleExportMenu(false);
+        if (app.role === 'present' && app.blackout) { setBlackout(false); return; }
+        if (isOverlayOpen($('#exportMenu'))) { toggleExportMenu(false); return; }
+        if (app.role === 'present' && document.fullscreenElement) { try { document.exitFullscreen(); } catch (e) { /* ignore */ } }
         return;
       }
       if (app.role !== 'present') return;
@@ -6951,10 +8050,20 @@ var qrcode = function() {
       var tag = (t && t.tagName ? t.tagName : '').toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || (t && t.isContentEditable)) return;
       if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
-      if (isOverlayOpen($('#confirmModal')) || isOverlayOpen($('#qrOverlay')) || isOverlayOpen($('#settingsModal')) || isOverlayOpen($('#qEditModal')) || drawerVisible) return;
-      if (key === '1' || key === '2' || key === '3' || key === '4') setView(VIEWS[Number(key) - 1]);
-      else if (key === 'ArrowLeft') { ev.preventDefault(); stepQuestion(-1); }
-      else if (key === 'ArrowRight') { ev.preventDefault(); stepQuestion(1); }
+      var modalOpen = isOverlayOpen($('#confirmModal')) || isOverlayOpen($('#qrOverlay')) || isOverlayOpen($('#settingsModal')) || isOverlayOpen($('#qEditModal')) || isOverlayOpen($('#remoteModal')) || drawerVisible;
+      // v5 · r/R: 스마트폰 리모컨 모달 열기·닫기
+      if (key === 'r' || key === 'R') {
+        if (isOverlayOpen($('#remoteModal'))) { ev.preventDefault(); closeRemoteModal(); return; }
+        if (!modalOpen) { ev.preventDefault(); openRemoteModal(); return; }
+        return;
+      }
+      if (modalOpen) return;
+      // v5 · 캐논(Canon) 등 무선 포인터 — PowerPoint(PageUp/Down) · Keynote(←/→) 모두 지원
+      if (key === 'PageDown' || key === 'ArrowRight') { ev.preventDefault(); pointerAdvance(1); }
+      else if (key === 'PageUp' || key === 'ArrowLeft') { ev.preventDefault(); pointerAdvance(-1); }
+      else if (key === 'b' || key === 'B' || key === '.') { ev.preventDefault(); setBlackout(!app.blackout); }
+      else if (key === 'F5') { ev.preventDefault(); toggleFullscreen(); }
+      else if (key === '1' || key === '2' || key === '3' || key === '4') setView(VIEWS[Number(key) - 1]);
       else if (key === 'q' || key === 'Q') openDrawer();
       else if (key === 'd' || key === 'D') toggleTheme();
       else if (key === 'f' || key === 'F') toggleFullscreen();
@@ -6969,15 +8078,21 @@ var qrcode = function() {
     getClientId();
     var params = new URLSearchParams(location.search);
     var mode = (params.get('mode') || '').toLowerCase();
-    app.role = (mode === 'join' || mode === 'learner' || mode === 'student') ? 'join' : 'present';
+    var hasRemote = params.has('remote');
+    var joinParam = params.get('join');
+    if (hasRemote) app.role = 'remote';
+    else if (mode === 'join' || mode === 'learner' || mode === 'student' || params.has('join')) app.role = 'join';
+    else app.role = 'present';
     document.body.dataset.role = app.role;
-    var room = normalizeRoom(params.get('room'));
+    var room = normalizeRoom(params.get('room'))
+      || (hasRemote ? normalizeRoom(params.get('remote')) : '')
+      || (joinParam ? normalizeRoom(joinParam) : '');
     bindGlobalKeys();
 
     if (app.role === 'join') {
       app.theme = 'light';
       document.body.dataset.theme = 'light';
-      $('#presenter').hidden = true; $('#learner').hidden = false;
+      $('#presenter').hidden = true; $('#learner').hidden = false; $('#remote').hidden = true;
       document.title = 'COAVE Live · 참여';
       bindLearner();
       updateLearnerBadge();
@@ -6988,17 +8103,42 @@ var qrcode = function() {
       return;
     }
 
+    if (app.role === 'remote') {
+      app.theme = 'dark';
+      document.body.dataset.theme = 'dark';
+      applyTierVars('dark');
+      $('#presenter').hidden = true; $('#learner').hidden = true; $('#remote').hidden = false;
+      document.title = 'COAVE Live · 스마트폰 리모컨';
+      var hp = (location.hash || '').match(/pin=(\d{4})/);
+      app.remoteHashPin = hp ? hp[1] : '';
+      bindRemote();
+      updateRemoteBadge();
+      if (!room) {
+        var ges = $('#rmGateErr'); if (ges) ges.textContent = '주소에 방 코드가 없어요. 프로젝터의 QR을 다시 찍어 주세요.';
+        var ub = $('#rmUnlockBtn'); if (ub) ub.disabled = true;
+        return;
+      }
+      $('#rmRoom').textContent = room;
+      try {
+        var savedPin = sessionStorage.getItem('coave_rm_ok_' + room);
+        if (savedPin) { app.remoteUnlocked = true; app.remotePinUsed = savedPin; }
+      } catch (e) { /* ignore */ }
+      await connectSync(room);
+      return;
+    }
+
     // presenter
     if (!room) room = normalizeRoom(settings.lastRoom) || 'COAVE7';
     app.theme = settings.theme === 'dark' ? 'dark' : 'light';
     applyTheme();
     app.view = VIEWS.indexOf(settings.view) >= 0 ? settings.view : 'bubbles';
     document.title = 'COAVE Live · 실시간 투표 & 워드클라우드';
-    $('#presenter').hidden = false; $('#learner').hidden = true;
+    $('#presenter').hidden = false; $('#learner').hidden = true; $('#remote').hidden = true;
     bindPresenter();
     updateViewButtons();
     await connectSync(room);
     saveSettings({ lastRoom: room });
+    if (app.state && !(app.state.control && app.state.control.view)) updateControl({ view: app.view });
     var qp = params.get('q');
     if (qp && app.state) {
       var m = app.state.meta;
