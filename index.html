@@ -1,13 +1,13 @@
 <!doctype html>
-<!-- COAVE Live v5.1 — 10색 에디토리얼 파스텔(말풍선·막대·도넛) · 워드클라우드 몽글 글로우 · 3종 모션 · 모션 효과 ON/OFF -->
+<!-- COAVE Live v6.1 — COAVE 브랜드 네이비+골드 UI · 10색 에디토리얼 파스텔 데이터 팔레트(말풍선·워드클라우드·막대·도넛 전체) · 워드클라우드 10색 몽글 글로우 · 말풍선 표정 모드(기본 OFF) · 3종 모션 · 모션 효과 ON/OFF -->
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>COAVE Live · 실시간 투표 &amp; 워드클라우드</title>
 <meta name="description" content="COAVE 강의용 실시간 투표 &amp; 워드클라우드 — 휴대폰으로 QR을 찍어 참여하면 말풍선·워드클라우드·막대그래프·도넛으로 결과가 살아납니다.">
-<meta name="theme-color" content="#FAF8F4">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23FAF8F4'/%3E%3Cpath d='M10 13.5h16M10 22.5h16' stroke='%231C2420' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M13.5 10v16M22.5 10v16' stroke='%231F6E5C' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='24.5' cy='11.5' r='2.3' fill='%23E76F51'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#FDFBF7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23FDFBF7'/%3E%3Cpath d='M10 13.5h16M10 22.5h16' stroke='%230B1E33' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M13.5 10v16M22.5 10v16' stroke='%230B1E33' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='24.5' cy='11.5' r='2.3' fill='%23D4AF37'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
@@ -19,39 +19,65 @@
 
 /* 5-tier relative color system — registered as <color> so live tier changes
    (crossing a 1위 대비 band) interpolate hue smoothly instead of snapping. */
-@property --c{ syntax: "<color>"; inherits: true; initial-value: #4D8070; }
-@property --cl{ syntax: "<color>"; inherits: true; initial-value: #7BA195; }
-@property --cd{ syntax: "<color>"; inherits: true; initial-value: #3C6457; }
+@property --c{ syntax: "<color>"; inherits: true; initial-value: #0B1E33; }
+@property --cl{ syntax: "<color>"; inherits: true; initial-value: #5B7DA6; }
+@property --cd{ syntax: "<color>"; inherits: true; initial-value: #071321; }
 @property --bink{ syntax: "<color>"; inherits: true; initial-value: #FFFDF8; }
 
 :root{
-  --bg: #FAF8F4;
-  --bg-2: #F2EDE4;
+  --bg: #FDFBF7;
+  --bg-2: #F8F6F2;
   --panel: #FFFFFF;
-  --panel-2: #F5F0E7;
-  --panel-3: #ECE5D8;
-  --ink: #1C2420;
-  --ink-2: #46534C;
-  --ink-3: #7B867F;
-  --ink-4: #A6AFA9;
-  --line: rgba(28,36,32,.10);
-  --line-strong: rgba(28,36,32,.17);
-  --forest: #1F6E5C;
-  --terracotta: #E76F51;
+  --panel-2: #F8F6F2;
+  --panel-3: #EFEAE0;
+  --ink: #0B1E33;
+  --ink-2: #2E3E50;
+  --ink-3: #647280;
+  --ink-4: #98A4AF;
+  --line: rgba(11,30,51,.10);
+  --line-strong: rgba(11,30,51,.22);
+  /* COAVE brand — Deep Navy · Gold · Ivory (matches coave.netlify.app) */
+  --navy: #0B1E33;
+  --navy-hover: #132B47;
+  --navy-soft: rgba(11,30,51,.08);
+  --navy-line: rgba(11,30,51,.22);
+  --gold: #D4AF37;
+  --gold-hover: #C39E2E;
+  --gold-soft: rgba(212,175,55,.14);
+  --gold-line: rgba(212,175,55,.42);
+  --gold-ink: #7A5C0C;
+  --gold-ink-deep: #664D0A;
+  --rose-gold: #E0BFB8;
+  /* role tokens — light: navy primary, gold accent, ivory ink on navy */
+  --primary: #0B1E33;
+  --primary-hover: #132B47;
+  --primary-soft: rgba(11,30,51,.08);
+  --primary-soft-hover: rgba(11,30,51,.14);
+  --primary-line: rgba(11,30,51,.22);
+  --primary-glow: rgba(11,30,51,.26);
+  --primary-glow-hover: rgba(11,30,51,.34);
+  --on-primary: #FAF8F4;
+  --accent-ink: #7A5C0C;
+  --danger: #A6453A;
+  --danger-soft: rgba(166,69,58,.12);
+  --danger-glow: rgba(166,69,58,.30);
+  /* brand aliases — legacy selectors now follow navy/gold; data palette below stays untouched */
+  --forest: var(--primary);
+  --terracotta: var(--gold);
   --marigold: #E9B44C;
   --slate: #4C7A96;
-  --rose: #C97B84;
+  --rose: #E0BFB8;
   --sage: #6E8F6B;
-  --forest-soft: rgba(31,110,92,.10);
-  --forest-line: rgba(31,110,92,.26);
-  --terra-soft: rgba(231,111,81,.11);
-  --marigold-soft: rgba(233,180,76,.18);
+  --forest-soft: var(--primary-soft);
+  --forest-line: var(--primary-line);
+  --terra-soft: var(--gold-soft);
+  --marigold-soft: rgba(212,175,55,.14);
   /* 5-tier RELATIVE palette (light) — count / maxCount: <24 / 24~37 / 38~57 / 58~79 / 80%+ */
   --t1: #745C8A; --t2: #436C96; --t3: #367567; --t4: #D69128; --t5: #C24A33;
-  --donut-gap: #FDFBF6;
-  --shadow-sm: 0 1px 2px rgba(28,36,32,.05), 0 3px 10px rgba(28,36,32,.04);
-  --shadow-md: 0 2px 6px rgba(28,36,32,.05), 0 14px 34px rgba(28,36,32,.08);
-  --shadow-lg: 0 10px 28px rgba(28,36,32,.12), 0 34px 80px rgba(28,36,32,.18);
+  --donut-gap: #FDFBF7;
+  --shadow-sm: 0 1px 2px rgba(11,30,51,.05), 0 3px 10px rgba(11,30,51,.04);
+  --shadow-md: 0 2px 6px rgba(11,30,51,.05), 0 14px 34px rgba(11,30,51,.08);
+  --shadow-lg: 0 10px 28px rgba(11,30,51,.12), 0 34px 80px rgba(11,30,51,.18);
   --font-sans: "Noto Sans KR", "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", sans-serif;
   --font-serif: "Fraunces", "Noto Serif CJK KR", "Nanum Myeongjo", Georgia, serif;
   --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Noto Sans Mono CJK KR", monospace;
@@ -59,28 +85,42 @@
 }
 
 body[data-theme="dark"]{
-  --bg: #0F1714;
-  --bg-2: #131E1A;
-  --panel: #17231F;
-  --panel-2: #1E2D27;
-  --panel-3: #263831;
-  --ink: #F5F0E6;
-  --ink-2: #C5D0CA;
-  --ink-3: #8E9D95;
-  --ink-4: #6C7C74;
-  --line: rgba(245,240,230,.10);
-  --line-strong: rgba(245,240,230,.18);
-  --forest: #2E927B;
-  --forest-soft: rgba(46,146,123,.16);
-  --forest-line: rgba(46,146,123,.42);
-  --terra-soft: rgba(231,111,81,.16);
-  --marigold-soft: rgba(233,180,76,.16);
-  /* 5-tier RELATIVE palette (dark projector) */
+  --bg: #071321;
+  --bg-2: #0A1A2C;
+  --panel: #0B1E33;
+  --panel-2: #132B47;
+  --panel-3: #1B3856;
+  --ink: #FAF8F4;
+  --ink-2: #D9E1EA;
+  --ink-3: #9FB0C2;
+  --ink-4: #7186A0;
+  --line: rgba(250,248,244,.10);
+  --line-strong: rgba(250,248,244,.20);
+  /* dark: gold becomes the primary accent on midnight navy, ivory text */
+  --primary: #D4AF37;
+  --primary-hover: #E2C155;
+  --primary-soft: rgba(212,175,55,.16);
+  --primary-soft-hover: rgba(212,175,55,.26);
+  --primary-line: rgba(212,175,55,.42);
+  --primary-glow: rgba(212,175,55,.28);
+  --primary-glow-hover: rgba(212,175,55,.38);
+  --on-primary: #0B1E33;
+  --accent-ink: #E3C566;
+  --danger: #C9564A;
+  --danger-soft: rgba(201,86,74,.18);
+  --danger-glow: rgba(201,86,74,.34);
+  --forest: var(--primary);
+  --terracotta: var(--gold);
+  --forest-soft: var(--primary-soft);
+  --forest-line: var(--primary-line);
+  --terra-soft: rgba(212,175,55,.16);
+  --marigold-soft: rgba(212,175,55,.16);
+  /* 5-tier RELATIVE palette (dark projector) — unchanged data colors */
   --t1: #A98FC4; --t2: #73A2D4; --t3: #59AE99; --t4: #F0B64F; --t5: #EE7458;
-  --donut-gap: #17231F;
-  --shadow-sm: 0 1px 2px rgba(0,0,0,.30), 0 4px 14px rgba(0,0,0,.25);
-  --shadow-md: 0 4px 10px rgba(0,0,0,.30), 0 18px 44px rgba(0,0,0,.36);
-  --shadow-lg: 0 14px 36px rgba(0,0,0,.45), 0 44px 100px rgba(0,0,0,.55);
+  --donut-gap: #0B1E33;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.34), 0 4px 14px rgba(0,0,0,.30);
+  --shadow-md: 0 4px 10px rgba(0,0,0,.34), 0 18px 44px rgba(0,0,0,.42);
+  --shadow-lg: 0 14px 36px rgba(0,0,0,.50), 0 44px 100px rgba(0,0,0,.60);
 }
 
 *, *::before, *::after{ box-sizing: border-box; }
@@ -119,7 +159,7 @@ body[data-theme="dark"]::before{ mix-blend-mode: screen; opacity: .3; }
 button, input, textarea, select{ font-family: inherit; color: inherit; }
 button{ cursor: pointer; }
 a{ color: inherit; }
-::selection{ background: rgba(233,180,76,.45); }
+::selection{ background: rgba(212,175,55,.45); }
 
 .sr-only{
   position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -132,7 +172,7 @@ a{ color: inherit; }
    ========================================================================== */
 .kicker{
   display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .16em;
-  text-transform: uppercase; color: var(--terracotta);
+  text-transform: uppercase; color: var(--accent-ink);
 }
 
 .badge{
@@ -147,10 +187,10 @@ a{ color: inherit; }
 .badge--local{ background: var(--panel-2); color: var(--ink-3); }
 .badge--online{ background: var(--forest-soft); color: var(--forest); border-color: var(--forest-line); }
 .badge--online .dot{ animation: livePulse 1.8s ease-out infinite; }
-.badge--connecting{ background: var(--marigold-soft); color: #8A6212; border-color: rgba(233,180,76,.4); }
+.badge--connecting{ background: var(--marigold-soft); color: #7A5C0C; border-color: rgba(212,175,55,.4); }
 .badge--connecting .dot{ animation: livePulse 1.2s ease-out infinite; }
-.badge--warn{ background: var(--terra-soft); color: #B34A30; border-color: rgba(231,111,81,.34); }
-body[data-theme="dark"] .badge--connecting{ color: #EAC26B; }
+.badge--warn{ background: var(--danger-soft); color: #B34A30; border-color: rgba(166,69,58,.34); }
+body[data-theme="dark"] .badge--connecting{ color: #E3C566; }
 body[data-theme="dark"] .badge--warn{ color: #F09479; }
 
 @keyframes livePulse{
@@ -180,15 +220,15 @@ body[data-theme="dark"] .badge--warn{ color: #F09479; }
 .btn--outline{ border-color: var(--line-strong); background: var(--panel); color: var(--ink-2); box-shadow: var(--shadow-sm); }
 .btn--outline:hover{ border-color: var(--ink-3); color: var(--ink); }
 .btn--soft{ background: var(--forest-soft); color: var(--forest); border-color: var(--forest-line); }
-.btn--soft:hover{ background: rgba(31,110,92,.16); }
+.btn--soft:hover{ background: var(--primary-soft-hover); }
 .btn--soft-forest{
-  background: var(--forest); color: #FFFDF8; border-color: transparent;
-  box-shadow: 0 6px 16px rgba(31,110,92,.28);
+  background: var(--primary); color: var(--on-primary); border-color: transparent;
+  box-shadow: 0 6px 16px var(--primary-glow);
 }
-.btn--soft-forest:hover{ filter: brightness(1.06); box-shadow: 0 8px 20px rgba(31,110,92,.34); }
-.btn--primary{ background: var(--forest); color: #FFFDF8; box-shadow: 0 6px 16px rgba(31,110,92,.28); }
+.btn--soft-forest:hover{ filter: brightness(1.06); box-shadow: 0 8px 20px var(--primary-glow-hover); }
+.btn--primary{ background: var(--primary); color: var(--on-primary); box-shadow: 0 6px 16px var(--primary-glow); }
 .btn--primary:hover{ filter: brightness(1.06); }
-.btn--danger{ background: var(--terracotta); color: #fff; box-shadow: 0 6px 16px rgba(231,111,81,.3); }
+.btn--danger{ background: var(--danger); color: #fff; box-shadow: 0 6px 16px var(--danger-glow); }
 .btn--danger:hover{ filter: brightness(1.05); }
 .btn--dark{ background: var(--ink); color: var(--bg); }
 
@@ -285,9 +325,9 @@ body[data-theme="dark"] .badge--warn{ color: #F09479; }
   display: inline-flex; align-items: center; height: 26px; padding: 0 11px;
   border-radius: 999px; font-size: 12.5px; font-weight: 800; letter-spacing: .02em;
 }
-.qtype--word{ background: var(--terra-soft); color: #C2543A; }
+.qtype--word{ background: var(--gold-soft); color: var(--gold-ink); }
 .qtype--choice{ background: var(--forest-soft); color: var(--forest); }
-body[data-theme="dark"] .qtype--word{ color: #F29A82; }
+body[data-theme="dark"] .qtype--word{ color: #E3C566; }
 .qnav{ display: inline-flex; align-items: center; gap: 2px; margin-left: 2px; }
 .qindex{
   font-size: 13px; font-weight: 700; color: var(--ink-3); font-variant-numeric: tabular-nums;
@@ -307,9 +347,9 @@ body[data-theme="dark"] .qtype--word{ color: #F29A82; }
 .counter{ text-align: right; line-height: 1; }
 .counter-live{
   display: inline-flex; align-items: center; gap: 6px;
-  font-size: 11px; font-weight: 800; letter-spacing: .16em; color: var(--terracotta); margin-bottom: 6px;
+  font-size: 11px; font-weight: 800; letter-spacing: .16em; color: var(--accent-ink); margin-bottom: 6px;
 }
-.live-dot{ width: 8px; height: 8px; border-radius: 50%; background: var(--terracotta); flex: none; animation: livePulse 1.8s ease-out infinite; color: var(--terracotta); }
+.live-dot{ width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex: none; animation: livePulse 1.8s ease-out infinite; color: var(--gold); }
 .counter-num-row{ display: flex; align-items: baseline; justify-content: flex-end; gap: 7px; }
 .counter-num{
   font-size: clamp(46px, 4vw, 62px); font-weight: 900; letter-spacing: -0.04em;
@@ -346,24 +386,24 @@ body[data-theme="dark"] .qtype--word{ color: #F29A82; }
 .stage-wrap{ min-width: 0; min-height: 0; display: flex; }
 .stage{
   position: relative; flex: 1; min-width: 0; min-height: 0;
-  background: linear-gradient(180deg, #FFFEFB 0%, #FBF8F2 100%);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF7 100%);
   border: 1px solid var(--line);
   border-radius: 28px;
   box-shadow: var(--shadow-md);
   overflow: hidden;
   transition: background .35s ease, border-color .35s ease;
 }
-body[data-theme="dark"] .stage{ background: linear-gradient(180deg, #1B2A25 0%, #14211C 100%); }
+body[data-theme="dark"] .stage{ background: linear-gradient(180deg, #0F2742 0%, #0A1B2E 100%); }
 .stage::before{
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background:
-    radial-gradient(60% 70% at 88% 4%, rgba(233,180,76,.14), transparent 70%),
-    radial-gradient(55% 65% at 4% 100%, rgba(31,110,92,.10), transparent 70%);
+    radial-gradient(60% 70% at 88% 4%, rgba(212,175,55,.14), transparent 70%),
+    radial-gradient(55% 65% at 4% 100%, rgba(11,30,51,.08), transparent 70%);
 }
 body[data-theme="dark"] .stage::before{
   background:
-    radial-gradient(60% 70% at 88% 4%, rgba(233,180,76,.10), transparent 70%),
-    radial-gradient(55% 65% at 4% 100%, rgba(46,146,123,.14), transparent 70%);
+    radial-gradient(60% 70% at 88% 4%, rgba(212,175,55,.10), transparent 70%),
+    radial-gradient(55% 65% at 4% 100%, rgba(19,43,71,.85), transparent 70%);
 }
 #viz{ position: absolute; inset: 0; border-radius: 26px; overflow: hidden; }
 .viz-layer{ position: absolute; inset: 0; animation: layerIn .4s ease both; }
@@ -382,9 +422,9 @@ body[data-theme="dark"] .stage::before{
 .se-hint{
   margin-top: 16px; display: inline-flex; align-items: center; gap: 8px;
   padding: 9px 16px; border-radius: 999px; background: var(--marigold-soft);
-  font-size: 13px; font-weight: 700; color: #7C5A10;
+  font-size: 13px; font-weight: 700; color: #7A5C0C;
 }
-body[data-theme="dark"] .se-hint{ color: #EAC26B; }
+body[data-theme="dark"] .se-hint{ color: #E3C566; }
 .se-hint svg{ width: 15px; height: 15px; }
 .se-action{ margin-top: 14px; }
 
@@ -411,22 +451,17 @@ body[data-theme="dark"] .se-hint{ color: #EAC26B; }
   animation: bubbleFloat var(--fd, 5.4s) ease-in-out var(--fdelay, 0s) infinite alternate;
   transition: box-shadow .55s ease;
 }
-/* v5.1 1위(코럴) 히어로 링 — 10색 팔레트에서도 1위만 은은하게 도드라지게 */
-.bubble[data-rank="1"] .bubble-float{
-  box-shadow:
-    0 0 0 3px rgba(var(--glow-rgb, 187,68,41), .26),
-    0 0 0 8px rgba(var(--glow-rgb, 187,68,41), .10),
-    0 16px 42px rgba(var(--glow-rgb, 187,68,41), .26);
-}
+/* v5.2: 모든 말풍선이 같은 광택 실루엣 — 1위 히어로 테두리 링 제거 */
+
 @keyframes bubbleFloat{
   from{ transform: translateY(-2px); }
   to{ transform: translateY(3px); }
 }
 .bubble-tail{
   position: absolute; z-index: 1; width: 24%; height: 19%;
-  left: 13%; bottom: -8.5%; color: var(--c, #1F6E5C);
+  left: 13%; bottom: -8.5%; color: var(--c, #0B1E33);
   transition: color .5s ease, transform .8s cubic-bezier(.22,.9,.32,1.04);
-  filter: drop-shadow(0 3px 3px rgba(28,36,32,.10));
+  filter: drop-shadow(0 3px 3px rgba(11,30,51,.10));
   pointer-events: none;
 }
 .bubble-tail svg{ width: 100%; height: 100%; display: block; fill: currentColor; overflow: visible; }
@@ -434,8 +469,8 @@ body[data-theme="dark"] .se-hint{ color: #EAC26B; }
 .bubble-halo{ position: absolute; inset: 0; border-radius: 50%; z-index: 0; pointer-events: none; opacity: 0; }
 .bubble.is-pop .bubble-halo{ animation: haloPing .62s ease-out both; }
 @keyframes haloPing{
-  0%{ opacity: 1; box-shadow: 0 0 0 0 rgba(var(--glow-rgb, 231,111,81), .46), 0 0 26px 5px rgba(var(--glow-rgb, 231,111,81), .40); }
-  100%{ opacity: 0; box-shadow: 0 0 0 24px rgba(var(--glow-rgb, 231,111,81), 0), 0 0 46px 14px rgba(var(--glow-rgb, 231,111,81), 0); }
+  0%{ opacity: 1; box-shadow: 0 0 0 0 rgba(var(--glow-rgb, 212,175,55), .46), 0 0 26px 5px rgba(var(--glow-rgb, 212,175,55), .40); }
+  100%{ opacity: 0; box-shadow: 0 0 0 24px rgba(var(--glow-rgb, 212,175,55), 0), 0 0 46px 14px rgba(var(--glow-rgb, 212,175,55), 0); }
 }
 .bubble--tail-r .bubble-tail{ left: auto; right: 13%; transform: scaleX(-1); }
 .bubble-core{
@@ -443,11 +478,11 @@ body[data-theme="dark"] .se-hint{ color: #EAC26B; }
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   text-align: center; padding: 6%;
   color: var(--bink, #FFFDF8);
-  background: radial-gradient(120% 120% at 30% 22%, var(--cl, #2E8B76) 0%, var(--c, #1F6E5C) 58%, var(--cd, #17503F) 100%);
+  background: radial-gradient(120% 120% at 30% 22%, var(--cl, #5B7DA6) 0%, var(--c, #0B1E33) 58%, var(--cd, #071321) 100%);
   box-shadow:
     inset 0 -10px 20px rgba(0,0,0,.10),
     inset 0 7px 14px rgba(255,255,255,.16),
-    0 10px 24px rgba(28,36,32,.15);
+    0 10px 24px rgba(11,30,51,.15);
   transition: transform .25s cubic-bezier(.3,1.5,.5,1), box-shadow .25s ease, background .5s ease,
               --cl .6s ease, --c .6s ease, --cd .6s ease, --bink .6s ease;
   overflow: hidden;
@@ -464,7 +499,7 @@ body[data-theme="dark"] .se-hint{ color: #EAC26B; }
   box-shadow:
     inset 0 -10px 20px rgba(0,0,0,.10),
     inset 0 7px 14px rgba(255,255,255,.18),
-    0 18px 40px rgba(28,36,32,.22);
+    0 18px 40px rgba(11,30,51,.22);
 }
 .bubble-label{
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3;
@@ -477,8 +512,16 @@ body[data-theme="dark"] .se-hint{ color: #EAC26B; }
   margin-top: 5%; font-weight: 700; opacity: 1; letter-spacing: .01em;
   font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.15;
 }
+/* v5.2 표정 모드(기본 OFF) — 말풍선형에서 풍선 표정을 글자 위(플렉스 흐름)에 놓아 글자를 절대 가리지 않는다 */
+.bubble-face{
+  display: none; flex: none; align-items: center; justify-content: center;
+  line-height: 0; margin-bottom: 4%; opacity: .88; pointer-events: none;
+}
+.layer--bubbles.is-faces .bubble-face{ display: inline-flex; }
+.bubble[data-ink="dark"] .bubble-face{ opacity: .82; }
+.bubble-face svg{ width: 100%; height: 100%; display: block; overflow: visible; }
 .bubble-tip{
-  position: absolute; left: 50%; bottom: calc(100% + 10px); z-index: 8;
+  position: absolute; left: calc(50% + var(--tipdx, 0px)); bottom: calc(100% + 10px); z-index: 10000;
   transform: translate(-50%, 6px);
   background: var(--ink); color: var(--bg);
   padding: 8px 12px; border-radius: 12px;
@@ -487,9 +530,17 @@ body[data-theme="dark"] .se-hint{ color: #EAC26B; }
   transition: opacity .18s ease, transform .18s ease;
   box-shadow: var(--shadow-md);
 }
+/* v5.2 툴팁이 이웃 말풍선에 가려지는 문제 수정:
+   - 호버·키보드 포커스·고정된 말풍선을 모든 이웃 위로 끌어올리고(z-index 999 !important, 인라인 z보다 우선)
+   - 툴팁 자체도 최상위 z-index
+   - 무대 맨 위에 붙은 말풍선은 툴팁을 풍선 아래로 뒤집어(tip-below) 잘림 방지
+   - 좌우 끝은 --tipdx 로 안쪽으로 밀어 툴팁이 무대 밖으로 나가지 않게 한다 */
+.bubble:hover, .bubble:focus-visible, .bubble:focus-within, .bubble.is-pinned{ z-index: 999 !important; }
+.bubble.tip-below .bubble-tip{ bottom: auto; top: calc(100% + 10px); transform: translate(-50%, -6px); }
 .bubble:hover .bubble-tip, .bubble:focus-visible .bubble-tip, .bubble.is-pinned .bubble-tip{
   opacity: 1; transform: translate(-50%, 0);
 }
+.bubble.is-pinned{ cursor: pointer; }
 .bubble.is-new .bubble-core{ animation: bubblePopIn .45s cubic-bezier(.22,1.15,.36,1) both; animation-delay: inherit; }
 /* v5.1 등장 — 아래에서 14px 떠오르며 scale .8 → 1.05 → 1 (0.45s 스프링) */
 @keyframes bubblePopIn{
@@ -501,9 +552,9 @@ body[data-theme="dark"] .se-hint{ color: #EAC26B; }
 @keyframes corePop{ 0%{ transform: scale(1); } 45%{ transform: scale(1.06); } 100%{ transform: scale(1); } }
 .bubble.is-pulse .bubble-core{ animation: corePulse .62s ease-out; }
 @keyframes corePulse{
-  0%{ box-shadow: 0 0 0 0 rgba(231,111,81,.6), 0 10px 24px rgba(28,36,32,.15); transform: scale(1); }
+  0%{ box-shadow: 0 0 0 0 rgba(212,175,55,.6), 0 10px 24px rgba(11,30,51,.15); transform: scale(1); }
   35%{ transform: scale(1.07); }
-  100%{ box-shadow: 0 0 0 28px rgba(231,111,81,0), 0 10px 24px rgba(28,36,32,.15); transform: scale(1); }
+  100%{ box-shadow: 0 0 0 28px rgba(212,175,55,0), 0 10px 24px rgba(11,30,51,.15); transform: scale(1); }
 }
 .bubble.is-leaving{ opacity: 0; pointer-events: none; }
 
@@ -532,36 +583,36 @@ body[data-theme="dark"] .se-hint{ color: #EAC26B; }
 }
 @keyframes cwFloat{ from{ translate: 0 -1.5px; } to{ translate: 0 2.5px; } }
 .cw-word:focus-visible{ outline: 2.5px solid var(--forest); outline-offset: 4px; border-radius: 8px; }
-/* v5.1 몽글 글로우 — 단어의 등급 색(tier hue)으로 번지는 소프트 후광 (라이트: 담백하게) */
+/* v5.2 몽글 글로우 — 단어의 순위 색(p1~p10) 파스텔 빛깔로 번지는 3겹 소프트 후광 (라이트: 담백하게) */
 .cw-txt{
   display: inline-block; pointer-events: none;
   text-shadow:
-    0 0 1px rgba(var(--wglow, 54,117,103), .16),
-    0 0 12px rgba(var(--wglow, 54,117,103), .22),
-    0 0 30px rgba(var(--wglow, 54,117,103), .16);
+    0 0 1px rgba(var(--wglow, 187,68,41), .18),
+    0 0 14px rgba(var(--wglow, 187,68,41), .30),
+    0 0 34px rgba(var(--wglow, 187,68,41), .22);
 }
-/* 프로젝터 다크: 어두운 무대 위에서 후광이 한층 더 몽글하게 살아난다 */
+/* 프로젝터 다크: 어두운 무대 위에서 10가지 빛깔의 후광이 한층 더 몽글하게 살아난다 */
 body[data-theme="dark"] .cw-txt{
   text-shadow:
-    0 0 2px rgba(var(--wglow, 89,174,153), .28),
-    0 0 16px rgba(var(--wglow, 89,174,153), .50),
-    0 0 40px rgba(var(--wglow, 89,174,153), .36);
+    0 0 3px rgba(var(--wglow, 221,122,99), .42),
+    0 0 18px rgba(var(--wglow, 221,122,99), .64),
+    0 0 46px rgba(var(--wglow, 221,122,99), .50);
 }
 .cw-word.is-hot, .cw-word.is-pinned{ z-index: 6; transform: translate(-50%, -50%) scale(1.09); }
 .layer--cloud.is-hovering .cw-word{ opacity: .24; }
 .layer--cloud.is-hovering .cw-word.is-hot{ opacity: 1; }
 .layer--cloud.is-hovering .cw-word.is-hot .cw-txt{
   text-shadow:
-    0 0 1px rgba(var(--wglow, 54,117,103), .18),
-    0 0 12px rgba(var(--wglow, 54,117,103), .24),
-    0 0 30px rgba(var(--wglow, 54,117,103), .18),
-    0 3px 16px rgba(28,36,32,.14);
+    0 0 1px rgba(var(--wglow, 187,68,41), .20),
+    0 0 14px rgba(var(--wglow, 187,68,41), .32),
+    0 0 34px rgba(var(--wglow, 187,68,41), .24),
+    0 3px 16px rgba(11,30,51,.14);
 }
 body[data-theme="dark"] .layer--cloud.is-hovering .cw-word.is-hot .cw-txt{
   text-shadow:
-    0 0 2px rgba(var(--wglow, 89,174,153), .30),
-    0 0 16px rgba(var(--wglow, 89,174,153), .52),
-    0 0 40px rgba(var(--wglow, 89,174,153), .38),
+    0 0 3px rgba(var(--wglow, 221,122,99), .46),
+    0 0 18px rgba(var(--wglow, 221,122,99), .68),
+    0 0 46px rgba(var(--wglow, 221,122,99), .54),
     0 3px 20px rgba(0,0,0,.45);
 }
 /* v5.1 등장 — 1위부터 차례로 통통 피어나며 scale .8 → 1.05 → 1 (0.45s 스프링) */
@@ -571,12 +622,12 @@ body[data-theme="dark"] .layer--cloud.is-hovering .cw-word.is-hot .cw-txt{
   55%{ opacity: 1; transform: translate(-50%,-50%) scale(1.05); }
   100%{ opacity: 1; transform: translate(-50%,-50%) scale(1); }
 }
-/* v5.1 득표 펄스 — 반짝 튀며 등급 색 후광이 번진다 */
+/* v5.1 득표 펄스 — 반짝 튀며 단어 색 후광이 번진다 */
 .cw-word.is-pop .cw-txt{ animation: cwPop .62s cubic-bezier(.3,1.6,.5,1); }
 @keyframes cwPop{
-  0%{ transform: scale(1); filter: drop-shadow(0 0 0 rgba(var(--wglow, 89,174,153), 0)); }
-  40%{ transform: scale(1.07); filter: drop-shadow(0 0 10px rgba(var(--wglow, 89,174,153), .62)) drop-shadow(0 0 26px rgba(var(--wglow, 89,174,153), .40)); }
-  100%{ transform: scale(1); filter: drop-shadow(0 0 0 rgba(var(--wglow, 89,174,153), 0)); }
+  0%{ transform: scale(1); filter: drop-shadow(0 0 0 rgba(var(--wglow, 187,68,41), 0)); }
+  40%{ transform: scale(1.07); filter: drop-shadow(0 0 10px rgba(var(--wglow, 187,68,41), .62)) drop-shadow(0 0 26px rgba(var(--wglow, 187,68,41), .40)); }
+  100%{ transform: scale(1); filter: drop-shadow(0 0 0 rgba(var(--wglow, 187,68,41), 0)); }
 }
 .cw-word.is-pulse .cw-txt{ animation: cwPulse .6s ease-out; }
 @keyframes cwPulse{ 0%{ transform: scale(1); } 30%{ transform: scale(1.09); } 100%{ transform: scale(1); } }
@@ -625,7 +676,7 @@ body[data-theme="dark"] .layer--cloud.is-hovering .cw-word.is-hot .cw-txt{
 .bar-row--top .bar-rank{
   background: linear-gradient(180deg, #F2C566, var(--marigold));
   color: #3B2A05; border-color: transparent;
-  box-shadow: 0 5px 14px rgba(233,180,76,.45);
+  box-shadow: 0 5px 14px rgba(212,175,55,.45);
 }
 .bar-main{ flex: 1; min-width: 0; }
 .bar-head{ display: flex; justify-content: space-between; align-items: baseline; gap: 14px; margin-bottom: 6px; }
@@ -642,7 +693,7 @@ body[data-theme="dark"] .layer--cloud.is-hovering .cw-word.is-hot .cw-txt{
 .bar-track{
   position: relative; height: var(--bar-th, 18px); border-radius: 999px; overflow: hidden;
   background: var(--panel-2);
-  box-shadow: inset 0 1px 2px rgba(28,36,32,.07);
+  box-shadow: inset 0 1px 2px rgba(11,30,51,.07);
 }
 .bar-fill{
   height: 100%; width: 0%; border-radius: 999px; min-width: 0;
@@ -738,13 +789,13 @@ body[data-theme="dark"] .layer--cloud.is-hovering .cw-word.is-hot .cw-txt{
 }
 .qr-head{ display: flex; align-items: center; justify-content: space-between; padding: 0 2px; }
 .qr-title{ font-size: 14px; font-weight: 800; letter-spacing: -0.01em; }
-.qr-status{ display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: var(--terracotta); }
+.qr-status{ display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: var(--accent-ink); }
 .qr-status .live-dot{ width: 6px; height: 6px; }
 .qr-box{
   width: 100%; aspect-ratio: 1 / 1; max-height: min(26vh, 230px); margin: 0 auto;
   background: #FFFFFF; border-radius: 18px; padding: 8px; border: 1px solid var(--line);
   display: flex; align-items: center; justify-content: center; align-self: center;
-  box-shadow: inset 0 0 0 1px rgba(28,36,32,.02);
+  box-shadow: inset 0 0 0 1px rgba(11,30,51,.02);
 }
 .qr-box svg{ width: 100%; height: 100%; display: block; border-radius: 4px; }
 .qr-code-row{ display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: -2px; }
@@ -762,10 +813,10 @@ body[data-theme="dark"] .layer--cloud.is-hovering .cw-word.is-hot .cw-txt{
   padding: 0 4px; font-family: var(--font-mono); letter-spacing: -0.02em;
 }
 .qr-warn{
-  font-size: 11.5px; line-height: 1.5; color: #9A5A10; background: var(--marigold-soft);
+  font-size: 11.5px; line-height: 1.5; color: #7A5C0C; background: var(--marigold-soft);
   border-radius: 10px; padding: 7px 9px; font-weight: 600; text-align: center;
 }
-body[data-theme="dark"] .qr-warn{ color: #EAC26B; }
+body[data-theme="dark"] .qr-warn{ color: #E3C566; }
 .qr-card .btn{ height: 38px; border-radius: 12px; font-size: 13.5px; }
 
 .recent-card{
@@ -785,7 +836,7 @@ body[data-theme="dark"] .qr-warn{ color: #EAC26B; }
 @keyframes recentIn{ from{ opacity: 0; transform: translateY(-6px) scale(.97); } to{ opacity: 1; transform: none; } }
 .recent-dot{ width: 8px; height: 8px; border-radius: 50%; flex: none; }
 .recent-text{ flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.recent-new{ font-size: 10px; font-weight: 800; color: var(--terracotta); letter-spacing: .02em; }
+.recent-new{ font-size: 10px; font-weight: 800; color: var(--accent-ink); letter-spacing: .02em; }
 
 /* ==========================================================================
    Toolbar + signature
@@ -806,9 +857,23 @@ body[data-theme="dark"] .qr-warn{ color: #EAC26B; }
 }
 .viewswitch-btn svg{ width: 16px; height: 16px; }
 .viewswitch-btn:hover{ color: var(--ink); }
-.viewswitch-btn.is-active{ background: var(--ink); color: var(--bg); box-shadow: 0 4px 12px rgba(28,36,32,.22); }
-body[data-theme="dark"] .viewswitch-btn.is-active{ background: #F5F0E6; color: #14201C; }
+.viewswitch-btn.is-active{ background: var(--ink); color: var(--bg); box-shadow: 0 4px 12px rgba(11,30,51,.22); }
+body[data-theme="dark"] .viewswitch-btn.is-active{ background: var(--gold); color: #0B1E33; }
 .toolbar-right{ display: flex; align-items: center; gap: 7px; }
+/* v5.2 표정 모드 빠른 토글 — 말풍선형일 때만 보이는 보기 좋은 작은 알약 버튼 */
+.face-pill{
+  display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 13px;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--ink-2);
+  font-size: 12.5px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+.face-pill:hover{ border-color: var(--line-strong); color: var(--ink); }
+.face-pill .face-pill-emoji{ font-size: 14px; line-height: 1; }
+.face-pill[aria-pressed="true"]{
+  background: var(--forest-soft); border-color: var(--forest-line); color: var(--forest);
+  box-shadow: 0 4px 12px var(--primary-soft);
+}
+body[data-theme="dark"] .face-pill[aria-pressed="true"]{ color: var(--accent-ink); }
 .toolbar-right .btn{ height: 42px; border-radius: 13px; }
 .toolbar-right .icon-btn{ width: 42px; height: 42px; }
 
@@ -868,7 +933,7 @@ body[data-theme="dark"] .viewswitch-btn.is-active{ background: #F5F0E6; color: #
 }
 .toast.is-in{ opacity: 1; transform: none; }
 .toast svg{ width: 16px; height: 16px; flex: none; }
-.toast--ok svg{ color: #7FD3BD; }
+.toast--ok svg{ color: #E3C566; }
 .toast--err{ background: #8E3A26; color: #FFF5EF; }
 
 /* ==========================================================================
@@ -877,7 +942,7 @@ body[data-theme="dark"] .viewswitch-btn.is-active{ background: #F5F0E6; color: #
 .overlay{
   position: fixed; inset: 0; z-index: 80;
   display: flex; align-items: center; justify-content: center; padding: 24px;
-  background: rgba(16, 23, 20, .48);
+  background: rgba(7, 19, 33, .56);
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   opacity: 0; transition: opacity .2s ease;
 }
@@ -922,7 +987,7 @@ body[data-theme="dark"] .viewswitch-btn.is-active{ background: #F5F0E6; color: #
   width: 36px; height: 36px; border-radius: 10px; border: 0; background: transparent; color: var(--ink-3);
   display: grid; place-items: center; flex: none;
 }
-.opt-remove:hover{ background: var(--terra-soft); color: #B34A30; }
+.opt-remove:hover{ background: var(--danger-soft); color: #B34A30; }
 .opt-remove svg{ width: 16px; height: 16px; }
 
 .set-sec{ display: flex; flex-direction: column; gap: 8px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
@@ -945,7 +1010,7 @@ body[data-theme="dark"] .viewswitch-btn.is-active{ background: #F5F0E6; color: #
 /* drawer */
 .drawer{ position: fixed; inset: 0; z-index: 70; }
 .drawer-backdrop{
-  position: absolute; inset: 0; background: rgba(16,23,20,.44);
+  position: absolute; inset: 0; background: rgba(7, 19, 33, .50);
   -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
   opacity: 0; transition: opacity .22s ease;
 }
@@ -984,7 +1049,7 @@ body[data-theme="dark"] .viewswitch-btn.is-active{ background: #F5F0E6; color: #
 .qitem-actions{ display: flex; align-items: center; gap: 2px; }
 .qitem-actions .mini-copy{ background: transparent; border-color: transparent; width: 30px; height: 30px; }
 .qitem-actions .mini-copy:hover{ background: var(--panel-2); border-color: var(--line); color: var(--ink); }
-.qitem-actions .mini-copy.q-del:hover{ background: var(--terra-soft); color: #B34A30; }
+.qitem-actions .mini-copy.q-del:hover{ background: var(--danger-soft); color: #B34A30; }
 .qitem-actions svg{ width: 15px; height: 15px; }
 .drawer-foot{ padding: 14px 20px 20px; border-top: 1px solid var(--line); display: flex; gap: 8px; }
 .drawer-foot .btn{ flex: 1; height: 44px; border-radius: 14px; }
@@ -996,7 +1061,7 @@ body[data-theme="dark"] .viewswitch-btn.is-active{ background: #F5F0E6; color: #
 .confirm-body{ margin: 0; padding: 0 24px; font-size: 14px; color: var(--ink-2); line-height: 1.65; }
 
 /* QR overlay */
-.qr-overlay{ background: rgba(14, 20, 18, .78); }
+.qr-overlay{ background: rgba(7, 19, 33, .84); }
 .qr-overlay-card{
   position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr);
   align-items: center; gap: clamp(24px, 4vw, 64px);
@@ -1038,8 +1103,8 @@ body[data-theme="dark"] .viewswitch-btn.is-active{ background: #F5F0E6; color: #
   max-width: 540px; margin: 0 auto; padding: 0 18px;
   display: flex; flex-direction: column;
   background:
-    radial-gradient(90% 42% at 100% 0%, rgba(233,180,76,.16), transparent 70%),
-    radial-gradient(80% 40% at 0% 100%, rgba(31,110,92,.10), transparent 70%);
+    radial-gradient(90% 42% at 100% 0%, rgba(212,175,55,.16), transparent 70%),
+    radial-gradient(80% 40% at 0% 100%, rgba(11,30,51,.08), transparent 70%);
 }
 .l-top{
   flex: none; height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -1055,7 +1120,7 @@ body[data-theme="dark"] .viewswitch-btn.is-active{ background: #F5F0E6; color: #
 .l-link svg{ width: 13px; height: 13px; }
 .l-banner{
   flex: none; margin-bottom: 12px; padding: 10px 13px; border-radius: 14px;
-  background: var(--marigold-soft); border: 1px solid rgba(233,180,76,.32);
+  background: var(--marigold-soft); border: 1px solid rgba(212,175,55,.32);
   color: #815C11; font-size: 12.5px; font-weight: 600; line-height: 1.5;
 }
 .l-main{ flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 8px 0 16px; width: 100%; }
@@ -1124,9 +1189,9 @@ body[data-theme="dark"] .viewswitch-btn.is-active{ background: #F5F0E6; color: #
 .l-err{ font-size: 13px; font-weight: 700; color: #B34A30; min-height: 18px; margin-top: -3px; padding-left: 4px; }
 .l-submit{
   height: 58px; width: 100%; border: 0; border-radius: 18px;
-  background: var(--forest); color: #FFFDF8;
+  background: var(--primary); color: var(--on-primary);
   font-size: 17.5px; font-weight: 800; letter-spacing: -0.01em;
-  box-shadow: 0 8px 20px rgba(31,110,92,.30);
+  box-shadow: 0 8px 20px var(--primary-glow);
   transition: transform .12s ease, filter .18s ease, box-shadow .18s ease, opacity .18s ease;
   -webkit-tap-highlight-color: transparent;
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -1167,7 +1232,7 @@ body[data-theme="dark"] .viewswitch-btn.is-active{ background: #F5F0E6; color: #
 .l-opt-letter{
   width: 38px; height: 38px; border-radius: 13px; flex: none; display: grid; place-items: center;
   font-weight: 800; font-size: 15px; color: #FFFDF8; background: var(--c, var(--forest));
-  box-shadow: 0 4px 10px rgba(28,36,32,.16);
+  box-shadow: 0 4px 10px rgba(11,30,51,.16);
   transition: transform .2s ease;
 }
 .l-option[data-ink="dark"] .l-opt-letter{ color: #3B2A05; }
@@ -1182,7 +1247,7 @@ body[data-theme="dark"] .viewswitch-btn.is-active{ background: #F5F0E6; color: #
   border-color: var(--forest); background: var(--forest-soft);
   box-shadow: 0 0 0 4px var(--forest-soft);
 }
-.l-option.is-selected .l-opt-check{ background: var(--forest); border-color: var(--forest); color: #FFFDF8; transform: scale(1.06); }
+.l-option.is-selected .l-opt-check{ background: var(--primary); border-color: var(--primary); color: var(--on-primary); transform: scale(1.06); }
 .l-option.is-selected .l-opt-letter{ transform: scale(1.05) rotate(-4deg); }
 .l-choicehint{ font-size: 12.5px; color: var(--ink-3); font-weight: 600; text-align: center; padding-top: 2px; }
 
@@ -1196,7 +1261,7 @@ body[data-theme="dark"] .viewswitch-btn.is-active{ background: #F5F0E6; color: #
 }
 @keyframes successIn{ from{ opacity: 0; transform: translateY(8px) scale(.96); } to{ opacity: 1; transform: none; } }
 .l-success-icon{
-  width: 30px; height: 30px; border-radius: 50%; background: var(--forest); color: #FFFDF8;
+  width: 30px; height: 30px; border-radius: 50%; background: var(--primary); color: var(--on-primary);
   display: grid; place-items: center; flex: none;
   animation: checkPop .5s cubic-bezier(.3,1.7,.5,1) both;
 }
@@ -1274,17 +1339,17 @@ body[data-theme="dark"] .coave-logo-img{ filter: brightness(0) invert(1) opacity
 /* counter lock badge */
 .lock-badge{
   display: inline-flex; align-items: center; gap: 4px; margin-left: 7px; padding: 3px 8px;
-  border-radius: 999px; background: var(--terra-soft); color: #B34A30;
+  border-radius: 999px; background: var(--gold-soft); color: var(--gold-ink);
   font-size: 10.5px; font-weight: 800; letter-spacing: 0; vertical-align: 2px;
 }
-body[data-theme="dark"] .lock-badge{ color: #F09479; }
+body[data-theme="dark"] .lock-badge{ color: var(--accent-ink); }
 
 /* subtle 1.5s pointer/cue toast above the toolbar */
 .stage-toast{
   position: fixed; left: 50%; bottom: 118px; transform: translate(-50%, 8px);
   z-index: 75; max-width: min(84vw, 760px);
   padding: 9px 18px; border-radius: 999px;
-  background: rgba(22, 30, 27, .9); color: #F7F3EA;
+  background: rgba(11, 30, 51, .92); color: #FAF8F4;
   font-size: 14px; font-weight: 700; letter-spacing: -0.01em;
   box-shadow: var(--shadow-lg); text-align: center;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -1296,36 +1361,36 @@ body[data-theme="dark"] .lock-badge{ color: #F09479; }
 .audio-notice{
   position: fixed; left: 22px; bottom: 22px; z-index: 78;
   max-width: min(360px, calc(100vw - 44px)); padding: 10px 15px; border-radius: 14px;
-  background: var(--marigold-soft); border: 1px solid rgba(233,180,76,.42); color: #7A560F;
+  background: var(--marigold-soft); border: 1px solid rgba(212,175,55,.42); color: #7A5C0C;
   font-size: 13px; font-weight: 700; line-height: 1.5; box-shadow: var(--shadow-md);
 }
-body[data-theme="dark"] .audio-notice{ color: #F2C66B; }
+body[data-theme="dark"] .audio-notice{ color: #E3C566; }
 
 /* blackout focus overlay */
 .blackout{
   position: fixed; inset: 0; z-index: 66;
   display: flex; align-items: center; justify-content: center;
-  background: radial-gradient(72% 58% at 50% 42%, #101815 0%, #070B0A 72%);
+  background: radial-gradient(72% 58% at 50% 42%, #0B1E33 0%, #040B14 72%);
   opacity: 0; pointer-events: none; transition: opacity .34s ease;
 }
 .blackout.is-open{ opacity: 1; pointer-events: auto; }
 .blackout-inner{ display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
 .blackout-brand{
   font-size: clamp(30px, 4.4vw, 64px); font-weight: 900; letter-spacing: .26em; padding-left: .26em;
-  color: #F5F0E6; opacity: .17;
+  color: #FAF8F4; opacity: .17;
 }
 .blackout-brand i{ font-style: normal; font-weight: 500; }
 .blackout-sig{
   font-family: var(--font-serif); font-style: italic; font-weight: 500;
-  font-size: clamp(16px, 1.5vw, 22px); color: #F5F0E6; opacity: .12;
+  font-size: clamp(16px, 1.5vw, 22px); color: #FAF8F4; opacity: .12;
 }
 .blackout-hint{
   position: absolute; bottom: 34px; left: 50%; transform: translateX(-50%);
   display: flex; align-items: center; gap: 6px;
-  font-size: 12px; color: #F5F0E6; opacity: .26; white-space: nowrap;
+  font-size: 12px; color: #FAF8F4; opacity: .26; white-space: nowrap;
 }
 .blackout-hint .kbd{
-  background: rgba(245,240,230,.08); border-color: rgba(245,240,230,.2); color: #F5F0E6;
+  background: rgba(250,248,244,.08); border-color: rgba(250,248,244,.2); color: #FAF8F4;
 }
 
 /* remote modal (instructor) */
@@ -1387,33 +1452,33 @@ body[data-theme="dark"] .audio-notice{ color: #F2C66B; }
 /* learner lock notice */
 .l-lock{
   margin: 0 0 12px; padding: 10px 13px; border-radius: 14px;
-  background: var(--terra-soft); border: 1px solid rgba(231,111,81,.32);
-  color: #A8422A; font-size: 13px; font-weight: 700; line-height: 1.5;
+  background: var(--gold-soft); border: 1px solid var(--gold-line);
+  color: var(--gold-ink); font-size: 13px; font-weight: 700; line-height: 1.5;
 }
-body[data-theme="dark"] .l-lock{ color: #F09479; }
+body[data-theme="dark"] .l-lock{ color: var(--accent-ink); }
 .l-option:disabled{ opacity: .55; cursor: not-allowed; }
 .l-input:disabled{ opacity: .6; cursor: not-allowed; }
 
 /* ==========================================================================
    v5 · Smartphone QR remote (?remote=ROOM) — mobile-first dark controller
    ========================================================================== */
-body[data-role="remote"]{ overflow-x: hidden; overflow-y: auto; background: #0B1210; }
+body[data-role="remote"]{ overflow-x: hidden; overflow-y: auto; background: #071321; }
 body[data-role="remote"]::before{ mix-blend-mode: screen; opacity: .25; }
 .remote-app{
   position: relative; z-index: 1;
   max-width: 520px; min-height: 100vh; min-height: 100dvh; margin: 0 auto;
   padding: 0 16px 28px; display: flex; flex-direction: column;
   color: var(--ink);
-  background: linear-gradient(180deg, rgba(46,146,123,.12) 0%, transparent 32%);
+  background: linear-gradient(180deg, rgba(212,175,55,.10) 0%, transparent 32%);
 }
 .rm-top{ flex: none; height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .rm-brand{ display: flex; align-items: baseline; gap: 8px; min-width: 0; }
 .rm-brand-name{ font-size: 19px; font-weight: 900; letter-spacing: .06em; }
-.rm-brand-sub{ font-size: 12px; font-weight: 700; color: #8FA39A; white-space: nowrap; }
+.rm-brand-sub{ font-size: 12px; font-weight: 700; color: #9FB0C2; white-space: nowrap; }
 .rm-top-right{ display: flex; align-items: center; gap: 8px; flex: none; }
 .rm-room{
   font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; letter-spacing: .1em;
-  padding: 5px 10px; border-radius: 999px; background: #17231F; border: 1px solid rgba(245,240,230,.12);
+  padding: 5px 10px; border-radius: 999px; background: #132B47; border: 1px solid rgba(250,248,244,.12);
 }
 .rm-top .badge{ font-size: 11px; padding: 4px 9px; }
 
@@ -1451,7 +1516,7 @@ body[data-role="remote"]::before{ mix-blend-mode: screen; opacity: .25; }
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   font-size: 16px; font-weight: 800; touch-action: manipulation; user-select: none;
 }
-.rm-btn--primary{ background: #2E927B; color: #FFFDF8; box-shadow: 0 8px 18px rgba(46,146,123,.3); }
+.rm-btn--primary{ background: var(--primary); color: var(--on-primary); box-shadow: 0 8px 18px var(--primary-glow); }
 .rm-btn:disabled{ opacity: .4; }
 .rm-unlock{ width: 100%; max-width: 330px; }
 
@@ -1462,7 +1527,7 @@ body[data-role="remote"]::before{ mix-blend-mode: screen; opacity: .25; }
   background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
 }
 .rm-preview-head{ display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.rm-live{ display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; letter-spacing: .14em; color: var(--terracotta); }
+.rm-live{ display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; letter-spacing: .14em; color: var(--accent-ink); }
 .rm-live .live-dot{ width: 7px; height: 7px; }
 .rm-total{ font-size: 13px; font-weight: 700; color: var(--ink-2); }
 .rm-total b{ font-size: 22px; font-weight: 900; color: var(--ink); margin-right: 3px; font-variant-numeric: tabular-nums; }
@@ -1482,19 +1547,19 @@ body[data-role="remote"]::before{ mix-blend-mode: screen; opacity: .25; }
 .rm-top-row{ display: flex; align-items: center; gap: 8px; }
 .rm-rank{
   flex: none; width: 22px; height: 22px; border-radius: 8px; display: grid; place-items: center;
-  background: var(--forest-soft); color: #7FD3BD; font-size: 12px; font-weight: 800;
+  background: var(--primary-soft); color: var(--accent-ink); font-size: 12px; font-weight: 800;
 }
 .rm-top-item:nth-child(1) .rm-rank{ background: #C24A33; color: #fff; }
 .rm-top-item:nth-child(2) .rm-rank{ background: #B4801F; color: #2B1D04; }
 .rm-top-item:nth-child(3) .rm-rank{ background: #2F6A5C; color: #fff; }
 .rm-top-label{ flex: 1; min-width: 0; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rm-top-count{ flex: none; font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--ink-2); }
-.rm-top-bar{ height: 4px; border-radius: 99px; background: rgba(245,240,230,.08); overflow: hidden; }
-.rm-top-bar i{ display: block; height: 100%; border-radius: 99px; background: #2E927B; }
+.rm-top-bar{ height: 4px; border-radius: 99px; background: rgba(250,248,244,.08); overflow: hidden; }
+.rm-top-bar i{ display: block; height: 100%; border-radius: 99px; background: var(--gold); }
 .rm-recent{ list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .rm-recent-item{
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  padding: 7px 10px; border-radius: 10px; background: rgba(245,240,230,.045);
+  padding: 7px 10px; border-radius: 10px; background: rgba(250,248,244,.045);
   font-size: 13.5px; font-weight: 600;
 }
 .rm-recent-text{ min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1512,7 +1577,7 @@ body[data-role="remote"]::before{ mix-blend-mode: screen; opacity: .25; }
   transition: border-color .16s ease, background-color .16s ease, transform .1s ease;
 }
 .rm-viewbtn:active{ transform: scale(.97); }
-.rm-viewbtn.is-active{ border-color: #2E927B; background: rgba(46,146,123,.22); box-shadow: inset 0 0 0 1.5px #2E927B; }
+.rm-viewbtn.is-active{ border-color: var(--gold); background: rgba(212,175,55,.20); box-shadow: inset 0 0 0 1.5px var(--gold); }
 .rm-view-ic{ font-size: 21px; line-height: 1; }
 .rm-ctrl-grid{ display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
 .rm-ctrl{
@@ -1523,10 +1588,10 @@ body[data-role="remote"]::before{ mix-blend-mode: screen; opacity: .25; }
 }
 .rm-ctrl:active{ transform: scale(.97); }
 .rm-ctrl-ic{ font-size: 18px; line-height: 1; }
-.rm-ctrl.is-on{ border-color: #E76F51; background: rgba(231,111,81,.2); color: #FFD9CD; }
-.rm-ctrl--danger{ color: #F09479; border-color: rgba(231,111,81,.35); }
+.rm-ctrl.is-on{ border-color: var(--gold); background: rgba(212,175,55,.20); color: #F3E0A0; }
+.rm-ctrl--danger{ color: #F09479; border-color: rgba(240,148,121,.42); }
 .rm-ctrl--danger.is-armed{ background: #C24A33; color: #fff; border-color: #C24A33; animation: armedPulse 1s ease infinite; }
-@keyframes armedPulse{ 0%,100%{ box-shadow: 0 0 0 0 rgba(231,111,81,.5); } 50%{ box-shadow: 0 0 0 7px rgba(231,111,81,0); } }
+@keyframes armedPulse{ 0%,100%{ box-shadow: 0 0 0 0 rgba(201,86,74,.5); } 50%{ box-shadow: 0 0 0 7px rgba(201,86,74,0); } }
 .rm-audio-grid{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .rm-audio{
   min-height: 56px; padding: 4px 6px; border-radius: 16px; border: 1.5px solid var(--line);
@@ -1545,8 +1610,8 @@ body[data-role="remote"]::before{ mix-blend-mode: screen; opacity: .25; }
 
 
 /* ==========================================================================
-   v5.1 · 10색 팔레트 범례 (말풍선형 · 막대그래프형 · 도넛형)
-   — 워드클라우드형은 기존 5단계 상대비율 범례(#tierLegend)를 그대로 쓴다.
+   v5.2 · 10색 팔레트 범례 (말풍선형 · 워드클라우드형 · 막대그래프형 · 도넛형 — 모든 보기 공통)
+   — 기존 5단계 상대비율 범례(#tierLegend)는 숨긴다.
    ========================================================================== */
 .p10-legend{
   display: inline-flex; align-items: center; gap: 9px;
@@ -1586,10 +1651,10 @@ body[data-role="remote"]::before{ mix-blend-mode: screen; opacity: .25; }
 .switch-btn[aria-checked="true"] .switch-state{ color: var(--forest); }
 .set-note{
   margin: 0; padding: 8px 11px; border-radius: 10px;
-  background: var(--marigold-soft); color: #7C5A10;
+  background: var(--marigold-soft); color: #7A5C0C;
   font-size: 12.5px; font-weight: 700; line-height: 1.5;
 }
-body[data-theme="dark"] .set-note{ color: #EAC26B; }
+body[data-theme="dark"] .set-note{ color: #E3C566; }
 
 /* ==========================================================================
    v5.1 · 모션 효과 OFF (html.motion-off) · 기기 '동작 줄이기'(prefers-reduced-motion)
@@ -1617,6 +1682,203 @@ html.motion-off .cw-txt{ filter: none !important; }
   .legend-item{ opacity: 1 !important; }
   .cw-word{ translate: none !important; }
   .cw-txt{ filter: none !important; }
+}
+
+/* ==========================================================================
+   v6 · 강사 플랫폼 — 로그인 게이트 · 내 강의실 · 계정 버튼
+   ========================================================================== */
+.account-btn{ gap: 7px; }
+.account-btn .account-avatar{
+  width: 22px; height: 22px; border-radius: 50%; flex: none;
+  display: inline-grid; place-items: center;
+  background: var(--primary); color: var(--on-primary); font-size: 11.5px; font-weight: 800; line-height: 1;
+}
+.account-btn .btn-label{ max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
+
+.auth-overlay{ z-index: 120; padding: clamp(12px, 3vw, 36px); }
+.auth-shell{
+  width: min(980px, 100%); max-height: calc(100dvh - 32px);
+  display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  background: var(--panel); border: 1px solid var(--line); border-radius: 30px;
+  box-shadow: var(--shadow-lg); overflow: hidden;
+  transform: translateY(14px) scale(.98); transition: transform .26s cubic-bezier(.2,.9,.3,1.02);
+}
+.auth-overlay.is-open .auth-shell{ transform: none; }
+.auth-brandpane{
+  position: relative; display: flex; flex-direction: column; gap: 13px;
+  padding: 34px 32px 26px;
+  background:
+    radial-gradient(120% 90% at 10% 0%, rgba(212,175,55,.30), transparent 55%),
+    radial-gradient(90% 80% at 100% 100%, rgba(224,191,184,.20), transparent 60%),
+    linear-gradient(160deg, #132B47 0%, #0B1E33 56%, #071321 100%);
+  color: #FAF8F4;
+}
+.auth-brandline{ display: flex; align-items: center; gap: 10px; }
+.auth-brandline .coave-logo-img{ height: 26px; filter: brightness(0) invert(1) opacity(.96); }
+.auth-brandpane .brand-sub{ color: #D4AF37; font-size: 18px; border-left-color: rgba(212,175,55,.5); }
+.auth-brandpane .kicker{ color: #E0BFB8; margin-top: 10px; }
+.auth-hero{ margin: 0; font-size: clamp(24px, 2.5vw, 32px); font-weight: 800; line-height: 1.24; letter-spacing: -.03em; color: #FAF8F4; }
+.auth-lead{ margin: 0; font-size: 14px; line-height: 1.65; color: rgba(250,248,244,.86); }
+.auth-points{ list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+.auth-points li{ position: relative; padding-left: 22px; font-size: 13px; line-height: 1.5; color: rgba(250,248,244,.92); }
+.auth-points li::before{
+  content: ""; position: absolute; left: 2px; top: 5px; width: 11px; height: 6px;
+  border-left: 2.2px solid #D4AF37; border-bottom: 2.2px solid #D4AF37; transform: rotate(-45deg);
+}
+.auth-points b{ color: #FAF8F4; font-weight: 800; }
+.auth-brandpane .signature{ margin-top: auto; color: #E0BFB8; }
+.auth-brandpane .signature::after{ background: #D4AF37; }
+.auth-card{
+  position: relative; display: flex; flex-direction: column; gap: 13px;
+  padding: 28px clamp(20px, 2.6vw, 34px) 24px; overflow-y: auto; background: var(--panel);
+}
+.auth-close{ position: absolute; top: 14px; right: 14px; }
+.auth-preview-note{
+  margin: 0; padding: 9px 12px; border-radius: 12px;
+  background: var(--marigold-soft); color: #7A5C0C; font-size: 12.5px; font-weight: 700; line-height: 1.5;
+}
+body[data-theme="dark"] .auth-preview-note{ color: #E3C566; }
+.auth-preview-note{ padding-right: 40px; }
+.auth-tabs{ display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: var(--panel-2); border: 1px solid var(--line); }
+.auth-tab{
+  height: 40px; border: 0; border-radius: 10px; background: transparent; color: var(--ink-2);
+  font-size: 13.5px; font-weight: 800; letter-spacing: -.01em; transition: background .2s, color .2s;
+}
+.auth-tab.is-active{ background: var(--ink); color: var(--bg); }
+.auth-panel{ display: flex; flex-direction: column; gap: 10px; }
+.auth-h{ margin: 2px 0 0; font-size: 20px; font-weight: 800; letter-spacing: -.025em; }
+.auth-help{ margin: 0; font-size: 13px; line-height: 1.55; color: var(--ink-3); }
+.auth-panel .field{ gap: 6px; }
+.auth-panel .input{ height: 48px; }
+.auth-msg{ min-height: 19px; font-size: 13px; font-weight: 700; line-height: 1.45; color: var(--ink-2); }
+.auth-msg.is-err{ color: #B34A30; }
+.auth-msg.is-ok{ color: var(--forest); }
+body[data-theme="dark"] .auth-msg.is-err{ color: #F09479; }
+.auth-or{ display: flex; align-items: center; gap: 10px; color: var(--ink-4); font-size: 12px; font-weight: 700; }
+.auth-or::before, .auth-or::after{ content: ""; flex: 1; height: 1px; background: var(--line); }
+.auth-alt{ display: flex; flex-direction: column; gap: 4px; }
+.auth-alt .auth-msg{ text-align: center; }
+.auth-link{
+  align-self: center; border: 0; background: transparent; padding: 4px 6px;
+  font-size: 12.5px; font-weight: 700; color: var(--forest); text-decoration: underline; text-underline-offset: 3px;
+}
+.auth-link:hover{ filter: brightness(1.12); }
+.google-btn{
+  display: inline-flex; align-items: center; justify-content: center; gap: 11px;
+  width: 100%; height: 52px; padding: 0 18px; border-radius: 14px;
+  background: #FFFFFF; color: #1F1F1F; border: 1.5px solid #DADCE0;
+  font-size: 15px; font-weight: 700; letter-spacing: -.01em;
+  box-shadow: 0 1px 2px rgba(60,64,67,.12);
+  transition: background .18s, border-color .18s, box-shadow .18s, transform .12s;
+}
+.google-btn:hover{ background: #F8FAFF; border-color: #C6CBD4; box-shadow: 0 3px 10px rgba(60,64,67,.16); }
+.google-btn:active{ transform: scale(.98); }
+.google-btn:disabled{ opacity: .5; cursor: not-allowed; }
+.google-btn .google-g{ width: 21px; height: 21px; flex: none; }
+.auth-safe{
+  margin-top: 2px; padding: 13px 14px 12px; border-radius: 16px;
+  background: var(--forest-soft); border: 1px solid var(--forest-line);
+}
+.auth-safe-title{ display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; color: var(--forest); margin-bottom: 7px; }
+.auth-safe ul{ margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 5px; }
+.auth-safe li{ font-size: 12.5px; line-height: 1.55; color: var(--ink-2); }
+.auth-safe b{ color: var(--ink); font-weight: 800; }
+.auth-preview-btn{ margin-top: 0; }
+
+/* 내 강의실 drawer */
+.drawer-panel--rooms{ width: min(460px, 100vw); }
+.rooms-who{
+  display: flex; align-items: center; gap: 10px; margin: 0 22px 10px;
+  padding: 11px 12px; border-radius: 16px; background: var(--panel-2); border: 1px solid var(--line);
+}
+.rooms-avatar{
+  width: 36px; height: 36px; border-radius: 50%; flex: none; display: grid; place-items: center;
+  background: var(--primary); color: var(--on-primary); font-size: 15px; font-weight: 800;
+}
+.rooms-who-text{ display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+.rooms-who-text b{ font-size: 13.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rooms-who-text span{ font-size: 12px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rooms-who .tag-opt{ margin-left: auto; flex: none; }
+.rooms-list{ flex: 1; overflow-y: auto; padding: 4px 16px 10px; display: flex; flex-direction: column; gap: 10px; }
+.rooms-empty{
+  padding: 30px 14px; text-align: center; color: var(--ink-3); font-size: 13.5px; line-height: 1.65;
+  border: 1.5px dashed var(--line-strong); border-radius: 18px;
+}
+.rooms-empty b{ color: var(--ink-2); }
+.room-item{
+  display: flex; flex-direction: column; gap: 7px; padding: 14px 14px 12px 16px;
+  border-radius: 18px; border: 1.5px solid var(--line); background: var(--panel);
+  transition: border-color .18s, box-shadow .18s, background .18s;
+}
+.room-item:hover{ border-color: var(--line-strong); box-shadow: var(--shadow-sm); }
+.room-item.is-current{ border-color: var(--forest); background: var(--forest-soft); }
+.room-item.is-new{ animation: roomNewPulse 1.1s ease; }
+@keyframes roomNewPulse{ 0%{ box-shadow: 0 0 0 0 rgba(212,175,55,.45); } 100%{ box-shadow: 0 0 0 12px rgba(212,175,55,0); } }
+.room-item-top{ display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.room-code{ font-family: var(--font-mono); font-size: 17px; font-weight: 800; letter-spacing: .13em; color: var(--ink); }
+.room-current-tag{
+  display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px;
+  font-size: 11px; font-weight: 800; color: var(--forest); background: var(--panel); border: 1px solid var(--forest-line);
+}
+.room-item-title{ margin: 0; font-size: 14px; font-weight: 700; line-height: 1.4; letter-spacing: -.015em; }
+.room-item-meta{ font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.room-item-actions{ display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
+.room-item-actions .btn{ height: 32px; padding: 0 11px; font-size: 12.5px; border-radius: 10px; }
+.room-item-actions .room-del{ margin-left: auto; color: var(--ink-3); }
+.room-item-actions .room-del:hover{ background: var(--danger-soft); color: #B34A30; }
+.rooms-newhint{
+  margin: 0 20px 2px; padding: 9px 12px; border-radius: 12px; background: var(--forest-soft);
+  border: 1px solid var(--forest-line); font-size: 12.5px; line-height: 1.5; color: var(--ink-2);
+}
+.rooms-newhint b{ font-family: var(--font-mono); letter-spacing: .08em; color: var(--forest); }
+.rooms-foot{ flex-direction: column; gap: 8px; align-items: stretch; }
+.rooms-foot .btn{ flex: none; height: 48px; border-radius: 14px; font-size: 15px; }
+.rooms-foot-row{ display: flex; gap: 8px; padding: 0 20px 20px; }
+.rooms-foot-row .btn{ flex: 1; }
+
+/* 설정 모달 · 플랫폼 인증 안내 */
+.set-auth-banner{
+  margin: 0; padding: 9px 12px; border-radius: 12px; background: var(--marigold-soft); color: #7A5C0C;
+  font-size: 12.5px; font-weight: 700; line-height: 1.5;
+}
+body[data-theme="dark"] .set-auth-banner{ color: #E3C566; }
+.set-auth-who{ margin: 0; font-size: 12.5px; font-weight: 700; color: var(--forest); }
+
+/* 스마트폰 리모컨 · 플랫폼 로그인 안내 */
+.rm-authbox{ width: 100%; max-width: 330px; display: flex; flex-direction: column; gap: 8px; padding: 8px 0 2px; }
+.rm-authbox p{ margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--ink-2); }
+.rm-btn--ghost{ background: var(--panel-2); color: var(--ink); border: 1px solid var(--line-strong); min-height: 46px; font-size: 14px; }
+
+@media (max-width: 760px){
+  .auth-shell{ grid-template-columns: 1fr; }
+  .auth-brandpane{ padding: 22px 22px 18px; gap: 9px; }
+  .auth-hero{ font-size: 22px; }
+  .auth-points{ display: none; }
+  .auth-brandpane .signature{ display: none; }
+}
+
+/* ==========================================================================
+   v6.1 · 한글 줄바꿈 — 단어 중간에서 끊기지 않게 (keep-all)
+   ========================================================================== */
+body{ word-break: keep-all; }
+.btn, .badge, .chip, .viewswitch-btn, .face-pill, .menu-item, .seg button,
+.modal-head h2, .drawer-head h2, .drawer-sub, .qprompt, .qhint, .se-title, .se-sub, .se-hint,
+.qr-title, .qr-steps, .qr-warn, .qr-url, .recent-head, .recent-empty,
+.field > label, .field-err, .set-sec h3, .set-desc, .set-msg, .set-note, .set-auth-banner,
+.qitem-prompt, .qlist-empty, .confirm-body, .toast, .stage-toast, .audio-notice, .lock-badge,
+.l-lock, .l-success-text, .l-footnote, .l-choicehint, .l-chips-label,
+.auth-hero, .auth-lead, .auth-points li, .auth-help, .auth-h, .auth-msg, .auth-preview-note,
+.auth-or, .auth-link, .auth-close, .auth-safe-title, .auth-safe li,
+.rooms-empty, .room-item-title, .rooms-newhint, .rooms-who-text b, .rooms-who-text span,
+.rm-brand-sub, .rm-gate-card h1, .rm-gate-card p, .rm-prompt, .rm-sub, .rm-h, .rm-recent-empty,
+.rm-authbox p, .rm-gate-err, .remote-pin-desc, .remote-auto, .ptr-hint, .ptr-out, .donut-focus-label{
+  word-break: keep-all;
+}
+.btn, .badge, .chip, .viewswitch-btn, .face-pill, .seg button, .se-sub, .qr-steps, .qr-warn,
+.set-desc, .qitem-prompt, .confirm-body, .drawer-sub, .toast, .stage-toast, .audio-notice,
+.l-lock, .l-footnote, .auth-lead, .auth-points li, .auth-help, .auth-preview-note, .set-note,
+.set-auth-banner, .rooms-newhint, .room-item-title, .rooms-empty, .rm-gate-card p, .rm-authbox p{
+  overflow-wrap: anywhere;
 }
 </style>
 </head>
@@ -1649,6 +1911,9 @@ html.motion-off .cw-txt{ filter: none !important; }
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg>
           <span class="btn-label">프로젝터 다크</span>
           <span class="toggle" aria-hidden="true"></span>
+        </button>
+        <button id="accountBtn" class="btn btn--soft account-btn" type="button" title="강사 로그인 · 내 강의실" aria-haspopup="dialog" aria-label="강사 로그인">
+          <span id="accountAvatar" class="account-avatar" aria-hidden="true">👤</span><span class="btn-label" id="accountLabel">강사 로그인</span>
         </button>
         <button id="settingsBtn" class="icon-btn" type="button" aria-label="설정" title="설정">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.56 1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.56-1.1 1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.56 1.03Z"/></svg>
@@ -1685,14 +1950,14 @@ html.motion-off .cw-txt{ filter: none !important; }
           <div class="counter-live"><span class="live-dot"></span>LIVE<span id="lockBadge" class="lock-badge" hidden>🔒 마감됨</span></div>
           <div class="counter-num-row"><span id="respNum" class="counter-num">0</span><span class="counter-unit">개의 응답</span></div>
         </div>
-        <div class="tier-legend" id="tierLegend" role="note" aria-label="1위 대비 응답 비율별 색상 구간">
+        <div class="tier-legend" id="tierLegend" role="note" aria-label="1위 대비 응답 비율별 색상 구간" hidden>
           <span class="tier-key" title="1위 대비 80% 이상 · 핵심"><i class="tier-dot" data-tier="t5"></i>1위권</span>
           <span class="tier-key" title="1위 대비 58~79% · 강세"><i class="tier-dot" data-tier="t4"></i>강세</span>
           <span class="tier-key" title="1위 대비 38~57% · 중상위"><i class="tier-dot" data-tier="t3"></i>중상위</span>
           <span class="tier-key" title="1위 대비 24~37% · 중위"><i class="tier-dot" data-tier="t2"></i>중위</span>
           <span class="tier-key" title="1위 대비 24% 미만 · 소수"><i class="tier-dot" data-tier="t1"></i>소수</span>
         </div>
-        <div class="p10-legend" id="p10Legend" role="note" aria-label="응답 순위별 10색 팔레트" hidden>
+        <div class="p10-legend" id="p10Legend" role="note" aria-label="응답 순위별 10색 팔레트">
           <span class="p10-dots" aria-hidden="true"><i class="p10-dot" title="1위 코럴" style="background:var(--p1)"></i><i class="p10-dot" title="2위 살구 앰버" style="background:var(--p2)"></i><i class="p10-dot" title="3위 버터 옐로" style="background:var(--p3)"></i><i class="p10-dot" title="4위 세이지 그린" style="background:var(--p4)"></i><i class="p10-dot" title="5위 민트 틸" style="background:var(--p5)"></i><i class="p10-dot" title="6위 스카이 블루" style="background:var(--p6)"></i><i class="p10-dot" title="7위 페리윙클" style="background:var(--p7)"></i><i class="p10-dot" title="8위 라벤더" style="background:var(--p8)"></i><i class="p10-dot" title="9위 더스티 로즈" style="background:var(--p9)"></i><i class="p10-dot" title="10위 웜 테라코타" style="background:var(--p10)"></i></span>
           <span>순위별 10색</span>
         </div>
@@ -1705,13 +1970,13 @@ html.motion-off .cw-txt{ filter: none !important; }
           <div id="viz"></div>
           <div id="stageEmpty" class="stage-empty">
             <svg class="se-illus" viewBox="0 0 150 126" fill="none" aria-hidden="true">
-              <circle cx="58" cy="54" r="33" stroke="#1F6E5C" stroke-width="2.6" stroke-dasharray="5 6" opacity=".5"/>
-              <path d="M46 82 C44 91 37 98 28 100" stroke="#1F6E5C" stroke-width="2.6" stroke-linecap="round" opacity=".5"/>
-              <circle cx="100" cy="70" r="20" stroke="#E76F51" stroke-width="2.6" opacity=".6"/>
-              <path d="M112 84 C114 90 119 95 126 96" stroke="#E76F51" stroke-width="2.6" stroke-linecap="round" opacity=".6"/>
-              <circle cx="36" cy="88" r="11" fill="#E9B44C" opacity=".65"/>
-              <circle cx="112" cy="32" r="6" fill="#4C7A96" opacity=".55"/>
-              <circle cx="128" cy="50" r="3.5" fill="#C97B84" opacity=".7"/>
+              <circle cx="58" cy="54" r="33" stroke="#0B1E33" stroke-width="2.6" stroke-dasharray="5 6" opacity=".5"/>
+              <path d="M46 82 C44 91 37 98 28 100" stroke="#0B1E33" stroke-width="2.6" stroke-linecap="round" opacity=".5"/>
+              <circle cx="100" cy="70" r="20" stroke="#D4AF37" stroke-width="2.6" opacity=".6"/>
+              <path d="M112 84 C114 90 119 95 126 96" stroke="#D4AF37" stroke-width="2.6" stroke-linecap="round" opacity=".6"/>
+              <circle cx="36" cy="88" r="11" fill="#D4AF37" opacity=".65"/>
+              <circle cx="112" cy="32" r="6" fill="#132B47" opacity=".55"/>
+              <circle cx="128" cy="50" r="3.5" fill="#E0BFB8" opacity=".7"/>
             </svg>
             <h2 id="seTitle" class="se-title">첫 번째 이야기를 기다리고 있어요</h2>
             <p id="seSub" class="se-sub">수강생이 QR코드로 참여해 단어를 보내면
@@ -1779,6 +2044,9 @@ html.motion-off .cw-txt{ filter: none !important; }
         </button>
       </div>
       <div class="toolbar-right">
+        <button id="facePill" class="face-pill" type="button" aria-pressed="false" aria-label="표정 모드" title="말풍선 표정 모드 (말풍선형 전용)" hidden>
+          <span class="face-pill-emoji" aria-hidden="true">😊</span><span>표정 모드</span>
+        </button>
         <button id="sim1Btn" class="btn btn--outline" type="button" title="가상 참여자 1명 추가">+1명</button>
         <button id="sim10Btn" class="btn btn--soft-forest" type="button" title="가상 참여자 10명 추가">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
@@ -1914,6 +2182,10 @@ html.motion-off .cw-txt{ filter: none !important; }
           <button type="button" data-key="clear" aria-label="지우기">C</button><button type="button" data-key="0">0</button><button type="button" data-key="del" aria-label="한 자리 지우기">⌫</button>
         </div>
         <button id="rmUnlockBtn" class="rm-btn rm-btn--primary rm-unlock" type="button">리모컨 열기</button>
+        <div id="rmAuthBox" class="rm-authbox" hidden>
+          <p id="rmAuthText">이 강의실은 <b>플랫폼 보안</b>이 켜져 있어요. 강사 계정으로 로그인하면 리모컨이 열려요.</p>
+          <button id="rmAuthBtn" class="rm-btn rm-btn--ghost" type="button">강사 계정으로 로그인</button>
+        </div>
       </div>
     </section>
 
@@ -1967,6 +2239,109 @@ html.motion-off .cw-txt{ filter: none !important; }
       <footer class="rm-foot"><span class="signature signature--sm">Co + Weave</span></footer>
     </main>
   </section>
+</div>
+
+<!-- ============================================================
+     v6 · 강사 로그인 게이트 (플랫폼 인증 · 미리보기 공용)
+     ============================================================ -->
+<div id="authGate" class="overlay auth-overlay" hidden>
+  <div class="auth-shell" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="auth-brandpane">
+      <div class="auth-brandline">
+        <img id="authLogo" class="coave-logo-img" alt="COAVE LAB">
+        <span class="brand-sub brand-sub--sep">Live</span>
+      </div>
+      <span class="kicker">COAVE Live · 강사 플랫폼</span>
+      <h1 class="auth-hero">선생님의 강의실로<br>오신 것을 환영해요</h1>
+      <p class="auth-lead">코에이브 내부 강사는 발급 계정으로, 외부 협업 강사는 Google 계정으로 바로 시작해요.</p>
+      <ul class="auth-points">
+        <li>강의실마다 <b>새 방 코드</b>가 자동으로 만들어져요</li>
+        <li>수강생은 QR만 찍으면 <b>회원가입 없이</b> 참여해요</li>
+        <li>질문·응답은 <b>내 계정만</b> 열고 고칠 수 있어요</li>
+      </ul>
+      <span class="signature">Co + Weave</span>
+    </div>
+    <div class="auth-card">
+      <button id="authGateClose" class="icon-btn auth-close" type="button" aria-label="닫기" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div id="authPreviewNote" class="auth-preview-note" hidden>미리보기예요 — Firebase Auth를 설정하면 이 화면으로 실제 강사 로그인이 켜져요.</div>
+      <div class="auth-tabs" role="tablist" aria-label="강사 유형">
+        <button id="authTabEmail" class="auth-tab is-active" type="button" role="tab" data-authtab="email" aria-selected="true">내부 강사</button>
+        <button id="authTabGoogle" class="auth-tab" type="button" role="tab" data-authtab="google" aria-selected="false">외부 협업 강사</button>
+      </div>
+      <div id="authEmailPanel" class="auth-panel" role="tabpanel">
+        <h2 id="authTitle" class="auth-h">코에이브 내부 강사 로그인</h2>
+        <p class="auth-help">코에이브에서 발급한 계정을 입력해 주세요.</p>
+        <div class="field">
+          <label for="authEmail">이메일</label>
+          <input id="authEmail" class="input" type="email" inputmode="email" autocomplete="username" placeholder="name@coave.kr" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="authPw">비밀번호</label>
+          <input id="authPw" class="input" type="password" autocomplete="current-password" placeholder="비밀번호">
+        </div>
+        <div id="authEmailMsg" class="auth-msg" role="alert"></div>
+        <button id="authEmailBtn" class="btn btn--primary btn--lg btn--block auth-submit" type="button">로그인</button>
+        <button id="authResetBtn" class="auth-link" type="button">비밀번호를 잊으셨나요?</button>
+      </div>
+      <div id="authGooglePanel" class="auth-panel" role="tabpanel" hidden>
+        <h2 class="auth-h">외부 협업 강사 시작하기</h2>
+        <p class="auth-help">Google 계정으로 바로 시작하세요. 별도 회원가입이 없어요.</p>
+      </div>
+      <div class="auth-or" aria-hidden="true"><span>또는</span></div>
+      <div class="auth-alt">
+        <button id="authGoogleBtn" class="google-btn" type="button">
+          <svg class="google-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          <span>Google 계정으로 시작하기</span>
+        </button>
+        <button id="authGoogleRedirectBtn" class="auth-link" type="button">팝업이 안 열리면 리디렉션으로 로그인</button>
+        <div id="authGoogleMsg" class="auth-msg" role="alert"></div>
+      </div>
+      <div class="auth-safe" role="note" aria-label="개인정보·보안 안심 안내">
+        <div class="auth-safe-title">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          개인정보·보안, 이렇게 지켜요
+        </div>
+        <ul>
+          <li>구글 로그인은 <b>이름·이메일·프로필 식별값</b>만 본인 확인용으로 쓰며, <b>비밀번호는 코에이브에 저장되지 않아요.</b></li>
+          <li>수강생은 <b>별도 회원가입·개인정보 입력 없이</b> QR로 참여해요.</li>
+          <li>내 강의실(질문·응답)은 <b>본인 계정만 수정·삭제·초기화</b>할 수 있어요.</li>
+        </ul>
+      </div>
+      <button id="authPreviewBtn" class="btn btn--soft btn--block auth-preview-btn" type="button" hidden>미리보기로 둘러보기 (화면 확인용)</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     v6 · DRAWER — 내 강의실 (강사 계정 전용)
+     ============================================================ -->
+<div id="roomsDrawer" class="drawer" hidden>
+  <div class="drawer-backdrop" data-close-rooms></div>
+  <aside class="drawer-panel drawer-panel--rooms" role="dialog" aria-modal="true" aria-labelledby="roomsTitle">
+    <div class="drawer-head">
+      <h2 id="roomsTitle">🏫 내 강의실</h2>
+      <button id="roomsClose" class="icon-btn" type="button" aria-label="내 강의실 닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="rooms-who" id="roomsWho">
+      <span class="rooms-avatar" id="roomsAvatar">강</span>
+      <span class="rooms-who-text"><b id="roomsUserName">강사</b><span id="roomsUserEmail"></span></span>
+      <span class="tag-opt" id="roomsModeTag">플랫폼</span>
+    </div>
+    <p class="drawer-sub">내 계정으로 만든 강의실만 보여요. 다른 강사의 강의실은 볼 수 없어요. 강의실을 고르면 그 방으로 바로 전환돼요.</p>
+    <div id="roomsNewHint" class="rooms-newhint" hidden></div>
+    <div id="roomsList" class="rooms-list"></div>
+    <div class="drawer-foot rooms-foot">
+      <button id="roomsNewBtn" class="btn btn--primary" type="button">＋ 새 강의 만들기</button>
+    </div>
+    <div class="rooms-foot-row">
+      <button id="roomsLogoutBtn" class="btn btn--ghost btn--sm" type="button">로그아웃</button>
+      <button id="roomsCloseBtn" class="btn btn--ghost btn--sm" type="button">닫기</button>
+    </div>
+  </aside>
 </div>
 
 <!-- ============================================================
@@ -2054,6 +2429,16 @@ html.motion-off .cw-txt{ filter: none !important; }
         <p class="set-note" id="motionNote" hidden>이 기기의 ‘동작 줄이기’ 설정이 켜져 있어 모션이 자동으로 꺼져요. 켜려면 기기 설정을 바꿔 주세요.</p>
       </section>
 
+      <section class="set-sec" id="setFaceSec">
+        <h3>말풍선 표정</h3>
+        <p class="set-desc">말풍선형에서 풍선 크기와 순위에 따라 작은 표정을 붙여요 — 1위는 여유롭게 웃고, 가운데 풍선은 낑낑대거나 활기차게, 작은 풍선은 땀을 흘리며 웃는 표정. 기본은 꺼짐이라 차분한 강의에서는 그대로 깔끔해요. (말풍선형 전용)</p>
+        <button id="faceSwitch" class="switch-btn" type="button" role="switch" aria-checked="false" aria-label="표정 모드">
+          <span class="switch-label">😊 표정 모드</span>
+          <span class="switch-state" id="faceSwitchState">꺼짐</span>
+          <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+        </button>
+      </section>
+
       <section class="set-sec">
         <h3>방 코드</h3>
         <p class="set-desc">수강생이 방을 찾을 때 쓰는 4~6자리 영문·숫자 코드예요. 바꾸면 새 방으로 시작해요.</p>
@@ -2071,6 +2456,19 @@ html.motion-off .cw-txt{ filter: none !important; }
         <div class="set-actions">
           <button id="setFbTest" class="btn btn--soft" type="button">연결 테스트하고 저장</button>
           <button id="setFbClear" class="btn btn--ghost" type="button" hidden>연결 해제 (로컬 모드로)</button>
+        </div>
+      </section>
+
+      <section class="set-sec" id="setAuthSec">
+        <h3>강사 로그인 · 내 강의실 <span id="setAuthBadge" class="badge badge--local"><span class="dot"></span><span id="setAuthBadgeText">미설정</span></span></h3>
+        <p id="setAuthBanner" class="set-auth-banner">플랫폼 인증(강사 로그인)은 Firebase Auth 설정 후 활성화돼요</p>
+        <p class="set-desc" id="setAuthDesc">config.js의 firebase에 apiKey·authDomain을 넣으면 강사 로그인과 내 강의실이 켜져요. 설정 순서는 PLATFORM_SETUP.md에 정리해 두었어요.</p>
+        <p class="set-auth-who" id="setAuthWho" hidden></p>
+        <div class="set-actions">
+          <button id="setAuthPreviewLogin" class="btn btn--soft" type="button">강사 로그인 화면 미리보기</button>
+          <button id="setAuthPreviewRooms" class="btn btn--ghost" type="button">내 강의실 미리보기</button>
+          <button id="setAuthOpenRooms" class="btn btn--soft" type="button" hidden>내 강의실 열기</button>
+          <button id="setAuthLogout" class="btn btn--ghost" type="button" hidden>로그아웃</button>
         </div>
       </section>
 
@@ -4610,25 +5008,28 @@ var qrcode = function() {
   }
 
   /* ------------------------------------------------------------------------
-     v5.1 · 10색 에디토리얼 파스텔 팔레트 (말풍선형 · 막대그래프형 · 도넛형)
+     v5.2 · 10색 에디토리얼 팔레트 (말풍선형 · 워드클라우드형 · 막대그래프형 · 도넛형 — 모든 보기)
      - 순위(index)별로 10색을 순환 배정한다. 1위는 코럴 히어로.
-     - 워드클라우드형은 위의 5단계 상대비율 색상(tierForItem)을 그대로 쓴다.
-     - 각 색은 라이트/다크(프로젝터) 두 벌: 글자 대비는 본문 기준 4.5:1 이상.
+     - 라이트(v5.2): 10색 말풍선 모두 흰 글자(#FFFFFF) — 밝은 5색(살구·버터·세이지·스카이·테라)은
+       흰 글자가 깔끔하게 읽히도록 채도를 살린 깊은 에디토리얼 톤으로 살짝 깊어졌다(중심 대비 4.5:1↑).
+     - 프로젝터 다크: 10색 모두 밝은 파스텔 위 다크 잉크(#1E2421).
+     - 워드클라우드형(v5.2): 글자는 라이트=accent(잉크 안전 음영, 대비 6.2:1↑), 다크=밝은 파스텔(bg).
+       후광(--wglow)은 각 색의 hue(rgb)를 그대로 쓴다.
      ------------------------------------------------------------------------ */
   var P10_ORDER = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9', 'p10'];
   var P10_NAMES = ['코럴', '살구 앰버', '버터 옐로', '세이지 그린', '민트 틸', '스카이 블루', '페리윙클', '라벤더', '더스티 로즈', '웜 테라코타'];
   var P10_THEMES = {
     light: {
       p1:  { bg: '#BB4429', top: '#C55E47', bottom: '#A9412A', fg: '#FFFFFF', inkKey: 'light', accent: '#A23B23', rgb: '187,68,41' },
-      p2:  { bg: '#E39B4B', top: '#EAB57A', bottom: '#CF8A3E', fg: '#1E2421', inkKey: 'dark',  accent: '#8E5516', rgb: '227,155,75' },
-      p3:  { bg: '#E8C15D', top: '#EED187', bottom: '#D3AD4A', fg: '#1E2421', inkKey: 'dark',  accent: '#806112', rgb: '232,193,93' },
-      p4:  { bg: '#91B87C', top: '#AECA9E', bottom: '#82A76F', fg: '#1E2421', inkKey: 'dark',  accent: '#4B6B3A', rgb: '145,184,124' },
+      p2:  { bg: '#9E5D15', top: '#B56A17', bottom: '#875012', fg: '#FFFFFF', inkKey: 'light', accent: '#8A4E0C', rgb: '158,93,21' },
+      p3:  { bg: '#876817', top: '#9D781B', bottom: '#715713', fg: '#FFFFFF', inkKey: 'light', accent: '#6E5410', rgb: '135,104,23' },
+      p4:  { bg: '#4D7836', top: '#58893E', bottom: '#42662E', fg: '#FFFFFF', inkKey: 'light', accent: '#3C6228', rgb: '77,120,54' },
       p5:  { bg: '#3D776D', top: '#588A81', bottom: '#376D64', fg: '#FFFFFF', inkKey: 'light', accent: '#34665E', rgb: '61,119,109' },
-      p6:  { bg: '#6BA8C7', top: '#91BFD6', bottom: '#5E98B6', fg: '#1E2421', inkKey: 'dark',  accent: '#326985', rgb: '107,168,199' },
+      p6:  { bg: '#2F7598', top: '#3584AC', bottom: '#296685', fg: '#FFFFFF', inkKey: 'light', accent: '#255C79', rgb: '47,117,152' },
       p7:  { bg: '#4F69B5', top: '#687EBF', bottom: '#485FA2', fg: '#FFFFFF', inkKey: 'light', accent: '#445CA1', rgb: '79,105,181' },
       p8:  { bg: '#805BB2', top: '#9272BD', bottom: '#7252A0', fg: '#FFFFFF', inkKey: 'light', accent: '#714CA2', rgb: '128,91,178' },
       p9:  { bg: '#B2467E', top: '#BD6090', bottom: '#A14274', fg: '#FFFFFF', inkKey: 'light', accent: '#983C6C', rgb: '178,70,126' },
-      p10: { bg: '#C89C83', top: '#D6B6A3', bottom: '#B88B71', fg: '#1E2421', inkKey: 'dark',  accent: '#89593D', rgb: '200,156,131' }
+      p10: { bg: '#9F5D38', top: '#B1683E', bottom: '#8C5231', fg: '#FFFFFF', inkKey: 'light', accent: '#7E4422', rgb: '159,93,56' }
     },
     dark: {
       p1:  { bg: '#DD7A63', top: '#E49785', bottom: '#D1725C', fg: '#1E2421', inkKey: 'dark', accent: '#E28C78', rgb: '221,122,99' },
@@ -4678,12 +5079,12 @@ var qrcode = function() {
     var root = document.documentElement.style;
     P10_ORDER.forEach(function (k) { root.setProperty('--' + k, pal[k].bg); });
   }
-  /* 색 범례: 워드클라우드형 = 5단계 상대비율(#tierLegend), 나머지 = 10색 팔레트(#p10Legend) */
+  /* 색 범례(v5.2): 말풍선형 · 워드클라우드형 · 막대그래프형 · 도넛형 모두 = 순위별 10색(#p10Legend)
+     — 기존 5단계 상대비율 범례(#tierLegend)는 모든 보기에서 숨긴다. */
   function p10SyncLegend() {
     var tl = $('#tierLegend'), pl = $('#p10Legend');
-    var cloud = app.view === 'cloud';
-    if (tl) tl.hidden = !cloud;
-    if (pl) pl.hidden = cloud;
+    if (tl) tl.hidden = true;
+    if (pl) pl.hidden = false;
   }
 
   function hexToRgb(hex) {
@@ -4697,7 +5098,7 @@ var qrcode = function() {
     return 'rgb(' + Math.round(a[0] + (b[0] - a[0]) * amt) + ',' + Math.round(a[1] + (b[1] - a[1]) * amt) + ',' + Math.round(a[2] + (b[2] - a[2]) * amt) + ')';
   }
   function shadeSet(hex) {
-    var key = String(hex || '#1F6E5C').toUpperCase();
+    var key = String(hex || '#0B1E33').toUpperCase();
     var dark = !!DARK_INK_COLORS[key];
     return {
       light: mix(hex, '#ffffff', 0.28),
@@ -4728,9 +5129,14 @@ var qrcode = function() {
     return s;
   }
   function randomRoom() {
+    /* 0·O·1·I·L 처럼 헷갈리는 글자는 빼고, 6자리 새 방 코드를 만든다 */
     var chars = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', s = '';
     for (var i = 0; i < 6; i++) s += chars[Math.floor(Math.random() * chars.length)];
     return s;
+  }
+  function normalizePin(v) {
+    var s = String(v == null ? '' : v).replace(/[^0-9]/g, '').slice(0, 4);
+    return s.length === 4 ? s : '';
   }
   function normalizeDbUrl(input) {
     var s = String(input == null ? '' : input).trim();
@@ -4749,7 +5155,7 @@ var qrcode = function() {
   var LS_MY = 'coave_live_my_';
   var LS_ROOM = 'coave_live_v1_';
 
-  var settings = { theme: 'light', fb: null, publicBaseUrl: '', lastRoom: '', view: 'bubbles', motion: true };
+  var settings = { theme: 'light', fb: null, publicBaseUrl: '', lastRoom: '', view: 'bubbles', motion: true, bubbleFaces: false };
   function loadSettings() {
     try {
       var raw = localStorage.getItem(LS_SETTINGS);
@@ -4821,7 +5227,12 @@ var qrcode = function() {
     if (qs.length) {
       activeQId = qs.some(function (q) { return q.id === raw.activeQId; }) ? raw.activeQId : qs[0].id;
     }
-    return { questions: qs, activeQId: activeQId, rev: Number(raw.rev) || 1, updatedAt: Number(raw.updatedAt) || Date.now() };
+    var out = { questions: qs, activeQId: activeQId, rev: Number(raw.rev) || 1, updatedAt: Number(raw.updatedAt) || Date.now() };
+    /* v6 · 플랫폼(강사 소유) 강의실 표시 — 질문을 저장해도 소유자 정보가 사라지지 않게 보존 */
+    if (typeof raw.ownerUid === 'string' && raw.ownerUid) out.ownerUid = raw.ownerUid.slice(0, 128);
+    if (raw.platform) out.platform = true;
+    if (Number(raw.createdAt)) out.createdAt = Number(raw.createdAt);
+    return out;
   }
 
   function normalizeState(raw) {
@@ -4845,7 +5256,9 @@ var qrcode = function() {
       });
       responses[qid] = out;
     });
-    return { meta: meta, responses: responses, control: normalizeControl(raw.control) };
+    var control = normalizeControl(raw.control);
+    /* v6 · PIN 은 플랫폼 모드에서 비공개 노드(coavePrivate/{room}/pin)에 있고, v5.2 이전 방은 control.pin 에 있어요 */
+    return { meta: meta, responses: responses, control: control, pin: control.pin || normalizePin(raw.pin) || '' };
   }
 
   /* ------------------------------------------------------------------------
@@ -4951,15 +5364,26 @@ var qrcode = function() {
     return fetch(finalUrl, o).then(function (res) { clearTimeout(timer); return res; }, function (err) { clearTimeout(timer); throw err; });
   }
 
-  function FirebaseSync(room, databaseURL) {
+  function FirebaseSync(room, databaseURL, opts) {
+    opts = opts || {};
     this.mode = 'firebase';
     this.room = room;
     this.base = databaseURL.replace(/\/+$/, '');
     this.root = this.base + '/coaveLive/' + encodeURIComponent(room);
+    this.privateRoot = this.base + '/coavePrivate/' + encodeURIComponent(room);
+    /* v6 · 플랫폼(강사 로그인) 모드: REST 요청에 Firebase ID 토큰(?auth=)을 붙이고,
+       PIN·소유자 이메일은 소유자만 읽는 coavePrivate/{room} 에 보관해요. */
+    this.authMode = !!opts.authMode;
+    this.tokenProvider = opts.tokenProvider || null;
+    this.ownerUid = opts.ownerUid || '';
+    this.token = '';
+    this.started = false;
+    this.claimed = false;
+    this.privateData = null;
     this.onChange = null;
     this.onStatus = null;
     this.status = 'connecting';
-    this.cache = { meta: null, responses: {}, control: defaultControl() };
+    this.cache = { meta: null, responses: {}, control: defaultControl(), pin: '' };
     this.es = null;
     this.pollTimer = null;
     this.refreshTimer = null;
@@ -4971,45 +5395,103 @@ var qrcode = function() {
     this.status = s;
     try { if (this.onStatus) this.onStatus(s); } catch (e) { /* ignore */ }
   };
+  FirebaseSync.prototype._token = function () {
+    var self = this;
+    if (!this.authMode || !this.tokenProvider) return Promise.resolve('');
+    return Promise.resolve().then(function () { return self.tokenProvider(); }).then(function (t) {
+      if (t) self._setToken(t);
+      return self.token || '';
+    }).catch(function () { return self.token || ''; });
+  };
+  FirebaseSync.prototype._setToken = function (tok) {
+    if (!tok || tok === this.token) return;
+    var had = !!this.token;
+    this.token = tok;
+    if (had && this.started && !this.closed && this.es) this._restartStream();
+  };
+  FirebaseSync.prototype._rootUrl = function (tok) {
+    var t = tok != null ? tok : this.token;
+    return this.root + '.json' + (t ? '?auth=' + encodeURIComponent(t) : '');
+  };
+  FirebaseSync.prototype._newMeta = function () {
+    var m = seedMeta();
+    m.ownerUid = this.ownerUid; m.platform = true; m.createdAt = Date.now();
+    return m;
+  };
   FirebaseSync.prototype.init = function () {
     var self = this;
-    return fetchTimeout(this.root + '.json', {}, 9000).then(function (res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json();
+    return this._token().then(function (tok) {
+      return fetchTimeout(self._rootUrl(tok), {}, 9000).then(function (res) {
+        if (!res.ok) { var e = new Error('HTTP ' + res.status); e.status = res.status; throw e; }
+        return res.json();
+      });
     }).then(function (data) {
       if (!data || !data.meta) {
-        var meta = seedMeta();
-        return fetchTimeout(self.root + '/meta.json', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(meta) }, 9000)
-          .then(function (pr) {
-            if (!pr.ok) throw new Error('HTTP ' + pr.status);
-            self.cache = normalizeState({ meta: meta, responses: (data && data.responses) || {}, control: data && data.control }) || { meta: meta, responses: {}, control: defaultControl() };
-            self._startStream();
-            return self.cache;
-          });
+        var meta = self.authMode ? self._newMeta() : seedMeta();
+        return self._token().then(function (tok) {
+          return fetchTimeout(self.root + '/meta.json' + (tok ? '?auth=' + encodeURIComponent(tok) : ''), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(meta) }, 9000);
+        }).then(function (pr) {
+          if (!pr.ok) { var e2 = new Error('HTTP ' + pr.status); e2.status = pr.status; throw e2; }
+          self.cache = normalizeState({ meta: meta, responses: (data && data.responses) || {}, control: data && data.control }) || { meta: meta, responses: {}, control: defaultControl(), pin: '' };
+          return self._loadPrivate();
+        }).then(function () { self._startStream(); return self.cache; });
       }
       self.cache = normalizeState(data) || defaultRoomState();
-      self._startStream();
-      return self.cache;
+      /* 소유자가 없는 기존(v5.2) 강의실은 로그인한 강사가 처음 열 때 내 강의실로 연결돼요 */
+      var claim = self.authMode && self.ownerUid && !(self.cache.meta && self.cache.meta.ownerUid);
+      return (claim ? self._claimOwnership() : Promise.resolve()).then(function () { return self._loadPrivate(); }).then(function () {
+        self._startStream();
+        return self.cache;
+      });
     });
   };
+  FirebaseSync.prototype._claimOwnership = function () {
+    var self = this;
+    var meta = deepClone(this.cache.meta);
+    meta.ownerUid = this.ownerUid; meta.platform = true; meta.createdAt = meta.createdAt || Date.now();
+    return this._token().then(function (tok) {
+      return fetchTimeout(self.root + '/meta.json' + (tok ? '?auth=' + encodeURIComponent(tok) : ''), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(meta) }, 9000);
+    }).then(function (res) {
+      if (!res.ok) { var e = new Error('HTTP ' + res.status); e.status = res.status; throw e; }
+      self.cache.meta = meta; self.claimed = true;
+    });
+  };
+  FirebaseSync.prototype._loadPrivate = function () {
+    var self = this;
+    if (!this.authMode) return Promise.resolve();
+    return this._token().then(function (tok) {
+      return fetchTimeout(self.privateRoot + '.json' + (tok ? '?auth=' + encodeURIComponent(tok) : ''), {}, 9000);
+    }).then(function (res) { if (!res.ok) return null; return res.json(); }).then(function (priv) {
+      if (priv && typeof priv === 'object') {
+        self.privateData = priv;
+        if (priv.pin != null) self.cache.pin = normalizePin(priv.pin);
+      }
+    }).catch(function () { /* 비공개 노드는 아직 없을 수 있어요 */ });
+  };
   FirebaseSync.prototype._req = function (method, path, body) {
-    return fetchTimeout(this.root + '/' + path + '.json', {
-      method: method,
-      headers: { 'Content-Type': 'application/json' },
-      body: body === undefined ? undefined : JSON.stringify(body)
-    }, 9000).then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res; });
+    var self = this;
+    return this._token().then(function (tok) {
+      return fetchTimeout(self.root + '/' + path + '.json' + (tok ? '?auth=' + encodeURIComponent(tok) : ''), {
+        method: method,
+        headers: { 'Content-Type': 'application/json' },
+        body: body === undefined ? undefined : JSON.stringify(body)
+      }, 9000);
+    }).then(function (res) { if (!res.ok) { var e = new Error('HTTP ' + res.status); e.status = res.status; throw e; } return res; });
   };
   FirebaseSync.prototype.refresh = function (force) {
     var self = this;
     if (this.closed) return;
     if (this.pending > 0 && !force) { this._scheduleRefresh(); return; }
-    fetchTimeout(this.root + '.json', {}, 9000).then(function (res) {
+    this._token().then(function (tok) {
+      return fetchTimeout(self._rootUrl(tok), {}, 9000);
+    }).then(function (res) {
       if (!res.ok) return null;
       return res.json();
     }).then(function (data) {
       if (self.closed || !data || !data.meta) return;
       var st = normalizeState(data);
       if (!st) return;
+      if (self.authMode && self.cache.pin) st.pin = self.cache.pin;
       self.cache = st;
       if (self.onChange) self.onChange(st);
     }).catch(function () { /* transient */ });
@@ -5021,9 +5503,10 @@ var qrcode = function() {
   };
   FirebaseSync.prototype._startStream = function () {
     var self = this;
+    this.started = true;
     if (typeof EventSource === 'undefined') { this.setStatus('polling'); this._startPolling(); return; }
     try {
-      var es = new EventSource(this.root + '.json');
+      var es = new EventSource(this.root + '.json' + (this.token ? '?auth=' + encodeURIComponent(this.token) : ''));
       this.es = es;
       var onEvt = function () { self.setStatus('online'); self._scheduleRefresh(); };
       es.addEventListener('put', onEvt);
@@ -5040,6 +5523,13 @@ var qrcode = function() {
       this.setStatus('polling');
       this._startPolling();
     }
+  };
+  FirebaseSync.prototype._restartStream = function () {
+    if (this.closed) return;
+    try { if (this.es) this.es.close(); } catch (e) { /* ignore */ }
+    this.es = null;
+    clearInterval(this.pollTimer); this.pollTimer = null;
+    this._startStream();
   };
   FirebaseSync.prototype._startPolling = function () {
     var self = this;
@@ -5105,12 +5595,751 @@ var qrcode = function() {
       toast('리모컨 설정 저장에 실패했어요. 연결을 확인해 주세요.', 'err');
     }).then(function () { self.pending--; self._scheduleRefresh(); });
   };
+  /* v6 · 리모컨 PIN — 플랫폼(로그인) 모드에서는 소유자만 읽는 coavePrivate/{room} 에 저장 */
+  FirebaseSync.prototype.savePin = function (pin) {
+    var self = this;
+    if (!this.authMode) return Promise.resolve();
+    pin = normalizePin(pin);
+    var prev = this.cache.pin || '';
+    this.cache.pin = pin;
+    if (this.onChange) this.onChange(this.cache);
+    this.pending++;
+    var payload = {
+      pin: pin,
+      ownerUid: this.ownerUid,
+      ownerEmail: (auth.user && auth.user.email) || '',
+      updatedAt: Date.now()
+    };
+    return this._token().then(function (tok) {
+      return fetchTimeout(self.privateRoot + '.json' + (tok ? '?auth=' + encodeURIComponent(tok) : ''), {
+        method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+      }, 9000);
+    }).then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); }).catch(function () {
+      self.cache.pin = prev;
+      if (self.onChange) self.onChange(self.cache);
+      toast('리모컨 PIN 저장에 실패했어요. 연결을 확인해 주세요.', 'err');
+    }).then(function () { self.pending--; self._scheduleRefresh(); });
+  };
   FirebaseSync.prototype.destroy = function () {
     this.closed = true;
+    this.started = false;
     try { if (this.es) this.es.close(); } catch (e) { /* ignore */ }
     clearInterval(this.pollTimer); clearTimeout(this.refreshTimer);
     this.onChange = null; this.onStatus = null;
   };
+
+  /* ------------------------------------------------------------------------
+     v6 · 플랫폼 인증 (강사 로그인 · 내 강의실)
+     - config.js 의 firebase 에 apiKey·authDomain 이 있으면 Firebase Auth 가 자동으로 켜져요.
+     - 없으면 v5.2 와 똑같이 동작하고, 설정/계정 버튼에서 '미리보기'로 화면만 확인할 수 있어요.
+     - 수강생(?mode=join) 화면에는 로그인 UI가 전혀 새지 않아요.
+     ------------------------------------------------------------------------ */
+  var AUTH_SDK_VERSION = '10.12.2';
+  var AUTH_SDK_BASE = 'https://www.gstatic.com/firebasejs/' + AUTH_SDK_VERSION + '/';
+  var LS_PREVIEW_USER = 'coave_live_preview_user_v1';
+  var LS_PREVIEW_ROOMS = 'coave_live_preview_rooms_v1';
+
+  var auth = {
+    configured: false,
+    mode: 'off',            // 'off' (v5.2 그대로) | 'preview' (화면 미리보기) | 'firebase' (실제 Firebase Auth)
+    authObj: null,
+    user: null,
+    token: '',
+    gateContext: 'present',
+    rooms: {},
+    sdkPromise: null,
+    sdkFailed: false,
+    lastCreated: ''
+  };
+  var roomsDrawerOpen = false;
+
+  function coveConfig() {
+    return (window.COVE_CONFIG && typeof window.COVE_CONFIG === 'object') ? window.COVE_CONFIG : {};
+  }
+  function authConfigured() {
+    var js = window.COVE_CONFIG;
+    if (!js || !js.firebase) return false;
+    if (js.auth && js.auth.enabled === false) return false;
+    return !!(js.firebase.apiKey && js.firebase.authDomain);
+  }
+  function authPreviewForced() {
+    try { return new URLSearchParams(location.search).get('auth') === 'preview'; } catch (e) { return false; }
+  }
+  function isAuthSignedIn() { return !!(auth.user && auth.mode !== 'off'); }
+  function authUserName(u) {
+    u = u || auth.user;
+    if (!u) return '';
+    if (u.displayName) return u.displayName;
+    return (u.email || '').split('@')[0] || '강사';
+  }
+  function authUserInitial(u) {
+    var name = authUserName(u) || (u && u.email) || '?';
+    var arr = Array.from(String(name).trim());
+    return arr[0] ? arr[0].toUpperCase() : '?';
+  }
+  function dateLabel(ts) {
+    var d = new Date(ts || Date.now());
+    return d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '.';
+  }
+  function timeAgoLabel(ts) {
+    if (!ts) return '';
+    var diff = Date.now() - ts;
+    if (diff < 60000) return '방금 전';
+    if (diff < 3600000) return Math.floor(diff / 60000) + '분 전';
+    if (diff < 86400000) return Math.floor(diff / 3600000) + '시간 전';
+    if (diff < 86400000 * 7) return Math.floor(diff / 86400000) + '일 전';
+    return dateLabel(ts);
+  }
+  function validEmail(s) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(s || '').trim()); }
+
+  function mapFirebaseUser(u) {
+    var pid = 'password';
+    try { if (u.providerData && u.providerData.length && u.providerData[0].providerId) pid = u.providerData[0].providerId; } catch (e) { /* ignore */ }
+    return { uid: u.uid, email: u.email || '', displayName: u.displayName || '', photoURL: u.photoURL || '', provider: pid };
+  }
+  function loadAuthScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src; s.async = true;
+      var done = false;
+      var timer = setTimeout(function () { if (!done) { done = true; reject(new Error('timeout')); } }, 12000);
+      s.onload = function () { if (done) return; done = true; clearTimeout(timer); resolve(); };
+      s.onerror = function () { if (done) return; done = true; clearTimeout(timer); reject(new Error('load failed')); };
+      document.head.appendChild(s);
+    });
+  }
+  function loadFirebaseAuthSdk() {
+    if (window.firebase && typeof window.firebase.auth === 'function') return Promise.resolve(window.firebase);
+    if (auth.sdkPromise) return auth.sdkPromise;
+    auth.sdkPromise = loadAuthScript(AUTH_SDK_BASE + 'firebase-app-compat.js')
+      .then(function () { return loadAuthScript(AUTH_SDK_BASE + 'firebase-auth-compat.js'); })
+      .then(function () {
+        if (!window.firebase || typeof window.firebase.auth !== 'function') throw new Error('Firebase Auth SDK 를 찾지 못했어요');
+        return window.firebase;
+      });
+    return auth.sdkPromise;
+  }
+  /* Firebase Auth 상태를 구독해요. 첫 상태는 resolve(첫 user 또는 null), 그 뒤 변화는 onChange 로 전달 */
+  function setupFirebaseAuth(onChange) {
+    return loadFirebaseAuthSdk().then(function (fb) {
+      if (!fb.apps || !fb.apps.length) fb.initializeApp(coveConfig().firebase);
+      auth.authObj = fb.auth();
+      return new Promise(function (resolve, reject) {
+        var first = true;
+        try {
+          auth.authObj.onAuthStateChanged(function (u) {
+            auth.user = u ? mapFirebaseUser(u) : null;
+            if (first) { first = false; resolve(auth.user); return; }
+            if (onChange) onChange(auth.user);
+          }, function (err) { if (first) { first = false; reject(err); } });
+        } catch (e) { reject(e); }
+      });
+    });
+  }
+  function currentIdToken(force) {
+    if (auth.mode !== 'firebase' || !auth.authObj) return Promise.resolve('');
+    var u = null;
+    try { u = auth.authObj.currentUser; } catch (e) { u = null; }
+    if (!u) return Promise.resolve('');
+    return Promise.resolve().then(function () { return u.getIdToken(!!force); }).then(function (t) {
+      auth.token = t || '';
+      return auth.token;
+    }).catch(function () { return auth.token || ''; });
+  }
+  function authErrorKo(err) {
+    var code = (err && (err.code || err.errorCode)) || '';
+    switch (code) {
+      case 'auth/invalid-email': return '이메일 형식이 올바르지 않아요.';
+      case 'auth/user-disabled': return '사용이 중지된 계정이에요. 코에이브에 문의해 주세요.';
+      case 'auth/user-not-found': return '등록되지 않은 계정이에요. 코에이브에서 발급한 계정을 확인해 주세요.';
+      case 'auth/wrong-password':
+      case 'auth/invalid-credential':
+      case 'auth/invalid-login-credentials': return '이메일 또는 비밀번호가 올바르지 않아요.';
+      case 'auth/too-many-requests': return '시도가 너무 많았어요. 잠시 후 다시 시도해 주세요.';
+      case 'auth/popup-blocked': return '브라우저가 로그인 팝업을 막았어요. 팝업을 허용하거나 아래 “팝업이 안 열리면 리디렉션으로 로그인”을 눌러 주세요.';
+      case 'auth/popup-closed-by-user': case 'auth/cancelled-popup-request': return '로그인 창이 닫혔어요. 다시 시도해 주세요.';
+      case 'auth/unauthorized-domain': return '이 사이트 주소가 Firebase 승인된 도메인에 등록되어 있지 않아요. (PLATFORM_SETUP.md 2단계)';
+      case 'auth/operation-not-allowed': return 'Firebase 콘솔에서 이 로그인 방식을 먼저 켜 주세요. (PLATFORM_SETUP.md 1단계)';
+      case 'auth/network-request-failed': return '네트워크에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.';
+      case 'auth/invalid-api-key': return 'config.js의 apiKey가 올바르지 않아요. (PLATFORM_SETUP.md 3단계)';
+      default: return '로그인에 실패했어요. 잠시 후 다시 시도해 주세요.' + (code ? ' (' + code + ')' : '');
+    }
+  }
+
+  /* ---- 로그인 게이트 UI ---- */
+  function setAuthMsg(el, text, kind) {
+    if (!el) return;
+    el.textContent = text || '';
+    el.className = 'auth-msg' + (kind === 'err' ? ' is-err' : kind === 'ok' ? ' is-ok' : '');
+  }
+  function switchAuthTab(tab) {
+    tab = tab === 'google' ? 'google' : 'email';
+    $$('.auth-tab').forEach(function (b) {
+      var on = b.dataset.authtab === tab;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    var ep = $('#authEmailPanel'), gp = $('#authGooglePanel');
+    if (ep) ep.hidden = tab !== 'email';
+    if (gp) gp.hidden = tab !== 'google';
+  }
+  function showAuthGate(opts) {
+    opts = opts || {};
+    var gate = $('#authGate');
+    if (!gate) return;
+    if (opts.context) auth.gateContext = opts.context;
+    var isPreview = auth.mode !== 'firebase';
+    var isRemoteCtx = auth.gateContext === 'remote';
+    var logo = document.querySelector('#presenter .coave-logo-img');
+    var authLogo = $('#authLogo');
+    if (logo && authLogo && !authLogo.getAttribute('src')) authLogo.src = logo.src;
+    var note = $('#authPreviewNote');
+    if (note) {
+      note.hidden = !isPreview || auth.sdkFailed;
+      note.textContent = isRemoteCtx
+        ? '미리보기예요 — Firebase Auth를 설정하면 이 화면에서 실제 강사 계정으로 로그인해요.'
+        : '미리보기예요 — Firebase Auth를 설정하면 이 화면으로 실제 강사 로그인이 켜져요. (config.js에 apiKey·authDomain 추가)';
+    }
+    var pv = $('#authPreviewBtn');
+    if (pv) pv.hidden = !isPreview || isRemoteCtx;
+    var closeBtn = $('#authGateClose');
+    if (closeBtn) closeBtn.hidden = !isPreview || isRemoteCtx;
+    setAuthMsg($('#authEmailMsg'), '', '');
+    setAuthMsg($('#authGoogleMsg'), '', '');
+    openOverlay(gate);
+    setTimeout(function () {
+      try { if (auth.mode === 'firebase' && !auth.user) { var e = $('#authEmail'); if (e) e.focus(); } } catch (err) { /* ignore */ }
+    }, 140);
+  }
+  function closeAuthGate() { closeOverlay($('#authGate')); }
+
+  /* ---- 미리보기(로컬 체험) 로그인 ---- */
+  function previewSignIn(profile) {
+    profile = profile || {};
+    var email = String(profile.email || '').trim().toLowerCase();
+    if (!email) return;
+    var uid = 'preview_' + hashKey(email).slice(0, 8);
+    var u = { uid: uid, email: email, displayName: profile.displayName || '', photoURL: '', provider: profile.provider || 'password' };
+    try { sessionStorage.setItem(LS_PREVIEW_USER, JSON.stringify(u)); } catch (e) { /* ignore */ }
+    auth.mode = 'preview';
+    auth.user = u;
+    closeAuthGate();
+    onAuthSignedIn();
+  }
+  function restorePreviewSession() {
+    try {
+      var raw = sessionStorage.getItem(LS_PREVIEW_USER);
+      if (raw) { var u = JSON.parse(raw); if (u && u.uid && u.email) { auth.user = u; return true; } }
+    } catch (e) { /* ignore */ }
+    return false;
+  }
+
+  async function doEmailLogin() {
+    var email = ($('#authEmail').value || '').trim();
+    var pw = $('#authPw').value || '';
+    var msg = $('#authEmailMsg');
+    setAuthMsg(msg, '', '');
+    if (!validEmail(email)) { setAuthMsg(msg, '이메일 주소를 정확히 입력해 주세요.', 'err'); try { $('#authEmail').focus(); } catch (e) { /* ignore */ } return; }
+    if (!pw) { setAuthMsg(msg, '비밀번호를 입력해 주세요.', 'err'); try { $('#authPw').focus(); } catch (e) { /* ignore */ } return; }
+    if (auth.mode !== 'firebase') { previewSignIn({ email: email, provider: 'password' }); return; }
+    var btn = $('#authEmailBtn');
+    var label = btn.textContent;
+    btn.disabled = true; btn.textContent = '로그인 중…';
+    try {
+      await auth.authObj.signInWithEmailAndPassword(email, pw);
+      /* 성공하면 onAuthStateChanged → onAuthSignedIn 이 처리해요 */
+    } catch (err) {
+      setAuthMsg(msg, authErrorKo(err), 'err');
+    }
+    btn.disabled = false; btn.textContent = label;
+  }
+  async function doGoogleLogin(useRedirect) {
+    var msg = $('#authGoogleMsg');
+    setAuthMsg(msg, '', '');
+    if (auth.mode !== 'firebase') {
+      previewSignIn({ email: 'google.instructor@gmail.com', displayName: '외부 협업 강사', provider: 'google.com' });
+      return;
+    }
+    var btn = $('#authGoogleBtn');
+    btn.disabled = true;
+    try {
+      var provider = new window.firebase.auth.GoogleAuthProvider();
+      if (useRedirect) { await auth.authObj.signInWithRedirect(provider); btn.disabled = false; return; }
+      await auth.authObj.signInWithPopup(provider);
+    } catch (err) {
+      setAuthMsg(msg, authErrorKo(err), 'err');
+    }
+    btn.disabled = false;
+  }
+  async function doPasswordReset() {
+    var msg = $('#authEmailMsg');
+    var email = ($('#authEmail').value || '').trim();
+    if (!validEmail(email)) { setAuthMsg(msg, '먼저 가입한 이메일 주소를 입력해 주세요.', 'err'); try { $('#authEmail').focus(); } catch (e) { /* ignore */ } return; }
+    if (auth.mode !== 'firebase') {
+      setAuthMsg(msg, '미리보기예요 — 실제로는 ' + email + ' 로 비밀번호 재설정 메일이 발송돼요.', 'ok');
+      return;
+    }
+    try {
+      await auth.authObj.sendPasswordResetEmail(email);
+      setAuthMsg(msg, '비밀번호 재설정 메일을 ' + email + ' 로 보냈어요. 메일함을 확인해 주세요.', 'ok');
+    } catch (err) {
+      setAuthMsg(msg, (err && err.code === 'auth/user-not-found') ? '등록되지 않은 이메일이에요. 코에이브에서 발급한 계정을 확인해 주세요.' : authErrorKo(err), 'err');
+    }
+  }
+
+  /* ---- 로그인 세션 ---- */
+  async function onAuthSignedIn() {
+    if (!auth.user) return;
+    if (app._sessionUid === auth.user.uid) return;
+    app._sessionUid = auth.user.uid;
+    closeAuthGate();
+    updateAccountUI();
+    await startPlatformSession();
+  }
+  function onAuthSignedOut() {
+    app._sessionUid = '';
+    updateAccountUI();
+    closeRoomsDrawer();
+    if (auth.mode === 'preview') { showAuthGate(); return; }
+    if (auth.mode === 'firebase') { disconnectSync(); showAuthGate(); }
+  }
+  function disconnectSync() {
+    app.syncGen++;
+    if (app.sync) { try { app.sync.destroy(); } catch (e) { /* ignore */ } app.sync = null; }
+    app.state = null;
+    app.room = '';
+    app.remoteAuthUnlocked = false;
+  }
+  async function signOutNow() {
+    closeRoomsDrawer();
+    if (auth.mode === 'preview') {
+      auth.user = null;
+      try { sessionStorage.removeItem(LS_PREVIEW_USER); } catch (e) { /* ignore */ }
+      onAuthSignedOut();
+      return;
+    }
+    if (auth.mode === 'firebase' && auth.authObj) {
+      try { await auth.authObj.signOut(); } catch (e) { /* ignore */ }
+      auth.user = null;
+      onAuthSignedOut();
+    }
+  }
+  function updateAccountUI() {
+    var btn = $('#accountBtn'), av = $('#accountAvatar'), lb = $('#accountLabel');
+    if (btn && av && lb) {
+      if (isAuthSignedIn()) {
+        av.textContent = authUserInitial();
+        lb.textContent = '내 강의실';
+        btn.classList.add('is-user');
+        btn.title = (auth.user.email || '') + ' · 내 강의실';
+        btn.setAttribute('aria-label', '내 강의실 (' + (auth.user.email || '') + ')');
+      } else {
+        av.textContent = '👤';
+        lb.textContent = '강사 로그인';
+        btn.classList.remove('is-user');
+        btn.title = '강사 로그인';
+        btn.setAttribute('aria-label', '강사 로그인');
+      }
+    }
+    updateRemoteAuthBox();
+    var sm = $('#settingsModal');
+    if (sm && !sm.hidden) updateSettingsAuthUI();
+  }
+
+  /* ---- 내 강의실 목록 (미리보기=localStorage · Firebase=users/{uid}/rooms) ---- */
+  function previewRoomsKey(uid) { return LS_PREVIEW_ROOMS + '_' + (uid || 'none'); }
+  function previewRoomsLoad() {
+    var key = previewRoomsKey(auth.user.uid);
+    var map = {};
+    try { map = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) { map = {}; }
+    if (!Object.keys(map).length && !localStorage.getItem(key + '_seeded')) {
+      var now = Date.now();
+      var add = function (title, days, qn) {
+        var code = randomRoom();
+        map[code] = { code: code, ownerUid: auth.user.uid, ownerEmail: auth.user.email, title: title, createdAt: now - days * 86400000, updatedAt: now - days * 86400000, lastOpenedAt: 0, questionCount: qn, demo: true };
+      };
+      add('AI 시대의 나의 강점 특강 (예시)', 9, 3);
+      add('신입 코치 리더십 워크숍 (예시)', 3, 5);
+      try { localStorage.setItem(key, JSON.stringify(map)); localStorage.setItem(key + '_seeded', '1'); } catch (e) { /* ignore */ }
+    }
+    return map;
+  }
+  function previewRoomsSave(map) {
+    try { localStorage.setItem(previewRoomsKey(auth.user.uid), JSON.stringify(map || {})); } catch (e) { /* ignore */ }
+  }
+  function platformDbBase() {
+    if (app.sync && app.sync.mode === 'firebase') return app.sync.base;
+    return resolveDatabaseURL(new URLSearchParams(location.search).get('db'));
+  }
+  async function fbJson(method, path, body) {
+    var base = platformDbBase();
+    if (!base) throw new Error('no-db');
+    var tok = await currentIdToken();
+    var url = base + '/' + path + '.json' + (tok ? '?auth=' + encodeURIComponent(tok) : '');
+    var res = await fetchTimeout(url, {
+      method: method,
+      headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
+      body: body === undefined ? undefined : JSON.stringify(body)
+    }, 9000);
+    if (!res.ok) { var e = new Error('HTTP ' + res.status); e.status = res.status; throw e; }
+    return res;
+  }
+  async function loadRoomIndex() {
+    if (auth.mode === 'preview') return previewRoomsLoad();
+    var rooms = {};
+    try {
+      var res = await fbJson('GET', 'users/' + encodeURIComponent(auth.user.uid) + '/rooms');
+      var data = await res.json();
+      if (data && typeof data === 'object') rooms = data;
+    } catch (e) { toast('내 강의실 목록을 불러오지 못했어요. 연결을 확인해 주세요.', 'err'); }
+    return rooms;
+  }
+  async function saveIndexEntry(entry) {
+    if (!entry || !entry.code) return;
+    auth.rooms = auth.rooms || {};
+    auth.rooms[entry.code] = entry;
+    if (auth.mode === 'preview') { previewRoomsSave(auth.rooms); return; }
+    try {
+      await fbJson('PATCH', 'users/' + encodeURIComponent(auth.user.uid) + '/rooms/' + encodeURIComponent(entry.code), entry);
+    } catch (e) {
+      toast('강의실 목록 저장에 실패했어요. (' + (e && e.message ? e.message : '오류') + ')', 'err');
+    }
+  }
+  async function removeIndexEntry(code) {
+    if (auth.rooms) delete auth.rooms[code];
+    if (auth.mode === 'preview') { previewRoomsSave(auth.rooms); return; }
+    try { await fbJson('DELETE', 'users/' + encodeURIComponent(auth.user.uid) + '/rooms/' + encodeURIComponent(code)); } catch (e) { /* ignore */ }
+  }
+  async function roomOwnerUid(code) {
+    if (auth.mode === 'preview') {
+      try {
+        var raw = localStorage.getItem(LS_ROOM + code);
+        if (!raw) return null;
+        var st0 = JSON.parse(raw);
+        return (st0 && st0.meta && st0.meta.ownerUid) || null;
+      } catch (e) { return null; }
+    }
+    try {
+      var res = await fbJson('GET', 'coaveLive/' + encodeURIComponent(code) + '/meta/ownerUid');
+      return await res.json();
+    } catch (e) { return null; }
+  }
+  function sortedRooms() {
+    var m = auth.rooms || {};
+    return Object.keys(m).map(function (k) { return Object.assign({}, m[k], { code: (m[k] && m[k].code) || k }); })
+      .filter(function (r) { return r && r.code; })
+      .sort(function (a, b) { return (b.lastOpenedAt || b.updatedAt || 0) - (a.lastOpenedAt || a.updatedAt || 0); });
+  }
+
+  async function applyQParam(qp) {
+    if (!qp || !app.state) return;
+    var m = app.state.meta;
+    var target = m.questions.find(function (x) { return x.id === qp; }) || (/^\d+$/.test(qp) ? m.questions[Number(qp)] : null);
+    if (target && target.id !== m.activeQId) await setActiveQuestion(target.id);
+  }
+
+  async function startPlatformSession() {
+    if (!auth.user) return;
+    var params = new URLSearchParams(location.search);
+    var wantCode = normalizeRoom(params.get('room'));
+    var qp0 = params.get('q');
+    auth.rooms = await loadRoomIndex();
+    updateAccountUI();
+    if (wantCode) {
+      if (auth.rooms[wantCode]) {
+        await openPlatformRoom(wantCode);
+        await applyQParam(qp0);
+        auth.roleSettingsOpen = false;
+        openRoomsDrawer();
+        return;
+      }
+      var owner = await roomOwnerUid(wantCode);
+      if (!owner || owner === auth.user.uid) {
+        await openPlatformRoom(wantCode);
+        await applyQParam(qp0);
+        openRoomsDrawer();
+        return;
+      }
+      toast('그 방은 다른 강사의 강의실이에요. 내 강의실로 이동했어요.', 'err');
+    }
+    var list = sortedRooms();
+    if (list.length) await openPlatformRoom(list[0].code);
+    openRoomsDrawer();
+  }
+
+  async function openPlatformRoom(code) {
+    code = normalizeRoom(code);
+    if (!code || !auth.user) return false;
+    var owner = await roomOwnerUid(code);
+    if (owner && owner !== auth.user.uid) { toast('다른 강사 계정의 강의실이라 열 수 없어요.', 'err'); return false; }
+    await connectSync(code, {
+      authMode: auth.mode === 'firebase',
+      tokenProvider: currentIdToken,
+      ownerUid: auth.user.uid,
+      forceLocal: auth.mode === 'preview'
+    });
+    var now = Date.now();
+    if (app.state && app.state.meta && !app.state.meta.ownerUid) {
+      var m = deepClone(app.state.meta);
+      m.ownerUid = auth.user.uid; m.platform = true; m.createdAt = m.createdAt || now;
+      if (app.sync) app.sync.saveMeta(m);
+    }
+    var prev = (auth.rooms && auth.rooms[code]) || {};
+    var entry = Object.assign({
+      code: code, ownerUid: auth.user.uid, ownerEmail: auth.user.email || '',
+      title: '내 강의 · ' + dateLabel(prev.createdAt || now),
+      createdAt: now, updatedAt: now, questionCount: 3
+    }, prev, {
+      code: code, ownerUid: auth.user.uid, ownerEmail: auth.user.email || '',
+      lastOpenedAt: now,
+      questionCount: (app.state && app.state.meta && app.state.meta.questions.length) || prev.questionCount || 3
+    });
+    await saveIndexEntry(entry);
+    saveSettings({ lastRoom: code });
+    syncUrlForPresenter();
+    renderRoomsList();
+    updateAccountUI();
+    return true;
+  }
+
+  async function createNewRoom() {
+    if (!auth.user) return '';
+    var code = '';
+    for (var i = 0; i < 16; i++) {
+      var c = randomRoom();
+      if (auth.rooms && auth.rooms[c]) continue;
+      var owner = await roomOwnerUid(c);
+      if (owner) continue;
+      code = c;
+      break;
+    }
+    if (!code) code = randomRoom();
+    var opened = await openPlatformRoom(code);
+    if (!opened) return '';
+    auth.lastCreated = code;
+    renderRoomsList();
+    return code;
+  }
+
+  async function deleteRoom(code) {
+    code = normalizeRoom(code);
+    if (!code || !auth.user) return;
+    var entry = (auth.rooms && auth.rooms[code]) || {};
+    var ans = await openConfirm({
+      title: '강의실을 삭제할까요?',
+      body: '방 코드 ' + code + (entry.title ? ' · ' + entry.title : '') + ' — 이 강의실의 질문과 응답이 모두 지워지고 되돌릴 수 없어요.',
+      actions: [{ label: '삭제', kind: 'danger', value: 'del' }]
+    });
+    if (ans !== 'del') return;
+    if (auth.mode === 'firebase') {
+      try { await fbJson('DELETE', 'coaveLive/' + encodeURIComponent(code)); }
+      catch (e) { toast('강의실을 삭제하지 못했어요. (' + (e && e.message ? e.message : '권한 오류') + ')', 'err'); return; }
+      try { await fbJson('DELETE', 'coavePrivate/' + encodeURIComponent(code)); } catch (e) { /* 비공개 노드가 없을 수도 있어요 */ }
+    } else {
+      try { localStorage.removeItem(LS_ROOM + code); } catch (e) { /* ignore */ }
+    }
+    await removeIndexEntry(code);
+    if (auth.lastCreated === code) auth.lastCreated = '';
+    if (app.room === code) {
+      var next = sortedRooms()[0];
+      if (next) await openPlatformRoom(next.code);
+      else await createNewRoom();
+    }
+    renderRoomsList();
+    toast('강의실 ' + code + ' 을(를) 삭제했어요', 'ok');
+  }
+
+  /* ---- 내 강의실 drawer ---- */
+  function openRoomsDrawer() {
+    if (!isAuthSignedIn()) return;
+    roomsDrawerOpen = true;
+    renderRoomsList();
+    var d = $('#roomsDrawer');
+    if (!d) return;
+    d.hidden = false;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add('is-open'); }); });
+    setTimeout(function () { try { $('#roomsClose').focus(); } catch (e) { /* ignore */ } }, 120);
+  }
+  function closeRoomsDrawer() {
+    if (!roomsDrawerOpen) return;
+    roomsDrawerOpen = false;
+    var d = $('#roomsDrawer');
+    if (!d) return;
+    d.classList.remove('is-open');
+    setTimeout(function () { if (!roomsDrawerOpen) d.hidden = true; }, 240);
+  }
+  function renderRoomsList() {
+    var box = $('#roomsList');
+    if (!box) return;
+    if (auth.user) {
+      var av = $('#roomsAvatar'); if (av) av.textContent = authUserInitial();
+      var nm = $('#roomsUserName'); if (nm) nm.textContent = authUserName();
+      var em = $('#roomsUserEmail'); if (em) em.textContent = auth.user.email || '';
+      var tag = $('#roomsModeTag');
+      if (tag) tag.textContent = (auth.user.provider === 'google.com' ? 'Google 계정' : '코에이브 계정') + (auth.mode === 'preview' ? ' · 미리보기' : '');
+    }
+    var hint = $('#roomsNewHint');
+    if (hint) {
+      if (auth.lastCreated) {
+        hint.hidden = false;
+        hint.innerHTML = '새 방 코드 <b>' + esc(auth.lastCreated) + '</b> 가 만들어졌어요. 프로젝터와 수강생 QR에 이 코드가 떠요.';
+      } else { hint.hidden = true; }
+    }
+    var list = sortedRooms();
+    if (!list.length) {
+      box.innerHTML = '<div class="rooms-empty">아직 만든 강의실이 없어요.<br>아래 <b>＋ 새 강의 만들기</b>를 누르면<br>새 방 코드가 자동으로 만들어져요.</div>';
+      return;
+    }
+    var html = '';
+    list.forEach(function (r) {
+      var cur = r.code === app.room;
+      var demo = r.demo ? '<span class="tag-opt">예시</span>' : '';
+      html += '<div class="room-item' + (cur ? ' is-current' : '') + '" data-code="' + esc(r.code) + '">'
+        + '<div class="room-item-top"><span class="room-code">' + esc(r.code) + '</span>'
+        + (cur ? '<span class="room-current-tag">● 지금 강의 중</span>' : '') + demo + '</div>'
+        + '<p class="room-item-title">' + esc(r.title || ('내 강의 · ' + dateLabel(r.createdAt))) + '</p>'
+        + '<div class="room-item-meta">질문 ' + (Number(r.questionCount) || 3) + '개 · 최근 수정 ' + esc(timeAgoLabel(r.updatedAt || r.lastOpenedAt)) + '</div>'
+        + '<div class="room-item-actions">'
+        + '<button class="btn ' + (cur ? 'btn--ghost' : 'btn--soft') + '" type="button" data-room-open' + (cur ? ' disabled' : '') + '>' + (cur ? '지금 강의 중' : '이 강의실 열기') + '</button>'
+        + '<button class="btn btn--ghost" type="button" data-room-copy>코드 복사</button>'
+        + '<button class="btn btn--ghost room-del" type="button" data-room-del>삭제</button>'
+        + '</div></div>';
+    });
+    box.innerHTML = html;
+  }
+
+  /* ---- 설정 모달 · 플랫폼 인증 안내 ---- */
+  function updateSettingsAuthUI() {
+    var badge = $('#setAuthBadge'), badgeText = $('#setAuthBadgeText');
+    var banner = $('#setAuthBanner'), desc = $('#setAuthDesc'), who = $('#setAuthWho');
+    var bPvLogin = $('#setAuthPreviewLogin'), bPvRooms = $('#setAuthPreviewRooms');
+    var bRooms = $('#setAuthOpenRooms'), bLogout = $('#setAuthLogout');
+    if (!badge) return;
+    var on = auth.mode === 'firebase';
+    var signedIn = isAuthSignedIn();
+    badge.className = 'badge ' + (on ? 'badge--online' : 'badge--local');
+    if (badgeText) badgeText.textContent = on ? 'Firebase Auth 켜짐' : '미설정';
+    if (banner) banner.hidden = on;
+    if (desc) desc.textContent = on
+      ? 'Firebase Auth로 강사 로그인이 켜져 있어요. 내부 강사는 이메일·비밀번호, 외부 협업 강사는 Google 계정으로 로그인하고, 로그인한 강사는 내 강의실만 볼 수 있어요.'
+      : 'config.js의 firebase에 apiKey·authDomain을 넣으면 강사 로그인과 내 강의실이 켜져요. 설정 순서는 PLATFORM_SETUP.md에 정리해 두었어요.';
+    if (who) {
+      who.hidden = !signedIn;
+      who.textContent = signedIn ? ('로그인됨 · ' + authUserName() + ' (' + (auth.user.email || '') + ')' + (auth.mode === 'preview' ? ' · 미리보기' : '')) : '';
+    }
+    if (bPvLogin) bPvLogin.hidden = on;
+    if (bPvRooms) bPvRooms.hidden = on;
+    if (bRooms) bRooms.hidden = !(on && signedIn);
+    if (bLogout) bLogout.hidden = !signedIn;
+  }
+  function bindSettingsAuthUI() {
+    var el;
+    if ((el = $('#setAuthPreviewLogin'))) el.addEventListener('click', function () {
+      closeOverlay($('#settingsModal'));
+      showAuthGate({ context: 'present' });
+    });
+    if ((el = $('#setAuthPreviewRooms'))) el.addEventListener('click', function () {
+      closeOverlay($('#settingsModal'));
+      if (auth.mode === 'firebase' && !auth.user) { showAuthGate({ context: 'present' }); return; }
+      if (isAuthSignedIn()) { openRoomsDrawer(); return; }
+      /* 미리보기: 데모 강사로 바로 들어가 내 강의실 화면을 보여 줘요 */
+      previewSignIn({ email: 'instructor@coave.kr', displayName: '코에이브 강사', provider: 'password' });
+    });
+    if ((el = $('#setAuthOpenRooms'))) el.addEventListener('click', function () { closeOverlay($('#settingsModal')); openRoomsDrawer(); });
+    if ((el = $('#setAuthLogout'))) el.addEventListener('click', function () { closeOverlay($('#settingsModal')); signOutNow(); });
+  }
+  function onAccountBtnClick() {
+    if (isAuthSignedIn()) { openRoomsDrawer(); return; }
+    showAuthGate({ context: auth.mode === 'firebase' ? auth.gateContext : 'present' });
+  }
+  function bindAuthGate() {
+    var gate = $('#authGate');
+    if (!gate) return;
+    $$('.auth-tab').forEach(function (b) { b.addEventListener('click', function () { switchAuthTab(b.dataset.authtab); }); });
+    $('#authEmailBtn').addEventListener('click', doEmailLogin);
+    $('#authEmail').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); var pw = $('#authPw'); if (pw && pw.value) doEmailLogin(); else if (pw) pw.focus(); } });
+    $('#authPw').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); doEmailLogin(); } });
+    $('#authResetBtn').addEventListener('click', doPasswordReset);
+    $('#authGoogleBtn').addEventListener('click', function () { doGoogleLogin(false); });
+    $('#authGoogleRedirectBtn').addEventListener('click', function () { doGoogleLogin(true); });
+    $('#authPreviewBtn').addEventListener('click', function () { previewSignIn({ email: 'instructor@coave.kr', displayName: '코에이브 강사', provider: 'password' }); });
+    $('#authGateClose').addEventListener('click', closeAuthGate);
+    gate.addEventListener('click', function (e) { if (e.target === gate && auth.mode !== 'firebase') closeAuthGate(); });
+  }
+  function bindAuthUI() {
+    var acc = $('#accountBtn');
+    if (acc) acc.addEventListener('click', onAccountBtnClick);
+    bindAuthGate();
+    bindSettingsAuthUI();
+    var rl = $('#roomsList');
+    if (rl) rl.addEventListener('click', function (ev) {
+      var item = ev.target.closest ? ev.target.closest('.room-item') : null;
+      if (!item) return;
+      var code = item.dataset.code;
+      if (ev.target.closest('[data-room-del]')) { ev.stopPropagation(); deleteRoom(code); return; }
+      if (ev.target.closest('[data-room-copy]')) { ev.stopPropagation(); copyText(code, '방 코드 ' + code + '을 복사했어요'); return; }
+      if (ev.target.closest('[data-room-open]') && code !== app.room) {
+        openPlatformRoom(code).then(function (ok) { if (ok) toast('강의실 ' + code + ' 로 전환했어요', 'ok'); });
+      }
+    });
+    var nb = $('#roomsNewBtn');
+    if (nb) nb.addEventListener('click', async function () {
+      if (nb.disabled) return;
+      nb.disabled = true;
+      var label = nb.textContent; nb.textContent = '새 방 코드 만드는 중…';
+      var code = await createNewRoom();
+      nb.disabled = false; nb.textContent = label;
+      if (code) toast('새 강의실 ' + code + ' 를 만들었어요', 'ok');
+    });
+    var lo = $('#roomsLogoutBtn');
+    if (lo) lo.addEventListener('click', function () { signOutNow(); });
+    var rc = $('#roomsClose'); if (rc) rc.addEventListener('click', closeRoomsDrawer);
+    var rc2 = $('#roomsCloseBtn'); if (rc2) rc2.addEventListener('click', closeRoomsDrawer);
+    $$('[data-close-rooms]').forEach(function (b) { b.addEventListener('click', closeRoomsDrawer); });
+  }
+
+  /* ---- 스마트폰 리모컨 · 플랫폼 로그인 ---- */
+  function updateRemoteAuthBox() {
+    var box = $('#rmAuthBox');
+    if (!box) return;
+    var needAuth = app.role === 'remote' && auth.mode === 'firebase' && !auth.user && !app.remoteAuthUnlocked;
+    box.hidden = !needAuth;
+  }
+  async function remoteAuthSignedIn(room) {
+    if (!auth.user) return;
+    var errEl = $('#rmGateErr');
+    try {
+      var owner = await roomOwnerUid(room);
+      if (owner && owner !== auth.user.uid) {
+        if (errEl) errEl.textContent = '이 강의실의 강사 계정이 아니에요. (' + (auth.user.email || '') + ')';
+        closeAuthGate();
+        updateRemoteAuthBox();
+        return;
+      }
+    } catch (e) { /* 아래 connectSync 에서 확인 */ }
+    closeAuthGate();
+    app.remoteAuthUnlocked = true;
+    app.remoteUnlocked = true;
+    app.remotePinUsed = '';
+    await connectSync(room, { authMode: true, tokenProvider: currentIdToken, ownerUid: auth.user.uid });
+    updateRemoteAuthBox();
+    renderRemote();
+    buzz();
+  }
+  async function initRemoteAuth(room) {
+    auth.configured = true;
+    auth.mode = 'firebase';
+    bindAuthGate();
+    updateRemoteAuthBox();
+    try {
+      var u = await setupFirebaseAuth(function (u2) { if (u2) remoteAuthSignedIn(room); else updateRemoteAuthBox(); });
+      if (u) await remoteAuthSignedIn(room);
+    } catch (e) {
+      auth.sdkFailed = true;
+      var errEl = $('#rmGateErr');
+      if (errEl) errEl.textContent = 'Firebase 로그인 모듈을 불러오지 못했어요. 인터넷 연결을 확인한 뒤 새로고침해 주세요.';
+    }
+  }
 
   /* ------------------------------------------------------------------------
      App state
@@ -5160,7 +6389,11 @@ var qrcode = function() {
     _remoteQrSig: '',
     _blackoutT: null,
     _rmResetArmed: false,
-    _rmResetT: null
+    _rmResetT: null,
+    // v6 · 플랫폼 인증
+    remoteAuthUnlocked: false,
+    _sessionUid: '',
+    _lastConnectError: 0
   };
 
   function activeQuestion() {
@@ -5345,13 +6578,14 @@ var qrcode = function() {
   /* ------------------------------------------------------------------------
      Sync connection lifecycle
      ------------------------------------------------------------------------ */
-  function connectSync(room) {
+  function connectSync(room, opts) {
+    opts = opts || {};
     var gen = ++app.syncGen;
     app.lastAudioSeq = -1;
     if (app.sync) { try { app.sync.destroy(); } catch (e) { /* ignore */ } app.sync = null; }
     app.room = room;
     var params = new URLSearchParams(location.search);
-    var dbUrl = resolveDatabaseURL(params.get('db'));
+    var dbUrl = opts.forceLocal ? '' : resolveDatabaseURL(params.get('db'));
     var failed = false;
 
     var startLocal = function () {
@@ -5362,10 +6596,11 @@ var qrcode = function() {
     var chain;
     if (dbUrl) {
       setSyncStatus('connecting');
-      var fb = new FirebaseSync(room, dbUrl);
+      var fb = new FirebaseSync(room, dbUrl, opts);
       chain = fb.init().then(function (st) { return { sync: fb, state: st }; }).catch(function (err) {
         try { fb.destroy(); } catch (e) { /* ignore */ }
         failed = true;
+        app._lastConnectError = err && err.status ? err.status : 0;
         return startLocal();
       });
     } else {
@@ -5384,7 +6619,11 @@ var qrcode = function() {
         setSyncStatus(failed ? 'fallback' : 'local');
       }
       onStateChange(res.state, { initial: true });
-      if (failed) toast('온라인 연결에 실패해 로컬 체험 모드로 열었어요. 설정에서 주소를 확인해 주세요.', 'err');
+      if (failed) {
+        var code = app._lastConnectError;
+        if (opts.authMode) toast('강의실 연결에 실패해 이 기기에서만 열었어요.' + (code === 401 || code === 403 ? ' (권한 거부 HTTP ' + code + ' — 보안 규칙을 게시했는지 확인해 주세요)' : ''), 'err');
+        else toast('온라인 연결에 실패해 로컬 체험 모드로 열었어요. 설정에서 주소를 확인해 주세요.', 'err');
+      }
     });
   }
 
@@ -5538,15 +6777,23 @@ var qrcode = function() {
   /* ------------------------------------------------------------------------
      Bubble layout & rendering
      ------------------------------------------------------------------------ */
-  function computeBubbleLayout(items, W, H) {
+  function computeBubbleLayout(items, W, H, opts) {
+    opts = opts || {};
     var n = items.length;
     if (!n || W < 40 || H < 40) return [];
-    var pad = Math.max(14, Math.min(W, H) * 0.045);
+    var padOpt = Number(opts.pad);
+    var pad = (padOpt > 0) ? padOpt : Math.max(14, Math.min(W, H) * 0.045);
     var availW = W - pad * 2, availH = H - pad * 2;
     var cx = W / 2, cy = H / 2;
     var base = Math.min(availW, availH);
     var maxCount = 1;
     for (var k = 0; k < n; k++) if (items[k].count > maxCount) maxCount = items[k].count;
+    /* v5.2: 내보내기에서는 꼬리 여유(clearance)·간격 배수·채움 비율을 옵션으로 조절한다.
+       라이브 뷰는 옵션 없이 호출 → v5.1과 완전히 동일한 배치. */
+    var clear = Math.max(0, Number(opts.clearance) || 0);
+    var gapMul = Math.max(0.5, Number(opts.gapMul) || 1);
+    var budgetF = Number(opts.budget) > 0 ? Number(opts.budget) : 0.56;
+    var eff = function (r) { return r * (1 + clear); };
     var rMin = Math.max(24, base * 0.062);
     var rMax = Math.min(base * 0.33, 235);
     var radii = items.map(function (it) {
@@ -5554,21 +6801,22 @@ var qrcode = function() {
       var ratio = it.count / maxCount;
       return rMin + (rMax - rMin) * Math.pow(ratio, 0.58);
     });
-    var budget = 0.56 * availW * availH;
+    var budget = budgetF * availW * availH;
     var area = radii.reduce(function (s, r) { return s + Math.PI * r * r; }, 0);
     if (area > budget) {
       var kf = Math.sqrt(budget / area);
       radii = radii.map(function (r) { return Math.max(20, r * kf); });
     }
     var placed = [];
-    var gap = Math.max(8, base * 0.02);
+    var gap = Math.max(8, base * 0.02) * gapMul;
     var ex = clamp(Math.sqrt(availW / availH) || 1, 0.85, 1.28);
     var ey = clamp(Math.sqrt(availH / availW) || 1, 0.85, 1.28);
     var fits = function (x, y, r) {
-      if (x - r < pad || x + r > W - pad || y - r < pad || y + r > H - pad) return false;
+      var e = eff(r);
+      if (x - e < pad || x + e > W - pad || y - e < pad || y + e > H - pad) return false;
       for (var j = 0; j < placed.length; j++) {
-        var p = placed[j];
-        var dx = x - p.x, dy = y - p.y, min = r + p.r + gap;
+        var p = placed[j], pe = eff(p.r);
+        var dx = x - p.x, dy = y - p.y, min = e + pe + gap;
         if (dx * dx + dy * dy < min * min) return false;
       }
       return true;
@@ -5576,6 +6824,7 @@ var qrcode = function() {
     var step = Math.max(4, base * 0.019);
     for (var i = 0; i < n; i++) {
       var r = radii[i];
+      var er = eff(r);
       var px = cx, py = cy, found = false;
       if (i > 0 || !fits(cx, cy, r)) {
         for (var t = 1; t < 9000; t++) {
@@ -5587,13 +6836,13 @@ var qrcode = function() {
         }
         if (!found) {
           for (var t2 = 0; t2 < 3000; t2++) {
-            var rx = pad + r + Math.random() * Math.max(1, availW - 2 * r);
-            var ry = pad + r + Math.random() * Math.max(1, availH - 2 * r);
+            var rx = pad + er + Math.random() * Math.max(1, availW - 2 * er);
+            var ry = pad + er + Math.random() * Math.max(1, availH - 2 * er);
             if (fits(rx, ry, r)) { px = rx; py = ry; found = true; break; }
           }
           if (!found) {
-            px = pad + r + Math.random() * Math.max(1, availW - 2 * r);
-            py = pad + r + Math.random() * Math.max(1, availH - 2 * r);
+            px = pad + er + Math.random() * Math.max(1, availW - 2 * er);
+            py = pad + er + Math.random() * Math.max(1, availH - 2 * er);
           }
         }
       }
@@ -5607,7 +6856,7 @@ var qrcode = function() {
           var A = placed[a], B = placed[b];
           var ddx = B.x - A.x, ddy = B.y - A.y;
           var dist = Math.sqrt(ddx * ddx + ddy * ddy) || 0.01;
-          var minD = A.r + B.r + gap;
+          var minD = eff(A.r) + eff(B.r) + gap;
           if (dist < minD) {
             var push = (minD - dist) / 2 + 0.3;
             var ux = ddx / dist, uy = ddy / dist;
@@ -5618,27 +6867,57 @@ var qrcode = function() {
         }
       }
       for (var q2 = 0; q2 < placed.length; q2++) {
-        var p2 = placed[q2];
-        p2.x = clamp(p2.x, pad + p2.r, W - pad - p2.r);
-        p2.y = clamp(p2.y, pad + p2.r, H - pad - p2.r);
+        var p2 = placed[q2], e2 = eff(p2.r);
+        p2.x = clamp(p2.x, pad + e2, W - pad - e2);
+        p2.y = clamp(p2.y, pad + e2, H - pad - e2);
       }
       if (!moved) break;
     }
     // recenter cluster
     var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
     placed.forEach(function (p) {
-      minX = Math.min(minX, p.x - p.r); minY = Math.min(minY, p.y - p.r);
-      maxX = Math.max(maxX, p.x + p.r); maxY = Math.max(maxY, p.y + p.r);
+      var e = eff(p.r);
+      minX = Math.min(minX, p.x - e); minY = Math.min(minY, p.y - e);
+      maxX = Math.max(maxX, p.x + e); maxY = Math.max(maxY, p.y + e);
     });
     var dx = (W - (minX + maxX)) / 2, dy = (H - (minY + maxY)) / 2;
     var out = [];
     for (var m = 0; m < placed.length; m++) {
-      var pp = placed[m];
-      var nx = clamp(pp.x + dx, pad + pp.r, W - pad - pp.r);
-      var ny = clamp(pp.y + dy, pad + pp.r, H - pad - pp.r);
+      var pp = placed[m], em = eff(pp.r);
+      var nx = clamp(pp.x + dx, pad + em, W - pad - em);
+      var ny = clamp(pp.y + dy, pad + em, H - pad - em);
       out.push(Object.assign({}, items[m], { x: nx, y: ny, r: pp.r }));
     }
     return out;
+  }
+
+  /* v5.2 내보내기 전용: 꼬리까지 포함한 여유 반경(clearance)으로 풍선·꼬리끼리 겹침이 없는지 검사 */
+  function bubbleLayoutClear(laid, clearance, W, H, pad) {
+    for (var a = 0; a < laid.length; a++) {
+      var A = laid[a], ea = A.r * (1 + clearance);
+      if (A.x - ea < pad - 0.5 || A.x + ea > W - pad + 0.5 || A.y - ea < pad - 0.5 || A.y + ea > H - pad + 0.5) return false;
+      for (var b = a + 1; b < laid.length; b++) {
+        var B = laid[b], eb = B.r * (1 + clearance);
+        var dx = A.x - B.x, dy = A.y - B.y;
+        if (Math.sqrt(dx * dx + dy * dy) < ea + eb - 0.5) return false;
+      }
+    }
+    return true;
+  }
+  /* v5.2 내보내기 배치: 채움 비율을 단계적으로 줄여가며 꼬리 여유까지 겹침 0인 배치를 찾는다.
+     그래도 자리가 모자라면 하위 단어부터 덜어낸다. */
+  function computeExportBubbleLayout(list, W, H) {
+    var CLEAR = 0.22, PAD = 16;
+    var budgets = [0.46, 0.42, 0.38, 0.34, 0.30, 0.26, 0.22, 0.18, 0.14, 0.10];
+    var n = list.length;
+    while (n > 0) {
+      for (var k = 0; k < budgets.length; k++) {
+        var laid = computeBubbleLayout(list.slice(0, n), W, H, { clearance: CLEAR, gapMul: 2.0, budget: budgets[k], pad: PAD });
+        if (laid.length === n && bubbleLayoutClear(laid, CLEAR, W, H, PAD)) return laid;
+      }
+      n--;
+    }
+    return [];
   }
 
   function bubbleFontSize(label, d) {
@@ -5651,6 +6930,43 @@ var qrcode = function() {
     }
     var byLen = (d * 0.58) / Math.sqrt(len);
     return clamp(Math.min(byDia, byLen), 11, 48);
+  }
+
+  /* ------------------------------------------------------------------------
+     v5.2 · 말풍선 표정 모드 (기본 OFF) — 순위·크기에 따른 7가지 표정
+     1위 여유(^‿^) · 2위 만족 윙크(^‿•) · 3위 흐뭇(^0^) · 4위 눈치보기(👀) ·
+     5위 야망 반짝(✧‿✧) · 중위 낑김(> <)↔활기(• o •) 번갈음 · 소수 땀 흘리며 웃기(•‿•;)
+     — currentColor 인라인 SVG · 글자 위 플렉스 흐름에 놓아 글자를 절대 가리지 않는다.
+     ------------------------------------------------------------------------ */
+  var FACE_OPEN = '<svg viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  var FACE_SVG = {
+    /* 1위 · 여유 만만 — 감은 호 눈 + 잔잔한 미소 */
+    serene: FACE_OPEN + '<path d="M4.6 9.6c1.9-3.4 4.6-3.4 6.4 0"/><path d="M21 9.6c1.9-3.4 4.6-3.4 6.4 0"/><path d="M10.6 13c1.8 2.8 4 3.7 5.4 3.7s3.6-.9 5.4-3.7"/></svg>',
+    /* 2위 · 만족 윙크 — 한쪽은 감은 호 눈, 한쪽은 반짝이는 점 눈 + 살짝 미소 */
+    wink: FACE_OPEN + '<path d="M4.8 9.6c1.8-3.3 4.4-3.3 6.2 0"/><circle cx="24.2" cy="8.6" r="1.9" fill="currentColor" stroke="none"/><path d="M11.4 13.2c1.9 2.6 3.7 3.3 4.8 3.3s2.6-.7 4.2-2.6"/></svg>',
+    /* 3위 · 흐뭇함 — ^ 0 ^ 활짝 웃는 입 */
+    delight: FACE_OPEN + '<path d="M4.4 9.2c1.9-3.2 4.4-3.2 6.3 0"/><path d="M21.3 9.2c1.9-3.2 4.4-3.2 6.3 0"/><ellipse cx="16" cy="14" rx="2.9" ry="2.6" fill="currentColor" stroke="none"/></svg>',
+    /* 4위 · 눈치 보기 — 슬쩍 옆을 보는 눈 + 조마조마한 잔물결 입 */
+    sideEye: FACE_OPEN + '<circle cx="10.8" cy="8.2" r="1.8" fill="currentColor" stroke="none"/><circle cx="22.8" cy="8.2" r="1.8" fill="currentColor" stroke="none"/><path d="M12.4 14.4c1.2-.9 2.4.9 3.6 0s2.4-.9 3.6 0"/></svg>',
+    /* 5위 · 야망 반짝 — 위를 향해 반짝이는 별 눈 + 신난 미소 */
+    sparkle: FACE_OPEN + '<path d="M8.2 4.4l.95 2.45 2.45.95-2.45.95-.95 2.45-.95-2.45L4.8 7.8l2.45-.95z" fill="currentColor" stroke="none"/><path d="M23.8 4.4l.95 2.45 2.45.95-2.45.95-.95 2.45-.95-2.45-2.45-.95 2.45-.95z" fill="currentColor" stroke="none"/><path d="M11 12.4c1.6 2.5 3.4 3.4 5 3.4s3.4-.9 5-3.4"/></svg>',
+    /* 중위 · 낑김 — > < 쫙 감은 눈 + 작은 열린 웃음 */
+    squeezed: FACE_OPEN + '<path d="M4.6 5.2 9.8 9l-5.2 3.8"/><path d="M27.4 5.2 22.2 9l5.2 3.8"/><path d="M12.5 13.2c1.6 2.4 3.3 3.4 3.5 3.4s1.9-1 3.5-3.4"/></svg>',
+    /* 중위 · 활기 — 반짝 점 눈 + 동그란 "o" 입 */
+    lively: FACE_OPEN + '<circle cx="8.4" cy="8.2" r="1.8" fill="currentColor" stroke="none"/><circle cx="23.6" cy="8.2" r="1.8" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r="2.9" fill="none" stroke-width="1.9"/></svg>',
+    /* 소수 · 땀 흘리며 웃는 표정 — 점 눈 + 조그만 미소 + 반투명 땀방울 */
+    nervous: FACE_OPEN + '<circle cx="8.2" cy="8.6" r="1.8" fill="currentColor" stroke="none"/><circle cx="19.8" cy="8.6" r="1.8" fill="currentColor" stroke="none"/><path d="M10.2 13.4c1.5 2.6 2.9 3.4 4 3.4s2.5-.8 4-3.4"/><path d="M26 2.4c2.3 3.5 2.3 6.1 0 7.5-2.3-1.4-2.3-4 0-7.5Z" fill="currentColor" stroke="none" opacity=".5"/></svg>'
+  };
+  function bubbleFacesOn() { return settings.bubbleFaces === true; }
+  function bubbleFaceFor(i, n, ratio) {
+    if (i === 0) return 'serene';
+    if (i === 1) return 'wink';
+    if (i === 2) return 'delight';
+    if (i === 3) return 'sideEye';
+    if (i === 4) return 'sparkle';
+    var bottom = Math.max(6, Math.ceil(n * 0.72)); /* 하위 약 28% — 작아서 소외받는 풍선 */
+    if (i >= bottom || (ratio || 0) < 0.12) return 'nervous';
+    return ((i - 5) % 2 === 0) ? 'squeezed' : 'lively';
   }
 
   var BUBBLE_HTML = '<div class="bubble-float"><i class="bubble-halo"></i><div class="bubble-tail"><svg viewBox="0 0 40 30" preserveAspectRatio="none" aria-hidden="true"><path d="M1 1 C7 15 17 25 30 27 C21 20 26 9 39 1 Z"/></svg></div><div class="bubble-core"><span class="bubble-label"></span><span class="bubble-meta"></span></div></div><div class="bubble-tip"></div>';
@@ -5667,6 +6983,8 @@ var qrcode = function() {
     var map = app.bubbleEls;
     var alive = {};
     var newIdx = 0;
+    var facesOn = bubbleFacesOn(); /* v5.2 표정 모드 — OFF면 표정 요소를 아예 만들지 않는다 */
+    host.classList.toggle('is-faces', facesOn);
     laid.forEach(function (it, i) {
       alive[it.key] = true;
       var rec = map.get(it.key);
@@ -5681,6 +6999,9 @@ var qrcode = function() {
         el.addEventListener('keydown', function (ev) {
           if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pinBubble(rec); }
         });
+        /* v5.2 툴팁이 이웃에 가려지거나 무대 밖으로 잘리지 않게 위치 보정 */
+        el.addEventListener('mouseenter', function () { adjustBubbleTip(rec); });
+        el.addEventListener('focus', function () { adjustBubbleTip(rec); });
         host.appendChild(el);
         rec = {
           el: el,
@@ -5689,6 +7010,7 @@ var qrcode = function() {
           label: el.querySelector('.bubble-label'),
           meta: el.querySelector('.bubble-meta'),
           tip: el.querySelector('.bubble-tip'),
+          face: null, faceKind: '',
           count: null, pct: null, popT: null
         };
         map.set(it.key, rec);
@@ -5706,6 +7028,27 @@ var qrcode = function() {
       rec.el.dataset.ink = tr.inkKey;
       rec.el.dataset.tier = tr.key;
       rec.el.dataset.rank = String(i + 1);
+      /* v5.2 표정 모드(기본 OFF) — 순위·크기별 표정. 글자 위 플렉스 흐름에 놓아 겹치지 않는다 */
+      if (facesOn && d >= 46) {
+        var fk = bubbleFaceFor(i, laid.length, it.count / maxCount);
+        if (!rec.face) {
+          rec.face = document.createElement('span');
+          rec.face.className = 'bubble-face';
+          rec.face.setAttribute('aria-hidden', 'true');
+          rec.core.insertBefore(rec.face, rec.core.firstChild);
+        }
+        if (rec.faceKind !== fk) {
+          rec.face.innerHTML = FACE_SVG[fk];
+          rec.face.dataset.face = fk;
+          rec.faceKind = fk;
+        }
+        var fsz = clamp(Math.round(d * 0.22), 13, 46);
+        rec.face.style.width = fsz + 'px';
+        rec.face.style.height = Math.round(fsz * 20 / 32) + 'px';
+      } else if (rec.face) {
+        if (rec.face.parentNode) rec.face.parentNode.removeChild(rec.face);
+        rec.face = null; rec.faceKind = '';
+      }
       rec.el.style.width = d + 'px';
       rec.el.style.height = d + 'px';
       rec.el.style.transform = 'translate(' + (it.x - it.r).toFixed(1) + 'px, ' + (it.y - it.r).toFixed(1) + 'px)';
@@ -5735,6 +7078,8 @@ var qrcode = function() {
         rec.count = it.count; rec.pct = it.pct;
         popBubble(rec);
       }
+      /* v5.2 새 응답으로 풍선이 움직여도 떠 있는 툴팁이 제자리를 찾는다 */
+      if (rec.el.classList.contains('is-pinned') || rec.el.matches(':hover')) adjustBubbleTip(rec);
     });
     Array.from(map.keys()).forEach(function (key) {
       if (alive[key]) return;
@@ -5761,11 +7106,33 @@ var qrcode = function() {
     clearTimeout(rec.pulseT);
     rec.pulseT = setTimeout(function () { rec.el.classList.remove('is-pulse'); }, 700);
   }
+  /* v5.2 · 말풍선 툴팁이 이웃 말풍선에 가려지거나 무대 밖으로 잘리지 않게:
+     - 위 공간이 부족하면 툴팁을 풍선 아래로 뒤집고(tip-below)
+     - 좌우 끝에 붙으면 --tipdx 로 안쪽으로 밀어 완전히 보이게 한다 */
+  function adjustBubbleTip(rec) {
+    var el = rec && rec.el, tip = rec && rec.tip, host = el && el.parentNode;
+    if (!tip || !host || !host.clientWidth) return;
+    var hr = host.getBoundingClientRect();
+    var br = el.getBoundingClientRect();
+    var tw = tip.offsetWidth, th = tip.offsetHeight;
+    var layerW = host.clientWidth, layerH = host.clientHeight;
+    var topInLayer = br.top - hr.top, bottomInLayer = br.bottom - hr.top;
+    var roomAbove = topInLayer - 10;
+    var roomBelow = layerH - bottomInLayer - 10;
+    var below = roomAbove < th && roomBelow > roomAbove;
+    el.classList.toggle('tip-below', below);
+    var cx = br.left - hr.left + br.width / 2;
+    var dx = 0, left = cx - tw / 2, right = cx + tw / 2;
+    if (left < 8) dx = 8 - left;
+    else if (right > layerW - 8) dx = (layerW - 8) - right;
+    tip.style.setProperty('--tipdx', dx.toFixed(1) + 'px');
+  }
   function pinBubble(rec) {
     if (app.pinnedBubble && app.pinnedBubble !== rec) app.pinnedBubble.el.classList.remove('is-pinned');
     var on = !rec.el.classList.contains('is-pinned');
     rec.el.classList.toggle('is-pinned', on);
     app.pinnedBubble = on ? rec : null;
+    if (on) adjustBubbleTip(rec);
     pulseBubble(rec);
   }
 
@@ -5796,8 +7163,10 @@ var qrcode = function() {
     }
     return Math.max(1, charLen(label)) * fs * 0.96;
   }
-  function cloudWeightForTier(key) {
-    return key === 't5' ? 900 : key === 't4' ? 800 : key === 't3' ? 700 : 600;
+  /* v5.2: 글자 굵기는 1위 대비 응답 비율(ratio)로 정한다 (색은 순위별 10색 p1~p10) */
+  function cloudWeightForRatio(ratio) {
+    var r = Number(ratio) || 0;
+    return r >= TIER_MIN_RATIO.t5 ? 900 : r >= TIER_MIN_RATIO.t4 ? 800 : r >= TIER_MIN_RATIO.t3 ? 700 : 600;
   }
   function cloudSizeWeight(ratio) {
     return 0.30 + 0.70 * Math.pow(clamp(ratio, 0, 1), 0.9);
@@ -5812,13 +7181,15 @@ var qrcode = function() {
     var maxCount = 1;
     for (var k = 0; k < n; k++) if (items[k].count > maxCount) maxCount = items[k].count;
 
-    var base = items.map(function (it) {
-      var tier = tierForItem(it, maxCount, theme);
-      var sw = cloudSizeWeight(tier.ratio);
-      var weight = cloudWeightForTier(tier.key);
+    var base = items.map(function (it, idx) {
+      /* v5.2 · 워드클라우드형 = 순위별 10색 순환(p1~p10) — 말풍선·막대·도넛과 같은 팔레트 */
+      var ratio = maxCount > 0 ? clamp(it.count / maxCount, 0, 1) : 0;
+      var tier = p10ForIndex(idx, theme);
+      var sw = cloudSizeWeight(ratio);
+      var weight = cloudWeightForRatio(ratio);
       var fs100 = 100 * sw;
       return {
-        item: it, tier: tier, sw: sw, weight: weight,
+        item: it, tier: tier, ratio: ratio, sw: sw, weight: weight,
         w100: cloudMeasureWidth(it.label, fs100, weight) + fs100 * 0.34,
         h100: fs100 * 1.20
       };
@@ -6028,7 +7399,7 @@ var qrcode = function() {
       rec.el.dataset.tier = it.tier.key;
       rec.el.style.zIndex = String(10 + Math.max(0, laid.length - 1 - i));
       rec.txt.textContent = it.label;
-      rec.el.setAttribute('aria-label', it.label + ', ' + it.count + '개 응답, ' + pct + '퍼센트, ' + it.tier.name);
+      rec.el.setAttribute('aria-label', it.label + ', ' + it.count + '개 응답, ' + pct + '퍼센트, ' + (it.tier.label || it.tier.name));
       if (isNew) {
         rec.el.classList.add('is-new');
         rec.el.style.animationDelay = (newIdx * 34) + 'ms';
@@ -6686,6 +8057,8 @@ var qrcode = function() {
      Settings modal
      ------------------------------------------------------------------------ */
   function openSettings() {
+    auth.roleSettingsOpen = true;
+    updateSettingsAuthUI();
     $('#setRoom').value = app.room || '';
     $('#setBaseUrl').value = settings.publicBaseUrl || '';
     var db = (settings.fb && settings.fb.databaseURL) || (window.COVE_CONFIG && window.COVE_CONFIG.firebase && window.COVE_CONFIG.firebase.databaseURL) || activeDatabaseURL() || '';
@@ -6695,6 +8068,7 @@ var qrcode = function() {
     updateFbClearVisibility();
     updateBadges();
     applyMotion();
+    applyFace();
     openOverlay($('#settingsModal'));
   }
   function updateFbClearVisibility() {
@@ -6919,8 +8293,8 @@ var qrcode = function() {
     ctx.scale(S, S);
     var dark = theme === 'dark';
     var C = dark
-      ? { bg: '#111B17', panel: '#182621', ink: '#F5F0E6', ink2: '#C5D0CA', ink3: '#8E9D95', line: 'rgba(245,240,230,.14)', glow1: 'rgba(233,180,76,.10)', glow2: 'rgba(46,146,123,.14)' }
-      : { bg: '#FAF8F4', panel: '#FFFFFF', ink: '#1C2420', ink2: '#46534C', ink3: '#7B867F', line: 'rgba(28,36,32,.10)', glow1: 'rgba(233,180,76,.14)', glow2: 'rgba(31,110,92,.10)' };
+      ? { bg: '#071321', panel: '#0B1E33', ink: '#FAF8F4', ink2: '#D9E1EA', ink3: '#9FB0C2', line: 'rgba(250,248,244,.14)', glow1: 'rgba(212,175,55,.10)', glow2: 'rgba(224,191,184,.07)' }
+      : { bg: '#FDFBF7', panel: '#FFFFFF', ink: '#0B1E33', ink2: '#2E3E50', ink3: '#647280', line: 'rgba(11,30,51,.10)', glow1: 'rgba(212,175,55,.14)', glow2: 'rgba(11,30,51,.08)' };
     ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
     var g = ctx.createRadialGradient(1450, 60, 10, 1450, 60, 480);
     g.addColorStop(0, C.glow1); g.addColorStop(1, 'rgba(0,0,0,0)');
@@ -6935,16 +8309,10 @@ var qrcode = function() {
     ctx.fillStyle = C.ink; ctx.font = '900 30px "Noto Sans KR", "Noto Sans CJK KR", sans-serif';
     ctx.fillText('COAVE', 72, 82);
     var wC = ctx.measureText('COAVE').width;
-    ctx.fillStyle = dark ? '#57B79F' : '#1F6E5C'; ctx.font = 'italic 500 32px "Fraunces", "Noto Serif CJK KR", serif';
+    ctx.fillStyle = dark ? '#E3C566' : '#7A5C0C'; ctx.font = 'italic 500 32px "Fraunces", "Noto Serif CJK KR", serif';
     ctx.fillText('Live', 72 + wC + 10, 82);
     var wL = ctx.measureText('Live').width;
-    // room chip
-    ctx.font = '700 15px "JetBrains Mono", "Noto Sans Mono CJK KR", monospace';
-    var roomTxt = '방 코드 ' + app.room;
-    var rw = ctx.measureText(roomTxt).width + 30;
-    var rx = 72 + wC + 10 + wL + 24;
-    rr(ctx, rx, 56, rw, 34, 17); ctx.fillStyle = C.panel; ctx.fill(); ctx.strokeStyle = C.line; ctx.lineWidth = 1.5; ctx.stroke();
-    ctx.fillStyle = C.ink2; ctx.fillText(roomTxt, rx + 15, 78);
+    /* v5.2 내보내기: 방 코드 칩 제거 — 완성된 발표용 이미지에는 방 코드를 넣지 않는다 */
 
     // date top-right
     var d = new Date();
@@ -6957,9 +8325,9 @@ var qrcode = function() {
     ctx.textAlign = 'left'; ctx.font = '800 15px "Noto Sans KR", sans-serif';
     var tw = ctx.measureText(typeTxt).width + 28;
     rr(ctx, 72, 114, tw, 30, 15);
-    ctx.fillStyle = q.type === 'word' ? (dark ? 'rgba(231,111,81,.18)' : 'rgba(231,111,81,.11)') : (dark ? 'rgba(46,146,123,.20)' : 'rgba(31,110,92,.10)');
+    ctx.fillStyle = q.type === 'word' ? (dark ? 'rgba(212,175,55,.18)' : 'rgba(212,175,55,.14)') : (dark ? 'rgba(250,248,244,.10)' : 'rgba(11,30,51,.08)');
     ctx.fill();
-    ctx.fillStyle = q.type === 'word' ? (dark ? '#F29A82' : '#C2543A') : (dark ? '#5FC0A8' : '#1F6E5C');
+    ctx.fillStyle = q.type === 'word' ? (dark ? '#E3C566' : '#7A5C0C') : (dark ? '#FAF8F4' : '#0B1E33');
     ctx.fillText(typeTxt, 72 + 14, 135);
 
     // prompt
@@ -6993,56 +8361,110 @@ var qrcode = function() {
     return c;
   }
 
+  /* v5.2 · 내보내기 말풍선 꼬리 — 라이브 HTML 말풍선의 부드러운 스우시(40×30 박스, left 13% · bottom -8.5%
+     · width 24% · height 19%, 오른쪽 풍선은 좌우 반전)를 캔버스에 그대로 재현한 둥근 곡선 꼬리 */
+  function drawExportBubbleTail(ctx, x, y, r, right, color) {
+    var bw = r * 0.48, bh = r * 0.38;
+    var top = y + r * 0.79;
+    ctx.save();
+    if (!right) { ctx.translate(x - r * 0.74, top); ctx.scale(bw / 40, bh / 30); }
+    else { ctx.translate(x + r * 0.74, top); ctx.scale(-bw / 40, bh / 30); }
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(1, 1);
+    ctx.bezierCurveTo(7, 15, 17, 25, 30, 27);
+    ctx.bezierCurveTo(21, 20, 26, 9, 39, 1);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  /* v5.2 · 내보내기에도 표정 모드 — 라이브와 같은 7가지 인라인 SVG 표정을 32×20 좌표계로 그대로 그린다 */
+  function drawExportBubbleFace(ctx, kind, left, top, w, color) {
+    var s = w / 32;
+    ctx.save();
+    ctx.translate(left, top);
+    ctx.scale(s, s);
+    ctx.strokeStyle = color; ctx.fillStyle = color;
+    ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    var P = function (d) { ctx.stroke(new Path2D(d)); };
+    var F = function (d) { ctx.fill(new Path2D(d)); };
+    var dot = function (cx, cy, rr) { ctx.beginPath(); ctx.arc(cx, cy, rr, 0, Math.PI * 2); ctx.fill(); };
+    if (kind === 'serene') {
+      P('M4.6 9.6c1.9-3.4 4.6-3.4 6.4 0'); P('M21 9.6c1.9-3.4 4.6-3.4 6.4 0'); P('M10.6 13c1.8 2.8 4 3.7 5.4 3.7s3.6-.9 5.4-3.7');
+    } else if (kind === 'wink') {
+      P('M4.8 9.6c1.8-3.3 4.4-3.3 6.2 0'); dot(24.2, 8.6, 1.9); P('M11.4 13.2c1.9 2.6 3.7 3.3 4.8 3.3s2.6-.7 4.2-2.6');
+    } else if (kind === 'delight') {
+      P('M4.4 9.2c1.9-3.2 4.4-3.2 6.3 0'); P('M21.3 9.2c1.9-3.2 4.4-3.2 6.3 0');
+      ctx.beginPath(); ctx.ellipse(16, 14, 2.9, 2.6, 0, 0, Math.PI * 2); ctx.fill();
+    } else if (kind === 'sideEye') {
+      dot(10.8, 8.2, 1.8); dot(22.8, 8.2, 1.8); P('M12.4 14.4c1.2-.9 2.4.9 3.6 0s2.4-.9 3.6 0');
+    } else if (kind === 'sparkle') {
+      F('M8.2 4.4l.95 2.45 2.45.95-2.45.95-.95 2.45-.95-2.45L4.8 7.8l2.45-.95z');
+      F('M23.8 4.4l.95 2.45 2.45.95-2.45.95-.95 2.45-.95-2.45-2.45-.95 2.45-.95z');
+      P('M11 12.4c1.6 2.5 3.4 3.4 5 3.4s3.4-.9 5-3.4');
+    } else if (kind === 'squeezed') {
+      P('M4.6 5.2 9.8 9l-5.2 3.8'); P('M27.4 5.2 22.2 9l5.2 3.8'); P('M12.5 13.2c1.6 2.4 3.3 3.4 3.5 3.4s1.9-1 3.5-3.4');
+    } else if (kind === 'lively') {
+      dot(8.4, 8.2, 1.8); dot(23.6, 8.2, 1.8);
+      ctx.lineWidth = 1.9; ctx.beginPath(); ctx.arc(16, 14, 2.9, 0, Math.PI * 2); ctx.stroke();
+    } else { /* nervous */
+      dot(8.2, 8.6, 1.8); dot(19.8, 8.6, 1.8); P('M10.2 13.4c1.5 2.6 2.9 3.4 4 3.4s2.5-.8 4-3.4');
+      ctx.save(); ctx.globalAlpha = 0.5; F('M26 2.4c2.3 3.5 2.3 6.1 0 7.5-2.3-1.4-2.3-4 0-7.5Z'); ctx.restore();
+    }
+    ctx.restore();
+  }
+
   function drawExportBubbles(ctx, agg, area, C, dark) {
     var th = dark ? 'dark' : 'light';
     var list = prepareCloudItems(agg.items, 24);
+    if (!list.length) return;
     var maxCount = 0;
     list.forEach(function (x) { if (x.count > maxCount) maxCount = x.count; });
-    var laid = computeBubbleLayout(list, area.w, area.h);
+    /* v5.2: 꼬리 여유까지 확보한 겹침 없는 전용 배치 */
+    var laid = computeExportBubbleLayout(list, area.w, area.h);
+    var facesOn = bubbleFacesOn(); /* v5.2: 표정 모드 ON이면 내보내기에도 표정을 그린다 */
     laid.forEach(function (it, i) {
       var x = area.x + it.x, y = area.y + it.y, r = it.r;
-      var tr = p10ForIndex(i, th); /* v5.1 내보내기: 말풍선 10색 */
-      // tail (speech bubble swoosh)
-      ctx.fillStyle = tr.bg;
-      ctx.beginPath();
-      if (i % 2 === 0) {
-        ctx.moveTo(x - r * 0.62, y + r * 0.74);
-        ctx.quadraticCurveTo(x - r * 0.72, y + r * 1.06, x - r * 0.94, y + r * 1.14);
-        ctx.quadraticCurveTo(x - r * 0.55, y + r * 1.02, x - r * 0.30, y + r * 0.92);
-      } else {
-        ctx.moveTo(x + r * 0.62, y + r * 0.74);
-        ctx.quadraticCurveTo(x + r * 0.72, y + r * 1.06, x + r * 0.94, y + r * 1.14);
-        ctx.quadraticCurveTo(x + r * 0.55, y + r * 1.02, x + r * 0.30, y + r * 0.92);
-      }
-      ctx.closePath(); ctx.fill();
-      // circle
+      var tr = p10ForIndex(i, th); /* v5.2 내보내기: 말풍선 10색 (라이트=흰 글자, 다크=다크 잉크) */
+      // v5.2 부드러운 스우시 꼬리 (본체 뒤에 깔린다)
+      drawExportBubbleTail(ctx, x, y, r, i % 2 === 1, tr.bg);
+      // 본체 — 모든 풍선이 같은 광택 실루엣(테두리 링 없음)
       var gr = ctx.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r * 1.05);
       gr.addColorStop(0, tr.gradientTop); gr.addColorStop(0.58, tr.bg); gr.addColorStop(1, tr.gradientBottom);
-      if (tr.idx === 0) {
-        ctx.beginPath(); ctx.arc(x, y, r + 5, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(' + tr.rgb + ',.28)'; ctx.lineWidth = 4; ctx.stroke();
-      }
       ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = gr; ctx.fill();
+      // soft specular sheen — 라이브 .bubble-core::before 와 같은 은은한 하이라이트
+      var sg = ctx.createRadialGradient(x - r * 0.44, y - r * 0.60, r * 0.04, x - r * 0.30, y - r * 0.42, r * 0.95);
+      sg.addColorStop(0, 'rgba(255,255,255,.30)'); sg.addColorStop(0.45, 'rgba(255,255,255,.08)'); sg.addColorStop(0.70, 'rgba(255,255,255,0)');
+      ctx.beginPath(); ctx.arc(x, y, r - 0.5, 0, Math.PI * 2); ctx.fillStyle = sg; ctx.fill();
 
       var d = r * 2;
       var showMeta = d >= 88;
+      var faceW = (facesOn && d >= 46) ? clamp(Math.round(d * 0.22), 13, 46) : 0;
+      var faceH = faceW ? faceW * 20 / 32 : 0;
+      var faceGap = faceW ? Math.round(d * 0.04) : 0;
       var maxTextW = d * 0.64;
       var fs = bubbleFontSize(it.label, d), linesL = [];
       for (var k = 0; k < 12; k++) {
         ctx.font = '800 ' + fs + 'px "Noto Sans KR", "Noto Sans CJK KR", sans-serif';
         linesL = wrapChars(ctx, it.label, maxTextW);
-        var totalH = linesL.length * fs * 1.16 + (showMeta ? fs * 0.45 + 6 : 0);
-        if (linesL.length <= 3 && totalH <= d * 0.72) break;
+        var totalH = faceH + faceGap + linesL.length * fs * 1.16 + (showMeta ? fs * 0.45 + 6 : 0);
+        if (linesL.length <= 3 && totalH <= d * 0.78) break;
         fs *= 0.88;
       }
       var lh = fs * 1.16;
       var metaFs = clamp(Math.round(d * 0.105), 10, 16);
-      var blockH = linesL.length * lh + (showMeta ? metaFs + 8 : 0);
+      var blockH = faceH + faceGap + linesL.length * lh + (showMeta ? metaFs + 8 : 0);
       ctx.save();
       ctx.beginPath(); ctx.arc(x, y, r - 3, 0, Math.PI * 2); ctx.clip();
+      var topY = y - blockH / 2;
+      if (faceW) {
+        var fk = bubbleFaceFor(i, laid.length, it.count / maxCount);
+        drawExportBubbleFace(ctx, fk, x - faceW / 2, topY, faceW, tr.fg);
+      }
       ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = tr.fg;
       ctx.font = '800 ' + fs + 'px "Noto Sans KR", "Noto Sans CJK KR", sans-serif';
-      var ty = y - blockH / 2 + fs * 0.92;
+      var ty = topY + faceH + faceGap + fs * 0.92;
       linesL.forEach(function (line) { ctx.fillText(line, x, ty); ty += lh; });
       if (showMeta) {
         ctx.font = '700 ' + metaFs + 'px "Noto Sans KR", sans-serif';
@@ -7066,9 +8488,9 @@ var qrcode = function() {
       var cy = y + rowH / 2;
       var rad = Math.min(19, rowH * 0.30);
       ctx.beginPath(); ctx.arc(area.x + rad + 4, cy, rad, 0, Math.PI * 2);
-      ctx.fillStyle = i === 0 ? '#E9B44C' : (dark ? '#1E2D27' : '#F5F0E7'); ctx.fill();
+      ctx.fillStyle = i === 0 ? '#D4AF37' : (dark ? '#132B47' : '#F8F6F2'); ctx.fill();
       if (i !== 0) { ctx.strokeStyle = C.line; ctx.lineWidth = 1.5; ctx.stroke(); }
-      ctx.fillStyle = i === 0 ? '#3B2A05' : C.ink2;
+      ctx.fillStyle = i === 0 ? '#0B1E33' : C.ink2;
       ctx.font = '800 ' + Math.round(rad * 0.95) + 'px "Noto Sans KR", sans-serif';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(String(i + 1), area.x + rad + 4, cy + 1);
@@ -7092,7 +8514,7 @@ var qrcode = function() {
       var trackY = y + rowH * 0.54;
       var trackH = Math.max(9, Math.min(18, rowH * 0.30));
       rr(ctx, labelX, trackY, fullW, trackH, trackH / 2);
-      ctx.fillStyle = dark ? '#1E2D27' : '#F1ECE2'; ctx.fill();
+      ctx.fillStyle = dark ? '#132B47' : '#EFEAE0'; ctx.fill();
       if (it.count > 0) {
         var w = Math.max(trackH, fullW * (it.count / maxCount));
         var tr = p10ForIndex(i, dark ? 'dark' : 'light'); /* v5.1 내보내기: 막대 10색 */
@@ -7122,7 +8544,7 @@ var qrcode = function() {
     var cx = area.x + area.w * 0.29, cy = area.y + area.h / 2;
     var R = Math.min(area.h * 0.42, area.w * 0.24), thick = R * 0.38;
     ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
-    ctx.strokeStyle = dark ? '#1E2D27' : '#F1ECE2'; ctx.lineWidth = thick; ctx.stroke();
+    ctx.strokeStyle = dark ? '#132B47' : '#EFEAE0'; ctx.lineWidth = thick; ctx.stroke();
     var a0 = -Math.PI / 2;
     var gapAng = slices.length > 1 ? 0.016 : 0;
     slices.forEach(function (s, si) {
@@ -7165,12 +8587,23 @@ var qrcode = function() {
     var th = dark ? 'dark' : 'light';
     var list = prepareCloudItems(agg.items, CLOUD_MAX_WORDS);
     if (!list.length) return;
-    var placed = computeCloudLayout(list, area.w, area.h, th);
+    var placed = computeCloudLayout(list, area.w, area.h, th); /* v5.2: 순위별 10색(p1~p10) */
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    // v5.2 · 1패스: 단어 색의 파스텔 후광(soft glow)을 먼저 은은하게 깔고
     placed.forEach(function (it) {
-      ctx.fillStyle = it.tier.text;
       ctx.font = cloudFont(it.weight, it.fs.toFixed(1));
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
+      ctx.fillStyle = it.tier.text;
+      ctx.shadowColor = 'rgba(' + it.tier.rgb + ',' + (dark ? 0.92 : 0.56) + ')';
+      ctx.shadowBlur = Math.max(8, it.fs * (dark ? 0.42 : 0.30));
+      ctx.fillText(it.label, area.x + it.x, area.y + it.y + it.fs * 0.03);
+    });
+    // 2패스: 후광 위에 또렷한 글자
+    ctx.shadowColor = 'transparent';
+    ctx.shadowBlur = 0;
+    placed.forEach(function (it) {
+      ctx.font = cloudFont(it.weight, it.fs.toFixed(1));
+      ctx.fillStyle = it.tier.text;
       ctx.fillText(it.label, area.x + it.x, area.y + it.y + it.fs * 0.03);
     });
     ctx.textAlign = 'left';
@@ -7255,6 +8688,7 @@ var qrcode = function() {
     var st = $('#stage');
     if (st) st.dataset.view = app.view;
     p10SyncLegend();
+    updateFacePill();
   }
 
   /* ------------------------------------------------------------------------
@@ -7277,6 +8711,33 @@ var qrcode = function() {
     saveSettings({ motion: next });
     applyMotion();
     toast(next ? '모션 효과를 켰어요' : '모션 효과를 껐어요 · 화면이 차분해져요');
+  }
+
+  /* ------------------------------------------------------------------------
+     v5.2 · 말풍선 표정 모드 (기본 OFF) — 설정 모달 스위치 + 툴바 알약(말풍선형일 때만)
+     - localStorage(settings.bubbleFaces)에 유지. OFF면 말풍선은 v5.1 그대로 깨끗하다.
+     ------------------------------------------------------------------------ */
+  function updateFacePill() {
+    var pill = $('#facePill');
+    if (!pill) return;
+    pill.hidden = !(app.role === 'present' && app.view === 'bubbles');
+  }
+  function applyFace() {
+    var on = bubbleFacesOn();
+    var sw = $('#faceSwitch');
+    if (sw) sw.setAttribute('aria-checked', on ? 'true' : 'false');
+    var stt = $('#faceSwitchState');
+    if (stt) stt.textContent = on ? '켜짐' : '꺼짐';
+    var pill = $('#facePill');
+    if (pill) pill.setAttribute('aria-pressed', on ? 'true' : 'false');
+    updateFacePill();
+    if (app.role === 'present' && app.view === 'bubbles' && app.agg && app.agg.total > 0) renderViz(app.agg);
+  }
+  function toggleFaces() {
+    var next = !bubbleFacesOn();
+    saveSettings({ bubbleFaces: next });
+    applyFace();
+    toast(next ? '표정 모드를 켰어요 · 말풍선에 표정이 생겼어요' : '표정 모드를 껐어요 · 깔끔한 말풍선으로 돌아왔어요');
   }
 
   /* ------------------------------------------------------------------------
@@ -7439,7 +8900,9 @@ var qrcode = function() {
       box.appendChild(btn);
     });
     markSelectedOption(my.choice);
-    $('#lChoiceHint').textContent = my.choice ? '다른 항목을 누르면 바꿀 수 있어요' : '항목을 누르면 바로 제출돼요';
+    $('#lChoiceHint').textContent = my.choice
+      ? (choiceIsFinal() ? '한 번 선택한 항목은 바꿀 수 없어요' : '다른 항목을 누르면 바꿀 수 있어요')
+      : '항목을 누르면 바로 제출돼요';
     if (isLocked()) $$('#lOptions .l-option').forEach(function (b) { b.disabled = true; });
   }
   function markSelectedOption(optId) {
@@ -7513,6 +8976,7 @@ var qrcode = function() {
     if (!my) return;
     if (isLocked()) { lToast('지금은 투표가 마감되었어요'); return; }
     if (my.choice === optId) { pulseEl(btn, 'is-pressed'); return; }
+    if (my.choice && choiceIsFinal()) { lToast('한 번 선택한 항목은 바꿀 수 없어요'); return; }
     if (app.lBusy) return;
     app.lBusy = true;
     var prev = my.choice;
@@ -7526,8 +8990,13 @@ var qrcode = function() {
       my.choice = optId;
       saveMy(qid, my);
       if (app.lQid === qid) {
-        $('#lChoiceHint').textContent = '다른 항목을 누르면 바꿀 수 있어요';
-        showSuccess('‘' + label + '’ 선택 완료!', '다른 항목을 눌러 언제든 바꿀 수 있어요');
+        if (choiceIsFinal()) {
+          $('#lChoiceHint').textContent = '한 번 선택한 항목은 바꿀 수 없어요';
+          showSuccess('‘' + label + '’ 선택 완료!', '선택이 기록되었어요');
+        } else {
+          $('#lChoiceHint').textContent = '다른 항목을 누르면 바꿀 수 있어요';
+          showSuccess('‘' + label + '’ 선택 완료!', '다른 항목을 눌러 언제든 바꿀 수 있어요');
+        }
       }
     } catch (e) {
       markSelectedOption(prev);
@@ -7582,22 +9051,45 @@ var qrcode = function() {
     };
   }
   function controlNow() {
-    return (app.state && app.state.control) || defaultControl();
+    var c = (app.state && app.state.control) || defaultControl();
+    var p = c.pin || (app.state && app.state.pin) || '';
+    if (p === c.pin) return c;
+    return Object.assign({}, c, { pin: p });
   }
   function isLocked() { return !!controlNow().locked; }
   function sanitizeStateForLearner(st) {
     if (st && st.control) st.control = Object.assign({}, st.control, { pin: '' });
+    if (st) st.pin = '';
     return st;
+  }
+  /* v6 · 플랫폼 강의실(규칙 적용)에서는 수강생이 이미 보낸 객관식 응답을 덮어쓸 수 없어요(추가만 가능) */
+  function choiceIsFinal() {
+    return !!(app.state && app.state.meta && app.state.meta.platform);
   }
 
   // Every control change is applied locally at once, then persisted to the room's control node.
   function updateControl(patch) {
     if (!app.state || !app.sync) return;
+    patch = Object.assign({}, patch || {});
+    /* v6 · 플랫폼(로그인) 모드의 PIN 은 공개 control 이 아니라 비공개 coavePrivate/{room} 에만 저장해요 */
+    var platPin = '';
+    if (Object.prototype.hasOwnProperty.call(patch, 'pin') && app.sync.mode === 'firebase' && app.sync.authMode && app.sync.savePin) {
+      platPin = normalizePin(patch.pin);
+      delete patch.pin;
+    }
     var prev = app.state.control ? Object.assign({}, app.state.control) : defaultControl();
     app.state.control = normalizeControl(Object.assign({}, prev, patch));
+    if (Object.prototype.hasOwnProperty.call(patch, 'pin')) app.state.pin = app.state.control.pin || '';
+    if (platPin) app.state.pin = platPin;
     applyControlUI();
     if (app.role === 'remote') renderRemote();
-    if (app.sync.saveControl) app.sync.saveControl(patch, prev);
+    if (platPin) app.sync.savePin(platPin);
+    if (Object.keys(patch).length && app.sync.saveControl) app.sync.saveControl(patch, prev);
+  }
+  function setRoomPin(pin) {
+    pin = normalizePin(pin);
+    if (!pin) return;
+    updateControl({ pin: pin });
   }
 
   // Reflect the shared control node on the presenter screen (idempotent).
@@ -7735,13 +9227,13 @@ var qrcode = function() {
     var c = controlNow();
     if (c.pin && c.pin.length === 4) return c.pin;
     var pin = String(Math.floor(1000 + Math.random() * 9000));
-    updateControl({ pin: pin });
+    setRoomPin(pin);
     return pin;
   }
   function regenPin() {
     var old = controlNow().pin, pin = old;
     for (var i = 0; i < 30 && pin === old; i++) pin = String(Math.floor(1000 + Math.random() * 9000));
-    updateControl({ pin: pin });
+    setRoomPin(pin);
     app._remoteQrSig = '';
     renderRemoteModal();
     toast('새 PIN을 만들었어요', 'ok');
@@ -7900,6 +9392,8 @@ var qrcode = function() {
     var rr = $('#rmRoom'); if (rr) rr.textContent = app.room || '—';
   }
   function bindRemote() {
+    var rmb = $('#rmAuthBtn');
+    if (rmb) rmb.addEventListener('click', function () { buzz(); showAuthGate({ context: 'remote' }); });
     var input = $('#rmPinInput');
     input.addEventListener('input', function () {
       var v = input.value.replace(/[^0-9]/g, '').slice(0, 4);
@@ -7964,10 +9458,15 @@ var qrcode = function() {
     buzz();
   }
   function remoteTryUnlock() {
-    if (app.remoteUnlocked) return;
+    if (app.remoteUnlocked || app.remoteAuthUnlocked) return;
     var errEl = $('#rmGateErr');
+    if (auth.mode === 'firebase' && !auth.user) {
+      if (errEl) errEl.textContent = '강사 계정으로 로그인하면 리모컨이 열려요. 아래 ‘강사 계정으로 로그인’을 눌러 주세요.';
+      updateRemoteAuthBox();
+      return;
+    }
     if (!app.state) { if (errEl) errEl.textContent = '연결 중이에요. 잠시 후 다시 시도해 주세요.'; return; }
-    var c = app.state.control || defaultControl();
+    var c = controlNow();
     var input = $('#rmPinInput');
     var entered = (input.value || '').replace(/[^0-9]/g, '').slice(0, 4);
     input.value = entered;
@@ -7999,11 +9498,12 @@ var qrcode = function() {
   }
   function renderRemote() {
     if (!app.state) return;
-    var c = app.state.control || defaultControl();
-    if (app.remoteUnlocked && (!c.pin || (app.remotePinUsed && c.pin !== app.remotePinUsed))) {
+    var c = controlNow();
+    if (app.remoteAuthUnlocked) app.remoteUnlocked = true;
+    if (app.remoteUnlocked && !app.remoteAuthUnlocked && (!c.pin || (app.remotePinUsed && c.pin !== app.remotePinUsed))) {
       lockRemote('PIN이 새로 바뀌어 다시 잠겼어요. 새 PIN을 입력해 주세요.');
     }
-    if (!app.remoteUnlocked && app.remoteHashPin && c.pin && app.remoteHashPin === c.pin) {
+    if (!app.remoteUnlocked && !app.remoteAuthUnlocked && app.remoteHashPin && c.pin && app.remoteHashPin === c.pin) {
       app.remoteUnlocked = true;
       app.remotePinUsed = c.pin;
       app.remoteHashPin = '';
@@ -8014,9 +9514,12 @@ var qrcode = function() {
       $('#rmGate').hidden = false;
       $('#rmMain').hidden = true;
       var ge = $('#rmGateErr');
-      if (ge && !ge.textContent && (!c.pin || c.pin.length !== 4)) {
-        ge.textContent = '아직 PIN이 없어요. 강사 화면에서 📱 리모컨을 한 번 열어 주세요.';
+      var needAuth = (auth.mode === 'firebase' && !auth.user);
+      if (ge && !ge.textContent) {
+        if (needAuth) ge.textContent = '플랫폼 보안 모드예요. 아래 ‘강사 계정으로 로그인’을 눌러 주세요.';
+        else if (!c.pin || c.pin.length !== 4) ge.textContent = '아직 PIN이 없어요. 강사 화면에서 📱 리모컨을 한 번 열어 주세요.';
       }
+      updateRemoteAuthBox();
       return;
     }
     $('#rmGate').hidden = true;
@@ -8188,6 +9691,10 @@ var qrcode = function() {
     $('#settingsBtn').addEventListener('click', openSettings);
     var msw = $('#motionSwitch');
     if (msw) msw.addEventListener('click', toggleMotion);
+    var fsw = $('#faceSwitch');
+    if (fsw) fsw.addEventListener('click', toggleFaces);
+    var fpill = $('#facePill');
+    if (fpill) fpill.addEventListener('click', toggleFaces);
     if (reducedMotionMQ) {
       if (reducedMotionMQ.addEventListener) reducedMotionMQ.addEventListener('change', applyMotion);
       else if (reducedMotionMQ.addListener) reducedMotionMQ.addListener(applyMotion);
@@ -8294,7 +9801,9 @@ var qrcode = function() {
     document.addEventListener('keydown', function (ev) {
       var key = ev.key;
       if (key === 'Escape' || key === 'Esc') {
+        if (isOverlayOpen($('#authGate'))) { if (auth.mode !== 'firebase' && auth.gateContext !== 'remote') closeAuthGate(); return; }
         if (isOverlayOpen($('#confirmModal'))) { resolveConfirm(null); return; }
+        if (roomsDrawerOpen) { closeRoomsDrawer(); return; }
         if (isOverlayOpen($('#qrOverlay'))) { if (app.role === 'present') setQrBig(false); else closeOverlay($('#qrOverlay')); return; }
         if (isOverlayOpen($('#remoteModal'))) { closeRemoteModal(); return; }
         if (isOverlayOpen($('#settingsModal'))) { closeOverlay($('#settingsModal')); return; }
@@ -8310,7 +9819,7 @@ var qrcode = function() {
       var tag = (t && t.tagName ? t.tagName : '').toLowerCase();
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || (t && t.isContentEditable)) return;
       if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
-      var modalOpen = isOverlayOpen($('#confirmModal')) || isOverlayOpen($('#qrOverlay')) || isOverlayOpen($('#settingsModal')) || isOverlayOpen($('#qEditModal')) || isOverlayOpen($('#remoteModal')) || drawerVisible;
+      var modalOpen = isOverlayOpen($('#confirmModal')) || isOverlayOpen($('#qrOverlay')) || isOverlayOpen($('#settingsModal')) || isOverlayOpen($('#qEditModal')) || isOverlayOpen($('#remoteModal')) || drawerVisible || roomsDrawerOpen || isOverlayOpen($('#authGate'));
       // v5 · r/R: 스마트폰 리모컨 모달 열기·닫기
       if (key === 'r' || key === 'R') {
         if (isOverlayOpen($('#remoteModal'))) { ev.preventDefault(); closeRemoteModal(); return; }
@@ -8379,6 +9888,19 @@ var qrcode = function() {
         return;
       }
       $('#rmRoom').textContent = room;
+      /* v6 · 플랫폼 인증이 켜져 있으면 리모컨도 강사 계정(Auth 세션)으로 열려요 */
+      if (authConfigured()) {
+        await initRemoteAuth(room);
+        if (!app.sync) {
+          /* 아직 로그인 전 — 공개 읽기로 연결해 두고 로그인 안내를 보여 줘요 */
+          try {
+            var savedPin0 = sessionStorage.getItem('coave_rm_ok_' + room);
+            if (savedPin0) { app.remoteUnlocked = true; app.remotePinUsed = savedPin0; }
+          } catch (e) { /* ignore */ }
+          await connectSync(room);
+        }
+        return;
+      }
       try {
         var savedPin = sessionStorage.getItem('coave_rm_ok_' + room);
         if (savedPin) { app.remoteUnlocked = true; app.remotePinUsed = savedPin; }
@@ -8397,15 +9919,46 @@ var qrcode = function() {
     $('#presenter').hidden = false; $('#learner').hidden = true; $('#remote').hidden = true;
     bindPresenter();
     updateViewButtons();
+    applyFace();
+    bindAuthUI();
+    updateAccountUI();
+    var qp = params.get('q');
+
+    /* v6 · 플랫폼 인증 — Firebase Auth 설정(apiKey·authDomain)이 있으면 강사 로그인 게이트가 먼저 열려요 */
+    if (authPreviewForced()) {
+      /* ?auth=preview — 설정 전에도 로그인 화면/내 강의실을 로컬 미리보기로 확인 */
+      auth.mode = 'preview';
+      if (restorePreviewSession()) {
+        if (app._sessionUid !== auth.user.uid) { app._sessionUid = auth.user.uid; updateAccountUI(); await startPlatformSession(); await applyQParam(qp); }
+        return;
+      }
+      showAuthGate({ context: 'present' });
+      return;
+    }
+    if (authConfigured()) {
+      auth.configured = true;
+      auth.mode = 'firebase';
+      showAuthGate({ context: 'present' });
+      try {
+        var au = await setupFirebaseAuth(function (u2) { if (u2) onAuthSignedIn(); else onAuthSignedOut(); });
+        if (au) { await onAuthSignedIn(); await applyQParam(qp); }
+      } catch (e) {
+        auth.sdkFailed = true;
+        var note = $('#authPreviewNote');
+        if (note) { note.hidden = false; note.textContent = 'Firebase 로그인 모듈을 불러오지 못했어요. 인터넷 연결을 확인한 뒤 새로고침해 주세요.'; }
+      }
+      return;
+    }
+
+    /* v6 이전과 똑같이: 인증 설정이 없으면 로컬 체험 / 온라인 연결 (v5.2 100% 호환) */
+    await startLegacyPresenter(room, qp);
+  }
+
+  async function startLegacyPresenter(room, qp) {
     await connectSync(room);
     saveSettings({ lastRoom: room });
     if (app.state && !(app.state.control && app.state.control.view)) updateControl({ view: app.view });
-    var qp = params.get('q');
-    if (qp && app.state) {
-      var m = app.state.meta;
-      var target = m.questions.find(function (x) { return x.id === qp; }) || (/^\d+$/.test(qp) ? m.questions[Number(qp)] : null);
-      if (target && target.id !== m.activeQId) await setActiveQuestion(target.id);
-    }
+    await applyQParam(qp);
     syncUrlForPresenter();
   }
 
